@@ -44,3 +44,32 @@
 .modal.account-modal{background:var(--panel);border-color:var(--line);color:var(--progress-ink)}
 .account-modal .secondary-button{background:var(--panel);border-color:var(--line);color:var(--progress-ink)}
 .profile-rank-ladder{margin:12px 0}.profile-rank-ladder summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font:500 12px Space,sans-serif;min-height:36px;color:var(--progress-soft);list-style:none}.profile-rank-ladder summary::-webkit-details-marker{display:none}.profile-rank-ladder summary span{font-size:18px}.profile-rank-ladder[open] summary span{transform:rotate(45deg)}
+
+.google-sign-in {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-top: 16px;
+  border: 1px solid #747775;
+  background: #fff;
+  color: #1f1f1f;
+  font: 500 14px/20px 'Google Sans', Roboto, sans-serif;
+}
+.google-sign-in img { object-fit: contain; }
+.google-sign-in:hover:not(:disabled) { background: #f2f2f2; }
+.google-sign-in:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.google-sign-in:disabled { opacity: .6; cursor: wait; }
+.account-sign-in-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--progress-soft);
+  font: 12px/1.4 Space, sans-serif;
+}
+.account-sign-in-divider::before,
+.account-sign-in-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }

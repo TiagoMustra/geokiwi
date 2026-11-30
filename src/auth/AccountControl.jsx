@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {useAccount} from './AccountProvider.jsx';
 import {useLocale} from '../i18n/LocaleContext.jsx';
 import {validDisplayName} from './remote.js';
-import {authReturnUrl,passwordReturnUrl} from './client.js';
+import {authReturnUrl,googleSignInUrl,passwordReturnUrl} from './client.js';
 import Modal from '../components/Modal.jsx';
 import {Icon} from '../components/Icon.jsx';
 import Avatar from './Avatar.jsx';
@@ -15,6 +15,7 @@ const errorText=(error,en)=>{
  if(code==='avatar_type')return en?'Choose a JPG, PNG or WebP image.':'Escolhe uma imagem JPG, PNG ou WebP.';
  if(code==='avatar_size')return en?'Choose an image smaller than 10 MB and 40 megapixels.':'Escolhe uma imagem com menos de 10 MB e 40 megapíxeis.';
  if(code==='avatar_read')return en?'Could not read this image. Try a different photo.':'Não foi possível ler a imagem. Tenta outra fotografia.';
+ if(code==='google_unavailable')return en?'Google sign-in is unavailable here. You can sign in with email.':'O login com Google ainda não está disponível aqui. Podes entrar com email.';
  if(code==='invalid_credentials')return en?'Email or password is incorrect.':'O email ou a palavra-passe não está correto.';
  if(code==='email_address_not_authorized')return en?'New account registration is still limited. You can keep playing without an account.':'O registo de novas contas ainda est\u00e1 limitado. Podes continuar a jogar sem conta.';
  if(code==='email_address_invalid')return en?'Enter a valid email address.':'Introduz um endere\u00e7o de email v\u00e1lido.';
@@ -48,6 +49,20 @@ export default function AccountControl(){
    if(response.error)setError(errorText(response.error,en));
   }catch(error){setError(errorText(error,en));}finally{setBusy(false);}
  }
+ async function signInWithGoogle() {
+  if (busy) return;
+  setBusy(true);
+  setError('');
+  setNotice('');
+  try {
+   const url = await googleSignInUrl(account.client.auth);
+   window.location.assign(url);
+  } catch (error) {
+   setError(errorText(error, en));
+  } finally {
+   setBusy(false);
+  }
+ }
  async function saveProfile(event){event.preventDefault();if(busy)return;if(!validDisplayName(nickname)){setError(say('O nome deve ter entre 2 e 24 caracteres.','Your name must contain 2–24 characters.'));return;}setBusy(true);setError('');try{await account.updateProfile(nickname);setNotice(say('Nome guardado.','Name saved.'));}catch(e){setError(errorText(e,en));}finally{setBusy(false);}}
  async function changePhoto(event){
   const file=event.target.files?.[0];event.target.value='';if(!file||busy)return;setBusy(true);setError('');setNotice('');
@@ -69,6 +84,13 @@ export default function AccountControl(){
     <button className="account-signout" disabled={busy} onClick={async()=>{setBusy(true);try{await account.signOut();setOpen(false);}catch(e){setError(errorText(e,en));}finally{setBusy(false);}}}>{say('Terminar sessão','Sign out')}</button>
    </>:<>
     {!account.recovery&&<p>{say('Guarda o teu progresso e continua noutro dispositivo. Também podes continuar a jogar sem conta.','Save your progress and continue on another device. You can also keep playing without an account.')}</p>}
+    {!account.recovery && (mode === 'login' || mode === 'signup') && <>
+     <button type="button" className="google-sign-in" onClick={signInWithGoogle} disabled={busy}>
+      <img src="/art/auth/google-g.png" alt="" width="18" height="18" />
+      {say('Continuar com Google', 'Continue with Google')}
+     </button>
+     <div className="account-sign-in-divider"><span>{say('ou com email', 'or use email')}</span></div>
+    </>}
     <form className="account-form" onSubmit={submit}>
      {mode==='signup'&&<><label htmlFor="auth-name">{say('Nome público','Display name')}</label><input id="auth-name" name="nickname" required minLength={2} maxLength={24} autoComplete="nickname" disabled={busy}/></>}
      {!account.recovery&&<><label htmlFor="auth-email">Email</label><input id="auth-email" name="email" type="email" autoComplete="email" required disabled={busy}/></>}
