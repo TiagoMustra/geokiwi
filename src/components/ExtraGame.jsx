@@ -1,7 +1,7 @@
 import { PointsBurst, EarnedPoints } from './PointsFeedback.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import municipalities from '../data/municipios-index.json';
-import { districts as districtNames } from '../data/districts.js';
+import { districts as districtNames, islandRegions } from '../data/districts.js';
 import { features, getPool } from '../data/index.js';
 import { makeQueue, feedbackDuration } from '../lib/game.js';
 import { capitalDistance, scoreCapitalGuess, migrateCapitalGame, readExtra, writeExtra, removeExtra, saveExtraRecord, extraScope, extraQueueIds, loadMunicipalityFeatures } from '../lib/extra-game.js';
@@ -39,7 +39,7 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
     Promise.all([itemsRequest, linesRequest]).then(([items, lines]) => {
       if (!active) return;
       const ids = extraQueueIds(kind, items, districtSelection);
-      if (!ids.length) { setError('Não foi possível encontrar concelhos nos distritos selecionados.'); return; }
+      if (!ids.length) { setError('Não foi possível encontrar concelhos nas zonas selecionadas.'); return; }
       let saved = resume && readExtra(kind, saveRegion);
       if (isCapital && saved && saved.scoringVersion !== 2 && validSaved(saved, ids)) {
         saved = migrateCapitalGame(saved, items, features);
@@ -50,7 +50,7 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
   }, [kind, region, includeTerritories, resume, districtSelection]);
   useEffect(() => { if (!game) return; if (game.finished) { removeExtra(kind,saveRegion); if (!game.practice) saveExtraRecord(kind, isCapital ? `${saveRegion}:sem-verde:v2` : `${saveRegion}:${game.usedMapHints ? 'normal' : 'dificil'}`, game.score); } else writeExtra(kind, saveRegion, game); }, [game,kind,saveRegion]);
   const lookup = useMemo(() => Object.fromEntries((data || []).map(x => [String(x.id),x])),[data]);
-  // Keep the district scope independent of a shorter queue used to practise mistakes.
+  // Keep the map selection independent of a shorter queue used to practise mistakes.
   const playableIds = useMemo(() => trainingDistricts ? extraQueueIds(kind, data || [], districtSelection) : null,
     [trainingDistricts, kind, data, districtSelection]);
   const target = game && lookup[game.queue[game.index]];
@@ -88,9 +88,11 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
     : <SubdivisionMap kind={kind} features={data} districts={districtLines} playableIds={playableIds} answered={Boolean(result)||game.finished||confirm} onChoose={answer} solved={correct} wrong={game.finished?wrong:[]} flash={game.finished ? null : flash} keepCorrect={game.finished || game.keepCorrect} review={game.finished} focusIds={game.queue} />;
   const newQueue = () => extraQueueIds(kind, data, districtSelection);
   if (game.finished) {
+    const areas = [...districtNames, ...islandRegions];
+    const areaLabel = islandRegions.some(region => districtSelection?.includes(region.id)) ? 'zonas' : 'distritos';
     const area = trainingDistricts && (districtSelection.length === 1
-      ? districtNames.find(district => district.id === districtSelection[0])?.label
-      : `${districtSelection.length} distritos`);
+      ? areas.find(area => area.id === districtSelection[0])?.label
+      : `${districtSelection.length} ${areaLabel}`);
     const context = area ? `${area} · ${game.queue.length} concelhos` : `${game.queue.length} rondas`;
     return <ResultsScreen title={titles[kind]} context={context} score={game.score} correct={correct.length} total={game.queue.length}
       mistakes={wrong.length} onRetry={() => setGame(initial(wrong,game.keepCorrect,true))}

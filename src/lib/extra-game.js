@@ -1,5 +1,6 @@
 import { getGameStorage } from '../auth/game-storage.js';
-import { geoDistance, geoContains } from 'd3';
+import { islandRegions } from '../data/districts.js';
+import { geoArea, geoDistance, geoContains, greatest } from 'd3';
 export function capitalDistance(guess, capital) { return geoDistance(guess, capital) * 6371.0088; }
 // 100 at the capital, around 82 at 100 km, and 14 at 1,000 km.
 // A different country (or the sea) caps the award at 25 points.
@@ -56,6 +57,16 @@ export function loadMunicipalityFeatures() {
   return municipalityFeatures;
 }
 
+// Frame the main islands using the principal polygon of each municipality.
+export function largestMunicipalityPolygons(features) {
+  const geometries = features.map(({ geometry }) => {
+    if (geometry.type !== 'MultiPolygon' || geometry.coordinates.length < 2) return geometry;
+    const polygons = geometry.coordinates.map(coordinates => ({ type: 'Polygon', coordinates }));
+    return greatest(polygons, geoArea);
+  });
+  return { type: 'GeometryCollection', geometries };
+}
+
 function districtList(selection) {
   if (Array.isArray(selection)) return [...new Set(selection)].sort();
   return selection ? [selection] : [];
@@ -75,6 +86,7 @@ export function extraScope(kind, region = 'mundo', includeTerritories = false, d
 export function extraQueueIds(kind, features, districtSelection = null) {
   const ids = features.map(feature => String(feature.id));
   if (kind !== 'municipios') return ids;
-  const selected = new Set(districtList(districtSelection));
+  const selected = new Set(districtList(districtSelection).flatMap(id =>
+    islandRegions.find(region => region.id === id)?.prefixes ?? [id]));
   return selected.size ? ids.filter(id => selected.has(id.slice(0, 2))) : ids;
 }
