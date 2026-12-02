@@ -3,6 +3,7 @@ import {useAccount} from './AccountProvider.jsx';
 import {useLocale} from '../i18n/LocaleContext.jsx';
 import {validDisplayName} from './remote.js';
 import {authReturnUrl,googleSignInUrl,passwordReturnUrl} from './client.js';
+import {rememberGoogleDailyReturn} from './google.js';
 import Modal from '../components/Modal.jsx';
 import {Icon} from '../components/Icon.jsx';
 import Avatar from './Avatar.jsx';
@@ -25,10 +26,11 @@ const errorText=(error,en)=>{
  if(code==='weak_password')return en?'Choose a stronger password with at least 8 characters.':'Escolhe uma palavra-passe mais forte, com pelo menos 8 caracteres.';
  return en?'Could not complete the request. Please try again.':'Não foi possível concluir o pedido. Tenta novamente.';
 };
-export default function AccountControl(){
+export default function AccountControl({ loginRequest = 0, returnToDaily = false }){
  const account=useAccount(),{locale}=useLocale(),en=locale==='en',say=(pt,eng)=>en?eng:pt;
  const photoInput=useRef(null);
  const [open,setOpen]=useState(false),[mode,setMode]=useState('login'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[nickname,setNickname]=useState('');
+ useEffect(()=>{if(loginRequest>0){setMode('login');setError('');setNotice('');setOpen(true);}},[loginRequest]);
  useEffect(()=>{if(account.recovery){setMode('recovery');setOpen(true);}},[account.recovery]);
  useEffect(()=>{setNickname(account.profile?.display_name||'');},[account.profile?.display_name]);
  if(!account.available)return null;
@@ -56,6 +58,7 @@ export default function AccountControl(){
   setNotice('');
   try {
    const url = await googleSignInUrl(account.client.auth);
+   if (returnToDaily) rememberGoogleDailyReturn();
    window.location.assign(url);
   } catch (error) {
    setError(errorText(error, en));

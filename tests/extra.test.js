@@ -82,3 +82,31 @@ test('each mainland district selects all and only its own municipalities',()=>{
  }
  assert.notEqual(extraScope('municipios','mundo',false,'11'),extraScope('municipios','mundo',false,'13'));
 });
+
+test('district combinations use their union and can resume in either selection order', () => {
+  const features = JSON.parse(readFileSync(new URL('../public/maps/municipios.json', import.meta.url))).features;
+  const selection = ['13', '11'];
+  const expected = features.filter(feature => selection.includes(feature.id.slice(0, 2))).map(feature => feature.id);
+  assert.deepEqual(extraQueueIds('municipios', features, selection), expected);
+  const scope = extraScope('municipios', 'mundo', false, selection);
+  const reordered = extraScope('municipios', 'mundo', false, ['11', '13', '13']);
+  const oneDistrict = extraScope('municipios', 'mundo', false, ['11']);
+  assert.equal(scope, reordered);
+  assert.equal(oneDistrict, 'mundo:distrito:11');
+  assert.notEqual(scope, oneDistrict);
+
+  const memory = storage();
+  const save = { queue: expected, answers: [] };
+  writeExtra('municipios', scope, save, memory);
+  assert.deepEqual(readExtra('municipios', reordered, memory), save);
+  assert.equal(readExtra('municipios', oneDistrict, memory), null);
+});
+
+test('selecting all mainland districts excludes the islands from the district run', () => {
+  const features = JSON.parse(readFileSync(new URL('../public/maps/municipios.json', import.meta.url))).features;
+  const selection = Array.from({ length: 18 }, (_, index) => String(index + 1).padStart(2, '0'));
+  const mainland = features.filter(feature => feature.properties.group === 'continente').map(feature => feature.id);
+  assert.deepEqual(extraQueueIds('municipios', features, selection), mainland);
+  assert.equal(extraQueueIds('municipios', features).length, 308);
+  assert.notEqual(extraScope('municipios', 'mundo', false, selection), 'mundo');
+});

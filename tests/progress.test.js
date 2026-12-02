@@ -51,6 +51,16 @@ test('autosave and statistics survive reload atomically; replayed checkpoints ne
   assert.equal(activity.saves['1:europa:territorios'].answers.length, 1);
 });
 
+test('a slower tab cannot move the same saved game back to an earlier round', () => {
+  const afterAnswer = respond(make());
+  const nextRound = gameReducer(afterAnswer, { type: 'NEXT' });
+  const slot = saveKey(nextRound.mode, nextRound.region, nextRound.includeTerritories);
+  const latest = checkpoint(emptyActivity(), nextRound);
+  const updated = checkpoint(latest, afterAnswer);
+  assert.equal(updated.saves[slot].index, nextRound.index);
+  assert.equal(summarizeStats(updated, countries).attempts, 1);
+});
+
 test('one saved run per game and region; a new run replaces only its own save and retains past statistics', () => {
   let activity = emptyActivity();
   for (const [mode, region] of [[1, 'europa'], [4, 'europa'], [1, 'asia']]) activity = checkpoint(activity, respond(make(mode, region)));
@@ -113,6 +123,8 @@ test('corrupt or incompatible saves are ignored; score is recomputed from verifi
   assert.deepEqual(readActivity(countries, memory), emptyActivity());
   const blocked = { getItem() { throw Error('blocked'); }, setItem() { throw Error('quota'); } };
   assert.deepEqual(readActivity(countries, blocked), emptyActivity());
+  const inMemory = checkpoint(emptyActivity(), game);
+  assert.equal(readActivity(countries, blocked, inMemory), inMemory);
   assert.equal(writeActivity(checkpoint(emptyActivity(), game), blocked), false);
 });
 

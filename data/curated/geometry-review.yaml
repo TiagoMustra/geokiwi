@@ -1,0 +1,12 @@
+schema_version: 1
+checked_at: 2026-11-18
+source: Natural Earth v5.1.2 country polygons, with official island references below.
+scope: >-
+  Natural Earth admin-0 de-facto country geometries, not a centroid test and not a
+  maritime-EEZ test. Separately modelled dependencies are not automatically merged
+  into their administering state. Disputed-boundary policy is retained in provenance.
+small_island_checks:
+  - { iso3: STP, line: equator, expected: true, source: 'https://turismo.gov.st/en/pourquoi-sao-tome-et-principe/nature/island-paradise', note: 'Ilheu das Rolas; inspect geometry coverage, never substitute the country centre.' }
+  - { iso3: MDV, line: equator, expected: false, source: 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/', note: 'Islands on both sides do not imply land intersects the equator; resolution-sensitive.' }
+  - { iso3: KIR, line: equator, expected: false, source: 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/', note: 'Four hemispheres is not equivalent to the equator crossing an island.' }
+policy: If a small-island expectation disagrees with the geometry, keep the result unknown and report it for an explicit validity override.

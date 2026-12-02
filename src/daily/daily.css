@@ -1,0 +1,50 @@
+.daily-quiz .daily-question {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: min(100%, 38rem);
+  margin: 1.5rem auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  text-align: left;
+  background: var(--progress-panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--lime);
+}
+.daily-prompt {
+  font: 700 clamp(1.45rem, 4vw, 2.05rem)/1.2 Space, sans-serif;
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+  margin: .75rem 0 1.25rem;
+}
+.daily-quiz.is-playing .daily-ranking-heading {
+  width: min(100%, 38rem);
+  margin: 0 auto;
+  padding: 0;
+  flex-direction: row;
+  align-items: center;
+  background: transparent;
+  border: 0;
+}
+.daily-quiz.is-playing .daily-ranking-heading h1 {
+  font: 700 1rem/1.3 Space, sans-serif;
+  margin: 0;
+  letter-spacing: 0;
+}
+.daily-quiz.is-playing .daily-ranking-heading time { font: .75rem var(--mono); }
+.daily-quiz.is-playing .daily-question { margin-top: .75rem; }
+.daily-answer-form { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .5rem; }
+.daily-answer-form input {
+  flex: 1 1 10rem;
+  min-width: 0;
+  padding: .65rem;
+  background: var(--panel, #17271d);
+  border: 1px solid currentColor;
+  color: inherit;
+  font: inherit;
+}
+.daily-streak { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+.daily-feedback-map { position: relative; height: clamp(13rem, 30vh, 20rem); margin-block: .75rem; }
+.daily-result details { margin-block: .75rem; }
+.daily-example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem; }
+.daily-question .play-skip { position: static; display: inline-flex; align-items: center; gap: .3rem; min-height: 32px; }
+.daily-guest-actions { display: flex; flex-wrap: wrap; gap: .75rem; }

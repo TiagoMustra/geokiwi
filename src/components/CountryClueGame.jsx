@@ -20,7 +20,7 @@ const ProximityMap=lazy(()=>import('./ProximityMap.jsx'));
 export default function CountryClueGame({rounds=10,difficulty='EASY',resume=false,onExit}) {
   const {locale}=useLocale(),en=locale==='en';
   const [game,setGame]=useState(()=>resume&&readQuizSave(rounds,difficulty)||createNewQuiz({rounds,difficulty,locale}));
-  const [point,setPoint]=useState(null),[confirm,setConfirm]=useState(false),[storageOK,setStorageOK]=useState(true),[suggestions,setSuggestions]=useState(true);
+  const [confirm,setConfirm]=useState(false),[storageOK,setStorageOK]=useState(true),[suggestions,setSuggestions]=useState(true);
   const [photoOpen,setPhotoOpen]=useState(false);
   const recordRef=useRef(readQuizRecord(rounds,difficulty)),finishedRef=useRef(false);
   const question=quizQuestionById[game.queue[game.index]],result=game.answers[game.index];
@@ -31,7 +31,7 @@ export default function CountryClueGame({rounds=10,difficulty='EASY',resume=fals
   const mapReveal=mapQuestion&&result?{country:{id:question.id,nome_pt:'Resposta',nome_en:'Answer',coordenadas_centro:toLngLat(question.answer.point)},correct:result.correct}:null;
 
   useEffect(()=>{setStorageOK(checkpointQuiz(game));if(game.finished&&!finishedRef.current){finishedRef.current=true;saveQuizRecord(game);}},[game]);
-  useEffect(()=>{setPoint(null);setPhotoOpen(false);},[game.id,game.index]);
+  useEffect(()=>{setPhotoOpen(false);},[game.id,game.index]);
   useEffect(()=>{rememberQuizQuestion(game.queue[game.index]);},[game.id,game.index]);
   useEffect(()=>{for(const id of game.queue.slice(game.index+1,game.index+3)){const photo=quizQuestionById[id]?.image;if(photo){const image=new Image();image.src=photo.src;}}},[game.id,game.index]);
   function advance(){if(!confirm&&!photoOpen)setGame(nextQuiz);}
@@ -41,11 +41,12 @@ export default function CountryClueGame({rounds=10,difficulty='EASY',resume=fals
 
   if(game.finished)return <ResultsScreen title={en?'General knowledge':'Conhecimento geral'} context={`${difficultyLabel(game.difficulty,locale)} · ${game.queue.length} ${en?'questions':'perguntas'}`} score={game.score} correct={correctCount} total={game.queue.length} mistakes={missed.length} newRecord={!game.practice&&game.score>recordRef.current} onReplay={()=>start()} onExit={onExit} allowReview={false} prominentScore/>;
   return <main className={`game-screen play-screen clue-game geoguru-game accent-lime ${mapQuestion?'quiz-map-round':'quiz-no-map'}`}>
-    {mapQuestion&&<div className="game-map-area"><Suspense fallback={<div className="mode-loading">{en?'Loading the map…':'A carregar o mapa…'}</div>}><ProximityMap onPointClick={coords=>setPoint(fromLngLat(coords))} disabled={Boolean(result)||confirm} guessPoint={result&&!result.skipped?toLngLat(result.value):point?toLngLat(point):null} reveal={mapReveal}/></Suspense></div>}
+    {result&&<PointsBurst points={result.points}/>}
+    {mapQuestion&&<div className="game-map-area"><Suspense fallback={<div className="mode-loading">{en?'Loading the map…':'A carregar o mapa…'}</div>}><ProximityMap onPointClick={coords=>{if(!result&&!confirm&&!photoOpen)answer(fromLngLat(coords));}} disabled={Boolean(result)||confirm||photoOpen} guessPoint={result&&!result.skipped?toLngLat(result.value):null} reveal={mapReveal}/></Suspense></div>}
     <div className="play-score-panel"><button className="play-exit" aria-label={en?'Save and exit':'Guardar e sair'} onClick={exit}><Icon name="back" size={18}/><KiwiMark size={23}/></button><div className="play-score"><span>{en?'POINTS':'PONTOS'}</span><strong>{game.score}</strong></div><div className="play-round"><span>{en?'ROUND':'RONDA'}</span><strong>{game.index+1}<small>/{game.queue.length}</small></strong></div></div>
     <div className="quiz-round-content">
-    <section key={`${game.id}:${game.index}`} className="play-question clue-question quiz-question" aria-label={en?'General knowledge question':'Pergunta de conhecimento geral'}>{result&&<PointsBurst points={result.points}/>}<div className="quiz-question-meta"><div className="quiz-instruction-group"><span className="play-instruction">{inputLabel(question.inputType,locale)}</span>{mapQuestion&&<span className="quiz-place-type">{placeTypeLabel(question.placeType,locale)}</span>}</div><span>{difficultyLabel(game.difficulty,locale)}</span></div>{question.image?<div className="quiz-photo-prompt"><h1>{question.prompt[locale]}</h1><QuestionPhoto photo={question.image} onExpand={()=>setPhotoOpen(true)}/></div>:<h1>{question.prompt[locale]}</h1>}{question.nameLanguage&&<p className="quiz-name-rule">{en?`Names in ${question.nameLanguage==='pt'?'Portuguese':'English'} · spaces and hyphens do not count`:`Nomes em ${question.nameLanguage==='pt'?'português':'inglês'} · não contes espaços nem hífens`}</p>}
-      <QuestionInput key={`${game.id}:${game.index}`} question={question} difficulty={game.difficulty} foundIds={game.foundIds} locale={locale} disabled={Boolean(result)||confirm} onSubmit={answer} point={point} suggestions={suggestions} result={result}/>
+    <section key={`${game.id}:${game.index}`} className="play-question clue-question quiz-question" aria-label={en?'General knowledge question':'Pergunta de conhecimento geral'}><div className="quiz-question-meta"><div className="quiz-instruction-group"><span className="play-instruction">{inputLabel(question.inputType,locale)}</span>{mapQuestion&&<span className="quiz-place-type">{placeTypeLabel(question.placeType,locale)}</span>}</div><span>{difficultyLabel(game.difficulty,locale)}</span></div>{question.image?<div className="quiz-photo-prompt"><h1>{question.prompt[locale]}</h1><QuestionPhoto photo={question.image} onExpand={()=>setPhotoOpen(true)}/></div>:<h1>{question.prompt[locale]}</h1>}{question.nameLanguage&&<p className="quiz-name-rule">{en?`Names in ${question.nameLanguage==='pt'?'Portuguese':'English'} · spaces and hyphens do not count`:`Nomes em ${question.nameLanguage==='pt'?'português':'inglês'} · não contes espaços nem hífens`}</p>}
+      <QuestionInput key={`${game.id}:${game.index}`} question={question} difficulty={game.difficulty} foundIds={game.foundIds} locale={locale} disabled={Boolean(result)||confirm} onSubmit={answer} suggestions={suggestions} result={result}/>
       {game.notice&&<p className="quiz-notice" role="status">{noticeLabel(game.notice,question,locale)}</p>}
       <div className="quiz-question-footer">{question.referenceYear&&<span>{en?'Data':'Dados'}: {question.referenceYear}</span>}<button className="play-skip" type="button" onClick={()=>answer('',true)} disabled={Boolean(result)||confirm}>{listPoints>0?(en?`Finish with ${listPoints} points`:`Concluir com ${listPoints} pontos`):(en?'SKIP':'SALTAR')} <Icon name="arrow" size={12}/></button></div>
     </section>

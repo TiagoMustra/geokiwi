@@ -1,0 +1,2949 @@
+{
+  "head" : {
+    "vars" : [ "item", "iso2", "side", "statement" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1246-B572E677-2985-4F26-83A1-12D1A92F28FE"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1246"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "XK"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q28-2ECD45EC-5BDB-4425-903A-5923334C5357"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "HU"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q29-A741809D-E66D-48C9-82ED-56599A2DA4C6"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ES"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q30-E96879AE-AE5A-4743-8B5F-739FF3A8CB41"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "US"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q31-6616019A-3358-4E84-8B1C-A1D48AA549A3"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BE"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q32-AA60CD42-E092-4F40-A86E-A553DAB5F6BC"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LU"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q33-3CC79FBF-4D19-4B44-8728-DE64EE2A4038"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q33"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "FI"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q34-2df84885-4344-0212-8b34-d1f965dd8aa6"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SE"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q35-402FAD26-5052-4CEC-ADBC-05CCC59AD17B"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DK"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q36-4964BDB4-4408-4482-9E55-DD6EDE5CA391"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PL"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q37-1B5BC7C3-FF92-47F4-97FE-F2B58A58B069"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q37"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LT"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q38-5505C015-F274-4685-B3F0-E3EEB5631A94"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IT"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q39-9A4DCF96-DBB5-4A7E-8617-53ECC5B1F91F"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q39"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CH"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q40-e19e5d79-429c-50f9-7bd0-2a8b146a6cce"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q40"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AT"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q41-f4be9ec8-4e60-b72a-4d0c-b89edb59ff32"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q43-93C908EC-D901-421B-BDF8-86869054E24C"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q45-95E84B83-2327-4BB4-AFC8-9DA31D9FE053"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q45"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PT"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q262-D96E0A32-8E69-4C8B-A353-0516219CC7C9"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q262"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DZ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q265-252D581E-C8E2-4C1C-B763-86AE4F9B54F9"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q265"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "UZ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q298-EA11C9B0-ABDA-4C05-91FE-72A736AF2C4B"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q298"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CL"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q347-5C0225A9-9F47-48F4-834C-CB72EC035334"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q347"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LI"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q398-8F4878C7-920B-4D02-9BD8-060CB52D3646"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q398"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BH"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q399-81f65eea-4e84-f932-ff64-598661d7ed03"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q399"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AM"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q403-3721ab21-41c3-f431-09ad-eb6f9fcab387"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q403"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "RS"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q414-41D382E3-7708-45BB-810A-476950C62409"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q414"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q419-3D39AFE9-CD49-4D23-B115-48131EA5385C"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q419"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PE"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q423-F66ECD6C-1F54-4579-8679-C852550AED30"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q423"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KP"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q424-C638420D-32AC-49BA-B9E5-511AB7992F5E"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q424"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KH"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q657-08A0B8EF-FF1C-4955-A42A-1FCDE062BF8B"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q657"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TD"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q686-FD394148-5F11-4335-8B14-9D34AD060B3F"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q686"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VU"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q3769-8893772f-448a-ffef-8de0-1ac1ef639ce4"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3769"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GF"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q4628-c913edcb-4d0b-f049-84a6-e0c15ef839cb"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4628"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "FO"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q5689-f21a8a82-4b15-3352-1043-c8e0da4a70ac"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5689"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AX"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q6250-fd4577a9-4186-6080-ec10-e0dce3f9408d"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6250"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "EH"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q27561-48df7cbe-4b34-ca2c-d909-95683a8a7596"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27561"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BQ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q29999-7482b802-40ff-0db1-4d57-7349dc8ebad0"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29999"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NL"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q30971-9a76e836-44db-fdb6-fbaa-0b8df71f3780"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30971"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PF"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q33788-d1467531-45bb-b40d-8329-7c8cccfa6d1b"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q33788"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NC"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q34617-29b1a631-48a1-ced6-5b16-04ef8653d6d0"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34617"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PM"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q35555-74c3faf5-441d-34e7-2974-1211a86689d8"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q35555"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "WF"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q43448-6bda9257-489a-8e65-0894-ccb0e3ff9675"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43448"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IO"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q16-76e25a49-481a-fe00-55d1-2ca17bfa4026"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CA"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q115-D2EB1808-A8CA-48F2-8290-87A6218B3E1F"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ET"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q117-4787009C-3A18-4A7B-8AED-7F7E83F21230"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q117"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GH"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q142-16113897-BCBE-4558-8500-4DF8F91E5BC3"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "FR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q148-08243dbf-458f-5f8d-69aa-968e6a107e4a"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q148"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CN"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q155-9EE7082D-0DF5-4102-8085-2AA247EE872F"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q155"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q159-e9b5fc29-42bb-32c1-ce50-6a764a3ce26b"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q159"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "RU"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q183-2b00e6f8-40f3-9e5a-ffae-591d15ff807f"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DE"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q184-E8AE32F5-7330-48F1-AC16-96F105AD87AC"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q184"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BY"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q189-75A29D61-43D2-4D19-B39D-CE8B501CAD9D"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IS"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q191-90D204CA-67C1-4130-960B-429AB1038159"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q191"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "EE"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1000-9C887372-793B-4A4D-B6AE-09A6359E6C10"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1000"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GA"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1005-B8A93656-D1FB-48AB-879A-B5737D589DBE"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1005"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GM"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1006-DA5B51DE-6FA0-4209-9E48-B9B91924D0C2"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1006"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GN"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1007-2294BFAB-E132-4081-ABE0-11F1C856620F"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1007"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GW"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1008-B5E98357-EC76-4EC3-89ED-0940944B2324"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1008"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CI"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1009-52B6FF68-6964-400D-8E14-B1974F75A757"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1009"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CM"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1011-03FAC141-9CA3-41F0-A049-2F61A508E039"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1011"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CV"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1014-2B66AFCD-D03C-4D24-9869-50A7A989D112"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1014"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1016-2D2DA76F-FB5C-4F7D-8323-C73EBA452065"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1016"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LY"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1019-74F2C1AC-958E-4DF6-9817-BC952477665B"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1019"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MG"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1025-BED45FBA-CA7C-42B4-BB8D-F0968F846AA0"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1025"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1028-88933484-DE83-400E-B263-FFD31373B481"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1028"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MA"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1032-8242BE76-BC4C-4E00-AC87-B93C9C7406FB"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1032"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NE"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1033-DFBB0BD5-72DD-4AEE-A4BD-A0EAF9D517B3"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1033"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NG"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1037-2A003978-E771-47CB-8603-AB51F77E284F"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1037"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "RW"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1039-16AAB320-5E20-4F9E-A112-E446B700FA80"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1039"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ST"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1041-8A126CBD-12FF-40A6-8198-5FB6F08C3C5C"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1041"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SN"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1044-134EEA57-6A7E-4D73-8FFF-E94145232126"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1044"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SL"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1045-F2919F80-B07A-4962-B40F-DA44DF857BEA"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1045"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SO"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1049-867E8E86-0F42-43D1-9B3E-4A45A3D78037"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1049"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SD"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1183-5ae2b635-4ae2-a00a-933b-07a4a51ced97"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1183"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1246-B572E677-2985-4F26-83A1-12D1A92F28FE"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1246"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "XK"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q1410-67bd564a-4212-9677-8c28-77906d1bad8e"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1410"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GI"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q16635-d7742a22-4725-2231-8b19-b6becc15b161"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16635"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GU"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q16641-a82698c6-446a-1bd9-7d2b-e3b938e71c07"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16641"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AS"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q16644-d901cff3-4eab-de1b-a7d2-d3b3d3dac0fa"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16644"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MP"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q16645-bb09690c-4f48-2aad-5046-6e1047a78ec8"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16645"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "UM"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q17012-4691e348-4b8e-f431-720f-bedb076c7a6c"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17012"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GP"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q17054-df99f306-4cd0-dec5-43c0-0abc7a696b0a"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17054"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MQ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q17063-08613bd4-4bac-7480-8437-a66165c035fe"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17063"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "YT"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q17070-d6aee666-49e5-9f13-ba4f-2be54249c106"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17070"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "RE"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q126125-12c7ce64-4e22-9022-2c93-4e88734466e6"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126125"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MF"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q129003-318d5cc0-45d7-ea78-e84c-7235becf7926"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129003"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TF"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q184851-690f363c-4220-a3cb-808f-4c5e7d5de428"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q184851"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DG"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q20-A388A2DA-AC1C-405C-AD89-FE90D4EF65FE"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NO"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q211-998E921D-9879-456A-9108-7E4BCD106417"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q211"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LV"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q212-8EDAD76B-CD73-44BA-8B9E-B9E8CA79DBDB"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q212"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "UA"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q213-244454B4-A681-4B8C-A1C9-6824AD9E5A0D"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q213"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CZ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q214-48FEA384-4601-43AF-AD95-C2A592F62DF6"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q214"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SK"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q215-FB51A195-DE9E-4D43-A955-5D8AB46C04C8"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q215"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SI"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q217-11C476C7-CAD8-4017-874B-58A2D665AF18"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q217"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MD"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q218-AE14A1DA-AC62-4DB4-89DA-3F8C3319274F"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q218"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "RO"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q219-49441995-6590-479B-B556-C716D71D9FFB"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q219"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BG"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q221-F04E7603-BE19-4C2B-8F75-487BD75B3CDC"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MK"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q222-CA091766-7D6D-45E4-A700-267CB9BF2B82"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q222"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AL"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q223-88f5a6c8-48bc-6843-207d-126e3820ddeb"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q223"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GL"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q224-C3AE16CC-14C8-4119-BCB8-C0EEF2A2CE40"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q224"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "HR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q225-B4BF4DFE-3514-4132-BD1E-2D72F83F0765"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q225"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BA"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q227-2237AAA4-4591-44D3-BA1A-C6450044C978"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q227"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AZ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q228-BBBBF486-30C9-4AF1-834B-64A773D3D205"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q228"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AD"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q230-2CD7B247-ECF9-426F-9F70-3B5B41C22E88"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q230"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GE"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q232-AB29B87B-59AD-4E1B-8000-14104B63EDE3"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q232"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KZ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q235-E648DA1F-0B4E-4CE1-A3B3-32264B2531AD"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q235"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MC"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q236-B73485CB-8D76-4F8D-82F2-15A1FFDF845A"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q236"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ME"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q237-4fab5dd8-4325-527c-93a0-c13c6d78221a"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q237"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VA"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q238-8A6F5D48-7259-460B-87DD-2FD83FE8A432"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q238"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SM"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q241-3D780BD4-1224-4A6F-8FCC-8482F4AFCFF9"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q241"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CU"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q242-451F3FA6-B977-418D-92F8-876E537BC87E"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q242"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BZ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q21203-df79fd19-4f8f-e07a-88dd-2a620cb19a21"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q21203"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AW"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q25279-41ae2a2b-4f09-ec03-6f26-f028a62abbc7"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25279"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CW"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q25362-b4f7adc8-49b9-2dc3-77af-67b6632575c5"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25362"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BL"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q26273-70be1e36-48e4-5072-8131-49a4c8bbc42b"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q26273"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SX"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q219060-f75dc122-49a9-aacc-75a5-c9637744d128"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q219060"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PS"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q77-5368D08D-BBA3-492B-BFF6-E1F6A9FDFECE"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "UY"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q79-C796917F-99BF-4340-A624-AC48054444BC"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "EG"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q96-FF212C19-AFD2-49DC-81FE-1EDBC2F3D6D7"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q96"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MX"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q695-D88B89CA-D511-4AA5-AB07-C0B53248AA07"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q695"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PW"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q702-367A34E1-2F27-469D-87FC-B7521177F1B0"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q702"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "FM"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q709-ddb8d6c1-4b28-2cb2-c1d6-851033a1557d"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q709"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MH"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q711-db48979d-4579-72c8-a437-0f37d859bcfc"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q711"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MN"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q717-6D8941F5-3B64-45DA-8DEC-C161B34B7C8C"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q717"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VE"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q733-EBC5FC3B-22AA-44EF-AC13-CFF8D2DAE2DB"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q733"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PY"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q736-C61C07AD-779A-499F-A2C6-CF649E98D1E0"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q736"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "EC"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q739-1A1C6404-C4E2-4E9E-B7F7-487580B6C550"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q739"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CO"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q750-A7A421B4-BC83-4DB4-AB5A-7BAA5833426A"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q750"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BO"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q774-72DF75D8-CE69-4EA8-90DF-028DA74646C9"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q774"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GT"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q783-A0442632-C319-45C3-9754-0C644C5D4454"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q783"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "HN"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q786-2FD6143C-748A-4B8F-B1F0-0BDD18295219"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q786"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DO"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q790-D136FCF2-F21F-4CC3-8A4A-C67568949FEA"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q790"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "HT"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q792-29ADD13D-D21E-4D6D-92F2-C90C10995F43"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q792"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SV"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q794-9FC4C62F-6F2E-4B84-B1C7-C715CB27AEC7"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q794"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q796-557F1413-5977-4A2C-B3D9-CE0A0563B935"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q796"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IQ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q800-0AA8DBB1-2379-407A-ACE1-923366A45631"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q800"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q801-0239c4e2-468e-8850-19e7-e9e000deaf12"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q801"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IL"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q804-D8DE70C7-6586-4EEA-A31F-15EC1E6666F2"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q804"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PA"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q805-335AF0B8-7154-49F0-A1BC-493912B88A52"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q805"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "YE"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q810-20ED5D8A-9DC0-4F9E-B0C8-6D1BB0A3CEC9"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q810"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "JO"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q811-5D6F47BB-D8D6-416C-975F-7B7115A3EDAE"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q811"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NI"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q813-BA0ABC20-BE25-4C54-986E-12DBDD31A5E3"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q813"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KG"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q817-E09D161B-D8F6-4E04-B43E-89E6418660C5"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q817"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KW"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q819-5D30D9EC-D6F3-4D6C-A666-F4D7E96537A6"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q819"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LA"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q822-AFD7EBFD-883A-4C91-A8CC-A804B882612C"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q822"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LB"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q836-F25F2E2E-78E8-4FF4-B097-0181C412D438"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q836"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MM"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q842-2495B97F-1B13-4C88-9070-FEDF9ECA60EC"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q842"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "OM"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q846-171C7A5A-9F1B-4E27-8E17-32EFA35D44BE"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q846"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "QA"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q851-886aee3c-4ed1-8d55-32e9-c6f498d08609"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q851"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SA"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q858-4126472C-9EBF-4E38-8281-9E4128C6FDE2"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q858"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SY"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q863-8C0C1BB2-F148-4DC6-88FE-3E9B32A8F404"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q863"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TJ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q865-98238F12-2281-4828-AA1A-C52505DB1F6C"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q865"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TW"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q874-3BB95942-DF5C-4FB2-A239-00524C63CA44"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q874"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TM"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q878-DF6C9CFA-26C9-4318-8A58-C91A4576FC09"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q878"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AE"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q881-156BE3E6-98C3-4444-9D08-8D301922D681"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q881"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VN"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q884-5646cf84-4d52-e40a-dec7-b5adaab3f4e9"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q884"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KR"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q889-FF477A2E-74EF-4387-94DF-9D251E6E34CE"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q889"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AF"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q912-93637FF4-4078-457B-AE46-2BB34146E050"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q912"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ML"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q916-DC49F4BA-D04D-456B-AD93-10042A684D4A"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q916"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AO"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q928-7E9CBEAF-A974-42F8-8A66-AD4E8FB39416"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q928"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PH"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q929-E2F09DD6-AC18-45AC-BB13-FF3F551A56E8"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q929"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CF"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q945-6DFF28E4-AD44-4D24-8241-386C95E6D732"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q945"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TG"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q948-46F7367E-2A11-4D6B-833B-17B5A4E1BDF2"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TN"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q958-9EF64190-6E37-49BF-99ED-7ED451EE6B2C"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q958"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SS"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q962-BDA5B2C3-0EFE-4CBD-A7B9-5E0A5D65DE68"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q962"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BJ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q965-88AD546D-244D-4B41-9583-5A3DFD0DBC95"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q965"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BF"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q967-7682E04A-B32D-48E6-A975-90F8B0CBBA01"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q967"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BI"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q970-229FA3B4-4D20-41AE-B25E-607F82C75FBE"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q970"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KM"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q971-2518C1F8-A854-46B7-80F5-AB77D658EFCD"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q971"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CG"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q974-57EECCC9-1533-4B0F-95C0-EBBBCE03EDDA"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q974"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CD"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q977-9C7E2500-89E8-46B0-9CD1-206DD684FC22"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q977"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DJ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q983-A04CFADB-6868-44D2-B6C6-001B2F11A662"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q983"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GQ"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q986-A9ABA456-7719-4166-AA52-20FF328B7944"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q986"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ER"
+      }
+    }, {
+      "side" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14565199"
+      },
+      "statement" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/statement/Q842829-321b70be-4137-f286-8654-e48dbd8f1c74"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q842829"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SJ"
+      }
+    } ]
+  }
+}

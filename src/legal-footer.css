@@ -1,0 +1,26 @@
+.site-footer {
+  flex-wrap: wrap;
+}
+
+.site-footer .footer-legal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  font-size: .75rem;
+  letter-spacing: 0;
+}
+
+.footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: var(--progress-soft, #9da99d);
+  text-underline-offset: .2em;
+  text-decoration: none;
+}
+
+.footer-legal a:is(:hover, :focus-visible) {
+  color: var(--lime);
+  text-decoration: underline;
+}

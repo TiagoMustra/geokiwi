@@ -1,0 +1,709 @@
+schema_version: 1
+checked_at: 2026-11-18
+source: Wikidata P36 linked to the same city entities; Natural Earth/GeoNames
+  fallback and missing cases in reports.
+relationships:
+  - country_id: "533"
+    city_ids:
+      - city-q131243
+  - country_id: "004"
+    city_ids:
+      - city-q5838
+  - country_id: "024"
+    city_ids:
+      - city-q3897
+  - country_id: "660"
+    city_ids:
+      - city-q30994
+  - country_id: "248"
+    city_ids:
+      - city-q48329
+  - country_id: "008"
+    city_ids:
+      - city-q19689
+  - country_id: "020"
+    city_ids:
+      - city-q1863
+  - country_id: "784"
+    city_ids:
+      - city-q1519
+  - country_id: "032"
+    city_ids:
+      - city-q1486
+  - country_id: "051"
+    city_ids:
+      - city-q1953
+  - country_id: "016"
+    city_ids:
+      - city-q51678
+  - country_id: "028"
+    city_ids:
+      - city-q36262
+  - country_id: "036"
+    city_ids:
+      - city-q3114
+  - country_id: "040"
+    city_ids:
+      - city-q1741
+  - country_id: "031"
+    city_ids:
+      - city-q9248
+  - country_id: "108"
+    city_ids:
+      - city-q167551
+  - country_id: "056"
+    city_ids:
+      - city-q239
+  - country_id: "204"
+    city_ids:
+      - city-q3799
+      - city-q43595
+  - country_id: "854"
+    city_ids:
+      - city-q3777
+  - country_id: "050"
+    city_ids:
+      - city-q1354
+  - country_id: "100"
+    city_ids:
+      - city-q472
+  - country_id: "048"
+    city_ids:
+      - city-q3882
+  - country_id: "044"
+    city_ids:
+      - city-q2467
+  - country_id: "070"
+    city_ids:
+      - city-q11194
+  - country_id: "652"
+    city_ids:
+      - city-q34112
+  - country_id: "654"
+    city_ids:
+      - city-q30970
+  - country_id: "112"
+    city_ids:
+      - city-q2280
+  - country_id: "084"
+    city_ids:
+      - city-q3043
+  - country_id: "060"
+    city_ids:
+      - city-q30985
+  - country_id: "068"
+    city_ids:
+      - city-q2907
+      - city-q1491
+  - country_id: "076"
+    city_ids:
+      - city-q2844
+  - country_id: "052"
+    city_ids:
+      - city-q36168
+  - country_id: "096"
+    city_ids:
+      - city-q9279
+  - country_id: "064"
+    city_ids:
+      - city-q9270
+  - country_id: "072"
+    city_ids:
+      - city-q3919
+  - country_id: "140"
+    city_ids:
+      - city-q3832
+  - country_id: "124"
+    city_ids:
+      - city-q1930
+  - country_id: "756"
+    city_ids:
+      - city-q70
+  - country_id: "152"
+    city_ids:
+      - city-q2887
+  - country_id: "156"
+    city_ids:
+      - city-q956
+  - country_id: "384"
+    city_ids:
+      - city-q3768
+  - country_id: "120"
+    city_ids:
+      - city-q3808
+  - country_id: "180"
+    city_ids:
+      - city-q3838
+  - country_id: "178"
+    city_ids:
+      - city-q3844
+  - country_id: "184"
+    city_ids:
+      - city-q170482
+  - country_id: "170"
+    city_ids:
+      - city-q2841
+  - country_id: "174"
+    city_ids:
+      - city-q3901
+  - country_id: "132"
+    city_ids:
+      - city-q3751
+  - country_id: "188"
+    city_ids:
+      - city-q3070
+  - country_id: "192"
+    city_ids:
+      - city-q1563
+  - country_id: "531"
+    city_ids:
+      - city-q132679
+  - country_id: "136"
+    city_ids:
+      - city-q172996
+  - country_id: "196"
+    city_ids:
+      - city-q3856
+  - country_id: "203"
+    city_ids:
+      - city-q1085
+  - country_id: "276"
+    city_ids:
+      - city-q64
+  - country_id: "262"
+    city_ids:
+      - city-q3604
+  - country_id: "212"
+    city_ids:
+      - city-q36281
+  - country_id: "208"
+    city_ids:
+      - city-q1748
+  - country_id: "214"
+    city_ids:
+      - city-q34820
+  - country_id: "012"
+    city_ids:
+      - city-q3561
+  - country_id: "218"
+    city_ids:
+      - city-q2900
+  - country_id: "818"
+    city_ids:
+      - city-q85
+  - country_id: "232"
+    city_ids:
+      - city-q3642
+  - country_id: "732"
+    city_ids: []
+  - country_id: "724"
+    city_ids:
+      - city-q2807
+  - country_id: "233"
+    city_ids:
+      - city-q1770
+  - country_id: "231"
+    city_ids:
+      - city-q3624
+  - country_id: "246"
+    city_ids:
+      - city-q1757
+  - country_id: "242"
+    city_ids:
+      - city-q38807
+  - country_id: "238"
+    city_ids:
+      - city-q12245
+  - country_id: "250"
+    city_ids:
+      - city-q90
+  - country_id: "234"
+    city_ids:
+      - city-q10704
+  - country_id: "583"
+    city_ids:
+      - city-q42751
+  - country_id: "266"
+    city_ids:
+      - city-q3825
+  - country_id: "826"
+    city_ids:
+      - city-q84
+  - country_id: "268"
+    city_ids:
+      - city-q994
+  - country_id: "831"
+    city_ids:
+      - city-q174262
+  - country_id: "288"
+    city_ids:
+      - city-q3761
+  - country_id: "324"
+    city_ids:
+      - city-q3733
+  - country_id: "270"
+    city_ids:
+      - city-q3726
+  - country_id: "624"
+    city_ids:
+      - city-q3739
+  - country_id: "226"
+    city_ids:
+      - city-q1140136
+  - country_id: "300"
+    city_ids:
+      - city-q1524
+  - country_id: "308"
+    city_ids:
+      - city-q41547
+  - country_id: "304"
+    city_ids:
+      - city-q226
+  - country_id: "320"
+    city_ids:
+      - city-q1555
+  - country_id: "316"
+    city_ids:
+      - city-q30988
+  - country_id: "328"
+    city_ids:
+      - city-q10717
+  - country_id: "344"
+    city_ids: []
+  - country_id: "340"
+    city_ids:
+      - city-q3238
+  - country_id: "191"
+    city_ids:
+      - city-q1435
+  - country_id: "332"
+    city_ids:
+      - city-q34261
+  - country_id: "348"
+    city_ids:
+      - city-q1781
+  - country_id: "360"
+    city_ids:
+      - city-q3630
+  - country_id: "833"
+    city_ids:
+      - city-q18569
+  - country_id: "356"
+    city_ids:
+      - city-q987
+  - country_id: "086"
+    city_ids:
+      - city-q184851
+  - country_id: "372"
+    city_ids:
+      - city-q1761
+  - country_id: "364"
+    city_ids:
+      - city-q3616
+  - country_id: "368"
+    city_ids:
+      - city-q1530
+  - country_id: "352"
+    city_ids:
+      - city-q1764
+  - country_id: "376"
+    city_ids:
+      - city-q1218
+  - country_id: "380"
+    city_ids:
+      - city-q220
+  - country_id: "388"
+    city_ids:
+      - city-q34692
+  - country_id: "832"
+    city_ids:
+      - city-q147738
+  - country_id: "400"
+    city_ids:
+      - city-q3805
+  - country_id: "392"
+    city_ids:
+      - city-q1490
+  - country_id: "398"
+    city_ids:
+      - city-q1520
+  - country_id: "404"
+    city_ids:
+      - city-q3870
+  - country_id: "417"
+    city_ids:
+      - city-q9361
+  - country_id: "116"
+    city_ids:
+      - city-q1850
+  - country_id: "296"
+    city_ids:
+      - city-q131233
+  - country_id: "659"
+    city_ids:
+      - city-q41295
+  - country_id: "410"
+    city_ids:
+      - city-q8684
+  - country_id: "414"
+    city_ids:
+      - city-q35178
+  - country_id: "418"
+    city_ids:
+      - city-q9326
+  - country_id: "422"
+    city_ids:
+      - city-q3820
+  - country_id: "430"
+    city_ids:
+      - city-q3748
+  - country_id: "434"
+    city_ids:
+      - city-q3579
+  - country_id: "662"
+    city_ids:
+      - city-q41699
+  - country_id: "438"
+    city_ids:
+      - city-q1844
+  - country_id: "144"
+    city_ids:
+      - city-q41963
+      - city-q35381
+  - country_id: "426"
+    city_ids:
+      - city-q3909
+  - country_id: "440"
+    city_ids:
+      - city-q216
+  - country_id: "442"
+    city_ids:
+      - city-q1842
+  - country_id: "428"
+    city_ids:
+      - city-q1773
+  - country_id: "663"
+    city_ids:
+      - city-q200605
+  - country_id: "504"
+    city_ids:
+      - city-q3551
+  - country_id: "492"
+    city_ids:
+      - "492"
+  - country_id: "498"
+    city_ids:
+      - city-q21197
+  - country_id: "450"
+    city_ids:
+      - city-q3915
+  - country_id: "462"
+    city_ids:
+      - city-q9347
+  - country_id: "484"
+    city_ids:
+      - city-q1489
+  - country_id: "584"
+    city_ids:
+      - city-q12919
+  - country_id: "807"
+    city_ids:
+      - city-q384
+  - country_id: "466"
+    city_ids:
+      - city-q3703
+  - country_id: "470"
+    city_ids:
+      - city-q23800
+  - country_id: "104"
+    city_ids:
+      - city-q37400
+  - country_id: "499"
+    city_ids:
+      - city-q23564
+  - country_id: "496"
+    city_ids:
+      - city-q23430
+  - country_id: "580"
+    city_ids:
+      - city-q49755159
+  - country_id: "508"
+    city_ids:
+      - city-q3889
+  - country_id: "478"
+    city_ids:
+      - city-q3688
+  - country_id: "500"
+    city_ids:
+      - city-q30990
+      - city-q31006
+  - country_id: "480"
+    city_ids:
+      - city-q3929
+  - country_id: "454"
+    city_ids:
+      - city-q3876
+  - country_id: "458"
+    city_ids:
+      - city-q1865
+      - city-q182378
+  - country_id: "516"
+    city_ids:
+      - city-q3935
+  - country_id: "540"
+    city_ids:
+      - city-q9733
+  - country_id: "562"
+    city_ids:
+      - city-q3674
+  - country_id: "574"
+    city_ids:
+      - city-q30963
+  - country_id: "566"
+    city_ids:
+      - city-q3787
+  - country_id: "558"
+    city_ids:
+      - city-q131546626
+  - country_id: "570"
+    city_ids:
+      - city-q30966
+  - country_id: "528"
+    city_ids:
+      - city-q727
+  - country_id: "578"
+    city_ids:
+      - city-q585
+  - country_id: "524"
+    city_ids:
+      - city-q3037
+  - country_id: "520"
+    city_ids:
+      - city-q31026
+  - country_id: "554"
+    city_ids:
+      - city-q23661
+  - country_id: "512"
+    city_ids:
+      - city-q3826
+  - country_id: "586"
+    city_ids:
+      - city-q1362
+  - country_id: "591"
+    city_ids:
+      - city-q3306
+  - country_id: "612"
+    city_ids:
+      - city-q48273
+  - country_id: "604"
+    city_ids:
+      - city-q2868
+  - country_id: "608"
+    city_ids:
+      - city-q1461
+  - country_id: "585"
+    city_ids:
+      - city-q515229
+  - country_id: "598"
+    city_ids:
+      - city-q36526
+  - country_id: "616"
+    city_ids:
+      - city-q270
+  - country_id: "630"
+    city_ids:
+      - city-q41211
+  - country_id: "408"
+    city_ids:
+      - city-q18808
+  - country_id: "620"
+    city_ids:
+      - city-q597
+  - country_id: "600"
+    city_ids:
+      - city-q2933
+  - country_id: "275"
+    city_ids:
+      - city-q212938
+      - city-q158119
+  - country_id: "258"
+    city_ids:
+      - city-q130800
+  - country_id: "634"
+    city_ids:
+      - city-q3861
+  - country_id: "642"
+    city_ids:
+      - city-q19660
+  - country_id: "643"
+    city_ids:
+      - city-q649
+  - country_id: "646"
+    city_ids:
+      - city-q3859
+  - country_id: "682"
+    city_ids:
+      - city-q3692
+  - country_id: "729"
+    city_ids:
+      - city-q1963
+  - country_id: "686"
+    city_ids:
+      - city-q3718
+  - country_id: "702"
+    city_ids:
+      - "702"
+  - country_id: "090"
+    city_ids:
+      - city-q40921
+  - country_id: "694"
+    city_ids:
+      - city-q3780
+  - country_id: "222"
+    city_ids:
+      - city-q3110
+  - country_id: "674"
+    city_ids:
+      - city-q1848
+  - country_id: "706"
+    city_ids:
+      - city-q2449
+  - country_id: "666"
+    city_ids:
+      - city-q185678
+  - country_id: "688"
+    city_ids:
+      - city-q3711
+  - country_id: "728"
+    city_ids:
+      - city-q1947
+  - country_id: "678"
+    city_ids:
+      - city-q3932
+  - country_id: "740"
+    city_ids:
+      - city-q3001
+  - country_id: "703"
+    city_ids:
+      - city-q1780
+  - country_id: "705"
+    city_ids:
+      - city-q437
+  - country_id: "752"
+    city_ids:
+      - city-q1754
+  - country_id: "748"
+    city_ids:
+      - city-q101418
+      - city-q3904
+  - country_id: "534"
+    city_ids:
+      - city-q30958
+  - country_id: "690"
+    city_ids:
+      - city-q3940
+  - country_id: "760"
+    city_ids:
+      - city-q3766
+  - country_id: "796"
+    city_ids:
+      - city-q34205
+  - country_id: "148"
+    city_ids:
+      - city-q3659
+  - country_id: "768"
+    city_ids:
+      - city-q3792
+  - country_id: "764"
+    city_ids:
+      - city-q1861
+  - country_id: "762"
+    city_ids:
+      - city-q9365
+  - country_id: "795"
+    city_ids:
+      - city-q23438
+  - country_id: "626"
+    city_ids:
+      - city-q9310
+  - country_id: "776"
+    city_ids:
+      - city-q38834
+  - country_id: "780"
+    city_ids:
+      - city-q39178
+  - country_id: "788"
+    city_ids:
+      - city-q3572
+  - country_id: "792"
+    city_ids:
+      - city-q3640
+  - country_id: "158"
+    city_ids:
+      - city-q1867
+  - country_id: "834"
+    city_ids:
+      - city-q3866
+  - country_id: "800"
+    city_ids:
+      - city-q3894
+  - country_id: "804"
+    city_ids:
+      - city-q1899
+  - country_id: "858"
+    city_ids:
+      - city-q1335
+  - country_id: "840"
+    city_ids:
+      - city-q61
+  - country_id: "860"
+    city_ids:
+      - city-q269
+  - country_id: "336"
+    city_ids:
+      - "336"
+  - country_id: "670"
+    city_ids:
+      - city-q41474
+  - country_id: "862"
+    city_ids:
+      - city-q1533
+  - country_id: "092"
+    city_ids:
+      - city-q179431
+  - country_id: "850"
+    city_ids:
+      - city-q51681
+  - country_id: "704"
+    city_ids:
+      - city-q1858
+  - country_id: "548"
+    city_ids:
+      - city-q37806
+  - country_id: "876"
+    city_ids:
+      - city-q31002
+  - country_id: "882"
+    city_ids:
+      - city-q36260
+  - country_id: "887"
+    city_ids:
+      - city-q2471
+      - city-q131694
+  - country_id: "710"
+    city_ids:
+      - city-q3926
+      - city-q37701
+      - city-q5465
+  - country_id: "894"
+    city_ids:
+      - city-q3881
+  - country_id: "716"
+    city_ids:
+      - city-q3921
+  - country_id: "383"
+    city_ids:
+      - city-q25270
+  - country_id: "798"
+    city_ids:
+      - city-q34126

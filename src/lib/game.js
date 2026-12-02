@@ -1,4 +1,5 @@
 import { getGameStorage } from '../auth/game-storage.js';
+import { capitalName } from '../i18n/locale.js';
 import { validRegion } from './regions.js';
 /** Rules shared by all four game modes. No UI or network dependencies. */
 export const POINTS = 100;
@@ -10,7 +11,9 @@ export function normalizeAnswer(value = '') {
 export function matchesAnswer(country, mode, value) {
   const normalized = normalizeAnswer(value);
   if (!normalized) return false;
-  const accepted = mode === 4 ? country.capitais_aceitas : country.aliases;
+  const accepted = mode === 4
+    ? [...country.capitais_aceitas, capitalName(country, 'pt'), capitalName(country, 'en')]
+    : country.aliases;
   return accepted.some(answer => normalizeAnswer(answer) === normalized);
 }
 

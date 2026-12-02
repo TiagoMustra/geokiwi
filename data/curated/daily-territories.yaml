@@ -1,0 +1,39 @@
+checked_at: 2026-11-19
+definition: >
+  Confirmed links for the 35-entity GeoKiwi territory catalogue. UK Crown
+  dependencies and the freely associated states of the New Zealand realm
+  are outside direct administration. Danish and Dutch entries refer to the
+  constitutional realm. Territories retain their own geography.
+administrators:
+  - iso3: GBR
+    territories: [AIA, BMU, CYM, FLK, MSR, PCN, SHN, TCA, VGB]
+    insular: [AIA, BMU, CYM, FLK, MSR, PCN, SHN, TCA, VGB]
+    sources:
+      - https://www.gov.uk/government/publications/geographical-names-and-information
+  - iso3: AUS
+    territories: [NFK]
+    insular: [NFK]
+    sources:
+      - https://www.ga.gov.au/scientific-topics/national-location-information/geography/external-territories
+  - iso3: FRA
+    territories: [BLM, MAF, NCL, PYF, SPM, WLF]
+    insular: [BLM, MAF, NCL, PYF, SPM, WLF]
+    sources:
+      - https://www.outre-mer.gouv.fr/?artpage=3-3&presentation-nouvelle-caledonie.html=
+  - iso3: USA
+    territories: [ASM, GUM, MNP, PRI, VIR]
+    insular: [ASM, GUM, MNP, PRI, VIR]
+    sources:
+      - https://www.doi.gov/oia/islands/politicatypes
+  - iso3: NLD
+    territories: [ABW, CUW, SXM]
+    insular: [ABW, CUW, SXM]
+    relationship: constituent countries of the Kingdom, with autonomous institutions
+    sources:
+      - https://www.government.nl/themes/government-and-democracy/caribbean-parts-of-the-kingdom/question-and-answer/what-are-the-different-parts-of-the-kingdom-of-the-netherlands
+  - iso3: DNK
+    territories: [FRO, GRL]
+    insular: [FRO, GRL]
+    relationship: self-governing territories in the Kingdom
+    sources:
+      - https://um.dk/en/foreign-policy/the-arctic/greenland-and-the-faroe-islands/

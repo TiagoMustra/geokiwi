@@ -42,13 +42,39 @@ export function readCapitalRecord(scope, storage) {
   return Math.max(...['sem-verde','normal','dificil'].map(setting => readExtraRecord('capitais', `${scope}:${setting}:v2`, storage)));
 }
 
-/** Namespaces individual municipality practice separately from full runs. */
-export function extraScope(kind, region = 'mundo', includeTerritories = false, municipalityId = null) {
+let municipalityFeatures;
+export function loadMunicipalityFeatures() {
+  municipalityFeatures ||= fetch('/maps/municipios.json').then(async response => {
+    if (!response.ok) throw new Error('Municipality map unavailable');
+    const map = await response.json();
+    if (!Array.isArray(map.features) || !map.features.length) throw new Error('Invalid municipality map');
+    return map.features;
+  }).catch(error => {
+    municipalityFeatures = undefined;
+    throw error;
+  });
+  return municipalityFeatures;
+}
+
+function districtList(selection) {
+  if (Array.isArray(selection)) return [...new Set(selection)].sort();
+  return selection ? [selection] : [];
+}
+
+/** Keep the same save key for a single district as in earlier versions. */
+export function extraScope(kind, region = 'mundo', includeTerritories = false, districtSelection = null) {
   if (kind === 'capitais') return `${region}:${includeTerritories ? 'territorios' : 'paises'}`;
-  if (kind === 'municipios' && municipalityId) return `${region}:distrito:${municipalityId}`;
+  if (kind === 'municipios') {
+    const ids = districtList(districtSelection);
+    if (ids.length === 1) return `${region}:distrito:${ids[0]}`;
+    if (ids.length > 1) return `${region}:distritos:${ids.join('+')}`;
+  }
   return region;
 }
-export function extraQueueIds(kind, features, municipalityId = null) {
+
+export function extraQueueIds(kind, features, districtSelection = null) {
   const ids = features.map(feature => String(feature.id));
-  return kind === 'municipios' && municipalityId ? ids.filter(id => id.startsWith(municipalityId)) : ids;
+  if (kind !== 'municipios') return ids;
+  const selected = new Set(districtList(districtSelection));
+  return selected.size ? ids.filter(id => selected.has(id.slice(0, 2))) : ids;
 }

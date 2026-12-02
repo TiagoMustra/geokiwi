@@ -34,9 +34,10 @@ test('completion respects the region, is target-independent and does not mutate 
   assert.equal(getNameSuggestions(countries, 3, 's').length, 0);
 });
 
-test('suggested Portuguese, English and capital names are valid answers with no duplicate capitals or answer associations', () => {
-  const english = getNameSuggestions(countries, 2, 'south', 230);
+test('suggested names use the active language and are valid answers without duplicate capitals', () => {
+  const english = getNameSuggestions(countries, 2, 'south', 230, 'en');
   assert.ok(english.some(item => item.value === 'South Africa'));
+  assert.deepEqual(getNameSuggestions(countries, 2, 'south', 230, 'pt'), []);
   for (const item of english) assert.ok(countries.some(country => matchesAnswer(country, 2, item.value)));
   const capitals = getNameSuggestions(countries, 4, 'king', 230);
   assert.ok(capitals.some(item => item.value === 'Kingston'));
@@ -46,6 +47,16 @@ test('suggested Portuguese, English and capital names are valid answers with no 
     assert.ok(countries.some(country => matchesAnswer(country, 4, item.value)));
   }
   assert.ok(getNameSuggestions(countries, 2, 's').length <= 6);
+});
+
+test('autocomplete offers just Lisboa in Portuguese and Lisbon in English', () => {
+  const portugal = countries.filter(country => country.id === '620');
+  for (const [locale, name] of [['pt', 'Lisboa'], ['en', 'Lisbon']]) {
+    assert.deepEqual(getNameSuggestions(portugal, 4, 'lisb', 6, locale).map(item => item.label), [name]);
+    assert.ok(matchesAnswer(portugal[0], 4, name));
+  }
+  assert.deepEqual(getNameSuggestions(portugal, 4, 'lisbon', 6, 'pt'), []);
+  assert.deepEqual(getNameSuggestions(portugal, 4, 'lisboa', 6, 'en'), []);
 });
 
 test('keyboard navigation wraps through suggestions without changing the typed answer', () => {

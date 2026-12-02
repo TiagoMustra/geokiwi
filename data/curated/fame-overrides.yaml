@@ -1,0 +1,5 @@
+schema_version: 1
+checked_at: 2026-11-18
+source: Manual review of reports/daily-fame.json; no adjustments yet.
+overrides: []
+# Entries: { entity_id: '620', value: 0.7, reason: 'Explanation', reviewed_at: 'YYYY-MM-DD' }

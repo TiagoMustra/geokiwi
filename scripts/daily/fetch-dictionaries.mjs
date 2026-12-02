@@ -1,0 +1,13 @@
+import { readFile,writeFile } from 'node:fs/promises';
+import { wikidataEntities } from './http.mjs';
+import { digest } from './catalog.mjs';
+const root=new URL('../../data/daily/phase2/',import.meta.url);
+const countries=JSON.parse(await readFile(new URL('country-wikidata.json',root),'utf8'));
+const ids=Object.values(countries).flatMap(e=>['P37','P38','P1622'].flatMap(p=>(e.claims[p]||[]).map(s=>s.mainsnak.datavalue?.value?.id).filter(Boolean)));
+const dictionary=await wikidataEntities([...ids,'Q182500','Q7785','Q7184','Q458','Q1969730','Q19771','Q7795','Q243630','Q7172','Q182814','Q15180']);
+const keep=new Set(['P218','P220','P498']);
+const data=Object.fromEntries(Object.entries(dictionary).map(([id,e])=>[id,{id,lastrevid:e.lastrevid,labels:e.labels,claims:Object.fromEntries(Object.entries(e.claims||{}).filter(([p])=>keep.has(p)))}]));
+const bytes=JSON.stringify(data);await writeFile(new URL('dictionaries.json',root),bytes);
+const manifest=JSON.parse(await readFile(new URL('manifest.json',root),'utf8'));
+manifest.sources['dictionaries.json']={url:'https://www.wikidata.org/w/api.php?action=wbgetentities',retrieved_at:new Date().toISOString(),sha256:digest(bytes)};
+await writeFile(new URL('manifest.json',root),JSON.stringify(manifest,null,2));

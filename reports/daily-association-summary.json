@@ -1,0 +1,3545 @@
+{
+  "rows": 4958,
+  "eligible": 678,
+  "pending": 3906,
+  "suspect": [
+    {
+      "filter_id": "name-en-length-5",
+      "description": "countries whose common English name satisfies name length 5; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "585",
+      "name": "Palau",
+      "fame": 0.7319480968726635,
+      "association": 0.3,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-length-6",
+      "description": "countries whose common English name satisfies name length 6; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "270",
+      "name": "Gambia",
+      "fame": 0.805499896836487,
+      "association": 0.4,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-length-7",
+      "description": "countries whose common English name satisfies name length 7; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "180",
+      "name": "DR Congo",
+      "fame": 0.9126423975217949,
+      "association": 0.3,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-length-9",
+      "description": "countries whose common English name satisfies name length 9; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "032",
+      "name": "Argentina",
+      "fame": 0.9104402043064665,
+      "association": 0.3,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-length-9",
+      "description": "countries whose common English name satisfies name length 9; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "036",
+      "name": "Australia",
+      "fame": 0.9150776288931688,
+      "association": 0.4,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-length-9",
+      "description": "countries whose common English name satisfies name length 9; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "132",
+      "name": "Cape Verde",
+      "fame": 0.8190957148510242,
+      "association": 0.4,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-length-9",
+      "description": "countries whose common English name satisfies name length 9; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "360",
+      "name": "Indonesia",
+      "fame": 0.9371150383190879,
+      "association": 0.3,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-length-9",
+      "description": "countries whose common English name satisfies name length 9; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "862",
+      "name": "Venezuela",
+      "fame": 0.8928992029212991,
+      "association": 0.3,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-starts-with-b",
+      "description": "countries whose common English name satisfies name starts with b; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "204",
+      "name": "Benin",
+      "fame": 0.8433134036012951,
+      "association": 0.4,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-starts-with-s",
+      "description": "countries whose common English name satisfies name starts with s; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "678",
+      "name": "São Tomé and Príncipe",
+      "fame": 0.7594842725179345,
+      "association": 0.3,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-starts-with-s",
+      "description": "countries whose common English name satisfies name starts with s; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "670",
+      "name": "Saint Vincent and the Grenadines",
+      "fame": 0.7348137698974154,
+      "association": 0.3,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "124",
+      "name": "Canada",
+      "fame": 0.9265783844323197,
+      "association": 0.5,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "156",
+      "name": "China",
+      "fame": 0.9817545396594024,
+      "association": 0.3,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "226",
+      "name": "Equatorial Guinea",
+      "fame": 0.8178653903889046,
+      "association": 0.4,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "356",
+      "name": "India",
+      "fame": 0.9900090643646019,
+      "association": 0.5,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "410",
+      "name": "South Korea",
+      "fame": 0.9031953305214571,
+      "association": 0.3,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "144",
+      "name": "Sri Lanka",
+      "fame": 0.883527397483478,
+      "association": 0.4,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "807",
+      "name": "North Macedonia",
+      "fame": 0.8296277546787764,
+      "association": 0.4,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "598",
+      "name": "Papua New Guinea",
+      "fame": 0.8447520220942242,
+      "association": 0.35,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "408",
+      "name": "North Korea",
+      "fame": 0.8980857810293313,
+      "association": 0.3,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "643",
+      "name": "Russia",
+      "fame": 0.9490595045978069,
+      "association": 0.5,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "682",
+      "name": "Saudi Arabia",
+      "fame": 0.9020165542140213,
+      "association": 0.4,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-a",
+      "description": "countries whose common English name satisfies name ends with a; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "710",
+      "name": "South Africa",
+      "fame": 0.9124393793338588,
+      "association": 0.3,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-n",
+      "description": "countries whose common English name satisfies name ends with n; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "724",
+      "name": "Spain",
+      "fame": 0.9267359062239234,
+      "association": 0.2,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "name-en-ends-with-s",
+      "description": "countries whose common English name satisfies name ends with s; ignore accents, spaces and hyphens for letter counts; multiple words means whitespace-separated words.",
+      "entity_id": "784",
+      "name": "United Arab Emirates",
+      "fame": 0.8837554332763192,
+      "association": 0.05,
+      "method": "llm_draft",
+      "eligible": false,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "036",
+      "name": "Australia",
+      "fame": 0.9150776288931688,
+      "association": 0.32982200060537703,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "050",
+      "name": "Bangladesh",
+      "fame": 0.9219948800809457,
+      "association": 0.5119757226910276,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "084",
+      "name": "Belize",
+      "fame": 0.7978805046680407,
+      "association": 0.39511585194513943,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "096",
+      "name": "Brunei",
+      "fame": 0.7995572525551378,
+      "association": 0.2965074479109533,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "180",
+      "name": "DR Congo",
+      "fame": 0.9126423975217949,
+      "association": 0.4467475051226737,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "170",
+      "name": "Colombia",
+      "fame": 0.9043935476055026,
+      "association": 0.5,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "174",
+      "name": "Comoros",
+      "fame": 0.7833714288692181,
+      "association": 0.3805235565419483,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "132",
+      "name": "Cape Verde",
+      "fame": 0.8190957148510242,
+      "association": 0.2808677958577665,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "262",
+      "name": "Djibouti",
+      "fame": 0.7957025132525634,
+      "association": 0.096335865379065,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "012",
+      "name": "Algeria",
+      "fame": 0.8950591309822022,
+      "association": 0.26073938337287417,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "242",
+      "name": "Fiji",
+      "fame": 0.8049641278021054,
+      "association": 0.38184720984533416,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "320",
+      "name": "Guatemala",
+      "fame": 0.8522994660870932,
+      "association": 0.04546490175582332,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "392",
+      "name": "Japan",
+      "fame": 0.9418121052699553,
+      "association": 0.47767203489074667,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "410",
+      "name": "South Korea",
+      "fame": 0.9031953305214571,
+      "association": 0.271371660504556,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "554",
+      "name": "New Zealand",
+      "fame": 0.8719498152515709,
+      "association": 0.33968237308305144,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "674",
+      "name": "San Marino",
+      "fame": 0.7575105525573897,
+      "association": 0.068489088242824,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "728",
+      "name": "South Sudan",
+      "fame": 0.894976640749364,
+      "association": 0.3663854271801759,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "760",
+      "name": "Syria",
+      "fame": 0.8904138664907604,
+      "association": 0.22036605436560927,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "795",
+      "name": "Turkmenistan",
+      "fame": 0.8435617609414464,
+      "association": 0.33747588648425436,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "860",
+      "name": "Uzbekistan",
+      "fame": 0.8796986457837003,
+      "association": 0.19364916731037085,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "336",
+      "name": "Vatican City",
+      "fame": 0.7151385113138015,
+      "association": 0.07911868063232602,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "710",
+      "name": "South Africa",
+      "fame": 0.9124393793338588,
+      "association": 0.4430599094178273,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "894",
+      "name": "Zambia",
+      "fame": 0.8368029004785617,
+      "association": 0.2931620889826423,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-red-area-001",
+      "description": "Countries whose supplied national flag SVG has red covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "716",
+      "name": "Zimbabwe",
+      "fame": 0.8556134462074918,
+      "association": 0.4471808393983356,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "004",
+      "name": "Afghanistan",
+      "fame": 0.9028146893464453,
+      "association": 0.14927123313507754,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "020",
+      "name": "Andorra",
+      "fame": 0.7878478924349757,
+      "association": 0.04054479261672617,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "784",
+      "name": "United Arab Emirates",
+      "fame": 0.8837554332763192,
+      "association": 0.46770717334674267,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "028",
+      "name": "Antigua and Barbuda",
+      "fame": 0.7408436992806009,
+      "association": 0.2701574097478481,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "036",
+      "name": "Australia",
+      "fame": 0.9150776288931688,
+      "association": 0.3674190316133157,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "031",
+      "name": "Azerbaijan",
+      "fame": 0.8725312966662133,
+      "association": 0.1547006517978081,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "070",
+      "name": "Bosnia and Herzegovina",
+      "fame": 0.8485601633751114,
+      "association": 0.2383141200006132,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "112",
+      "name": "Belarus",
+      "fame": 0.8653026657478095,
+      "association": 0.26032081569350796,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "076",
+      "name": "Brazil",
+      "fame": 0.9444490305607893,
+      "association": 0.11336473217010659,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "064",
+      "name": "Bhutan",
+      "fame": 0.811279358002486,
+      "association": 0.356615309776048,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "072",
+      "name": "Botswana",
+      "fame": 0.8121788823288061,
+      "association": 0.32914029430219166,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "756",
+      "name": "Switzerland",
+      "fame": 0.8846676554684257,
+      "association": 0.38654115240165565,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "132",
+      "name": "Cape Verde",
+      "fame": 0.8190957148510242,
+      "association": 0.3987243656859544,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "212",
+      "name": "Dominica",
+      "fame": 0.7463680114649549,
+      "association": 0.30673855588540977,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "218",
+      "name": "Ecuador",
+      "fame": 0.8563982380060211,
+      "association": 0.09924847815793784,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "242",
+      "name": "Fiji",
+      "fame": 0.8049641278021054,
+      "association": 0.34345631393720705,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "583",
+      "name": "Micronesia",
+      "fame": 0.7260069509140543,
+      "association": 0.18922814713109323,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "270",
+      "name": "Gambia",
+      "fame": 0.805499896836487,
+      "association": 0.3818813079129867,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "328",
+      "name": "Guyana",
+      "fame": 0.8214067336584066,
+      "association": 0.271875885014087,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "332",
+      "name": "Haiti",
+      "fame": 0.8578931958223511,
+      "association": 0.1599560486508716,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "356",
+      "name": "India",
+      "fame": 0.9900090643646019,
+      "association": 0.5571972272005667,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "352",
+      "name": "Iceland",
+      "fame": 0.818831074717835,
+      "association": 0.4031128874149275,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "400",
+      "name": "Jordan",
+      "fame": 0.8583672180937483,
+      "association": 0.3580182723456071,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "404",
+      "name": "Kenya",
+      "fame": 0.8713996841991131,
+      "association": 0.32633440000251274,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "116",
+      "name": "Cambodia",
+      "fame": 0.8665227084741177,
+      "association": 0.27411077824485486,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "659",
+      "name": "Saint Kitts and Nevis",
+      "fame": 0.7380264442626248,
+      "association": 0.1503576465464926,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "418",
+      "name": "Laos",
+      "fame": 0.8389390640691939,
+      "association": 0.32941709882761094,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "434",
+      "name": "Libya",
+      "fame": 0.847122850992842,
+      "association": 0.12748825517800977,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "662",
+      "name": "Saint Lucia",
+      "fame": 0.7617197366560008,
+      "association": 0.2171069245018838,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "462",
+      "name": "Maldives",
+      "fame": 0.8131247504463743,
+      "association": 0.1221284757267253,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "104",
+      "name": "Myanmar",
+      "fame": 0.8948115419339547,
+      "association": 0.32670326910159114,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "508",
+      "name": "Mozambique",
+      "fame": 0.8533395664972587,
+      "association": 0.2167467800606659,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "516",
+      "name": "Namibia",
+      "fame": 0.8255635571052731,
+      "association": 0.2797413239643606,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "578",
+      "name": "Norway",
+      "fame": 0.8671796768634871,
+      "association": 0.42847841252506524,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "524",
+      "name": "Nepal",
+      "fame": 0.8794598993323804,
+      "association": 0.37495824069220585,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "520",
+      "name": "Nauru",
+      "fame": 0.7308102025678949,
+      "association": 0.1807554315689204,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "554",
+      "name": "New Zealand",
+      "fame": 0.8719498152515709,
+      "association": 0.3050892116796878,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "586",
+      "name": "Pakistan",
+      "fame": 0.941161375687275,
+      "association": 0.5137592507277444,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "608",
+      "name": "Philippines",
+      "fame": 0.9224676983701383,
+      "association": 0.5162243990827374,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "598",
+      "name": "Papua New Guinea",
+      "fame": 0.8447520220942242,
+      "association": 0.11644568833033317,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "408",
+      "name": "North Korea",
+      "fame": 0.8980857810293313,
+      "association": 0.4148332056883425,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "620",
+      "name": "Portugal",
+      "fame": 0.880249079413731,
+      "association": 0.128086884574495,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "275",
+      "name": "Palestine",
+      "fame": 0.8583366489649926,
+      "association": 0.4405622000164487,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "682",
+      "name": "Saudi Arabia",
+      "fame": 0.9020165542140213,
+      "association": 0.2737661715162534,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "729",
+      "name": "Sudan",
+      "fame": 0.8780728895376112,
+      "association": 0.4405622000164487,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "090",
+      "name": "Solomon Islands",
+      "fame": 0.7661676720653084,
+      "association": 0.19999186181359146,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "706",
+      "name": "Somalia",
+      "fame": 0.8612887625082607,
+      "association": 0.23858714995782987,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "728",
+      "name": "South Sudan",
+      "fame": 0.894976640749364,
+      "association": 0.24011715890373184,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "748",
+      "name": "Eswatini",
+      "fame": 0.8165183741612552,
+      "association": 0.2652448259784408,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "768",
+      "name": "Togo",
+      "fame": 0.8244192366993285,
+      "association": 0.14185802027614325,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "795",
+      "name": "Turkmenistan",
+      "fame": 0.8435617609414464,
+      "association": 0.12309750115931138,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "626",
+      "name": "Timor-Leste",
+      "fame": 0.8039526340951414,
+      "association": 0.15016267220917454,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "780",
+      "name": "Trinidad and Tobago",
+      "fame": 0.809143277174981,
+      "association": 0.29269535854992074,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "788",
+      "name": "Tunisia",
+      "fame": 0.8720091649290701,
+      "association": 0.3209635152552389,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "792",
+      "name": "Türkiye",
+      "fame": 0.9342077040355851,
+      "association": 0.2581610648735914,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "158",
+      "name": "Taiwan",
+      "fame": 0.8977285191063474,
+      "association": 0.18755207610154573,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "800",
+      "name": "Uganda",
+      "fame": 0.8703156781715757,
+      "association": 0.20487229253854705,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "840",
+      "name": "United States",
+      "fame": 1,
+      "association": 0.59817430570027,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "862",
+      "name": "Venezuela",
+      "fame": 0.8928992029212991,
+      "association": 0.10118117516778175,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "882",
+      "name": "Samoa",
+      "fame": 0.7672537034504024,
+      "association": 0.1221018188507717,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "710",
+      "name": "South Africa",
+      "fame": 0.9124393793338588,
+      "association": 0.34047206046654305,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "716",
+      "name": "Zimbabwe",
+      "fame": 0.8556134462074918,
+      "association": 0.4516102555485943,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "383",
+      "name": "Kosovo",
+      "fame": 0.8357886599810086,
+      "association": 0.1225409157859801,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-white-area-001",
+      "description": "Countries whose supplied national flag SVG has white covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "798",
+      "name": "Tuvalu",
+      "fame": 0.7180925228154814,
+      "association": 0.29441414283284695,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "028",
+      "name": "Antigua and Barbuda",
+      "fame": 0.7408436992806009,
+      "association": 0.3285810323065935,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "068",
+      "name": "Bolivia",
+      "fame": 0.8551434787663115,
+      "association": 0.0657736411870287,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "076",
+      "name": "Brazil",
+      "fame": 0.9444490305607893,
+      "association": 0.3813652489739987,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "152",
+      "name": "Chile",
+      "fame": 0.8768296015048477,
+      "association": 0.41512344424078645,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "170",
+      "name": "Colombia",
+      "fame": 0.9043935476055026,
+      "association": 0.5,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "212",
+      "name": "Dominica",
+      "fame": 0.7463680114649549,
+      "association": 0.07112379172963151,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "724",
+      "name": "Spain",
+      "fame": 0.9267359062239234,
+      "association": 0.05090329884529424,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "231",
+      "name": "Ethiopia",
+      "fame": 0.9042013109586265,
+      "association": 0.2850381462044452,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "826",
+      "name": "United Kingdom",
+      "fame": 0.9442695045383134,
+      "association": 0.45955920343121553,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "226",
+      "name": "Equatorial Guinea",
+      "fame": 0.8178653903889046,
+      "association": 0.3751735709419486,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "356",
+      "name": "India",
+      "fame": 0.9900090643646019,
+      "association": 0.14145587872195342,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "410",
+      "name": "South Korea",
+      "fame": 0.9031953305214571,
+      "association": 0.27135366682615514,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "430",
+      "name": "Liberia",
+      "fame": 0.8350849836787889,
+      "association": 0.3662743521483134,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "484",
+      "name": "Mexico",
+      "fame": 0.9368542256777742,
+      "association": 0.06900992531271619,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "499",
+      "name": "Montenegro",
+      "fame": 0.8182025050317847,
+      "association": 0.09157192073264962,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "578",
+      "name": "Norway",
+      "fame": 0.8671796768634871,
+      "association": 0.4550068680800324,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "524",
+      "name": "Nepal",
+      "fame": 0.8794598993323804,
+      "association": 0.4524235412767848,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "620",
+      "name": "Portugal",
+      "fame": 0.880249079413731,
+      "association": 0.06584783595532961,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "158",
+      "name": "Taiwan",
+      "fame": 0.8977285191063474,
+      "association": 0.4952245913051303,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "840",
+      "name": "United States",
+      "fame": 1,
+      "association": 0.5132552869511753,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-blue-area-001",
+      "description": "Countries whose supplied national flag SVG has blue covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "710",
+      "name": "South Africa",
+      "fame": 0.9124393793338588,
+      "association": 0.4427953345884906,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "784",
+      "name": "United Arab Emirates",
+      "fame": 0.8837554332763192,
+      "association": 0.46770717334674267,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "044",
+      "name": "Bahamas",
+      "fame": 0.7954587156946727,
+      "association": 0.035393131933276076,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "084",
+      "name": "Belize",
+      "fame": 0.7978805046680407,
+      "association": 0.24678927836651793,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "180",
+      "name": "DR Congo",
+      "fame": 0.9126423975217949,
+      "association": 0.034610932762158646,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "196",
+      "name": "Cyprus",
+      "fame": 0.8438804513569435,
+      "association": 0.12206182262143501,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "214",
+      "name": "Dominican Republic",
+      "fame": 0.8622833861163053,
+      "association": 0.07443362535395769,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "218",
+      "name": "Ecuador",
+      "fame": 0.8563982380060211,
+      "association": 0.1358087273214305,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "242",
+      "name": "Fiji",
+      "fame": 0.8049641278021054,
+      "association": 0.09019293556038632,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "320",
+      "name": "Guatemala",
+      "fame": 0.8522994660870932,
+      "association": 0.12997896464428388,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "332",
+      "name": "Haiti",
+      "fame": 0.8578931958223511,
+      "association": 0.1053577734040857,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "356",
+      "name": "India",
+      "fame": 0.9900090643646019,
+      "association": 0.5773502691896257,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "368",
+      "name": "Iraq",
+      "fame": 0.885359416556028,
+      "association": 0.16613522040293965,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "398",
+      "name": "Kazakhstan",
+      "fame": 0.8879325466808444,
+      "association": 0.12320323233719695,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "422",
+      "name": "Lebanon",
+      "fame": 0.8565914214482324,
+      "association": 0.30476895278773614,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "144",
+      "name": "Sri Lanka",
+      "fame": 0.883527397483478,
+      "association": 0.349329715312053,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "504",
+      "name": "Morocco",
+      "fame": 0.9009858488632004,
+      "association": 0.13797267241498706,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "498",
+      "name": "Moldova",
+      "fame": 0.8303074470572785,
+      "association": 0.10448908435812805,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "499",
+      "name": "Montenegro",
+      "fame": 0.8182025050317847,
+      "association": 0.06401802317837271,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "558",
+      "name": "Nicaragua",
+      "fame": 0.8359001572880264,
+      "association": 0.058128360117932105,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "585",
+      "name": "Palau",
+      "fame": 0.7319480968726635,
+      "association": 0.031715286140913186,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "600",
+      "name": "Paraguay",
+      "fame": 0.8349027383224616,
+      "association": 0.06520200981053677,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "222",
+      "name": "El Salvador",
+      "fame": 0.846850259509348,
+      "association": 0.08192825875931535,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "674",
+      "name": "San Marino",
+      "fame": 0.7575105525573897,
+      "association": 0.21436831865195627,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "728",
+      "name": "South Sudan",
+      "fame": 0.894976640749364,
+      "association": 0.4914668997416476,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-green-area-001",
+      "description": "Countries whose supplied national flag SVG has green covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "798",
+      "name": "Tuvalu",
+      "fame": 0.7180925228154814,
+      "association": 0.05940240595576355,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "024",
+      "name": "Angola",
+      "fame": 0.8666312130674559,
+      "association": 0.222351307994054,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "028",
+      "name": "Antigua and Barbuda",
+      "fame": 0.7408436992806009,
+      "association": 0.28702973314333363,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "854",
+      "name": "Burkina Faso",
+      "fame": 0.8755993555027642,
+      "association": 0.1587098046225668,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "084",
+      "name": "Belize",
+      "fame": 0.7978805046680407,
+      "association": 0.09596345332990054,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "076",
+      "name": "Brazil",
+      "fame": 0.9444490305607893,
+      "association": 0.4693399065886755,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "156",
+      "name": "China",
+      "fame": 0.9817545396594024,
+      "association": 0.1659685901508676,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "180",
+      "name": "DR Congo",
+      "fame": 0.9126423975217949,
+      "association": 0.35758157577444244,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "132",
+      "name": "Cape Verde",
+      "fame": 0.8190957148510242,
+      "association": 0.17021929789245402,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "212",
+      "name": "Dominica",
+      "fame": 0.7463680114649549,
+      "association": 0.3266933051426062,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "818",
+      "name": "Egypt",
+      "fame": 0.9141726956772104,
+      "association": 0.15343293866268307,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "232",
+      "name": "Eritrea",
+      "fame": 0.8357825837120282,
+      "association": 0.3034845376346764,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "242",
+      "name": "Fiji",
+      "fame": 0.8049641278021054,
+      "association": 0.10823813926554109,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "226",
+      "name": "Equatorial Guinea",
+      "fame": 0.8178653903889046,
+      "association": 0.047358616340288776,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "320",
+      "name": "Guatemala",
+      "fame": 0.8522994660870932,
+      "association": 0.10127764540279031,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "191",
+      "name": "Croatia",
+      "fame": 0.8546417424077021,
+      "association": 0.06366108996082301,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "332",
+      "name": "Haiti",
+      "fame": 0.8578931958223511,
+      "association": 0.090355201842506,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "398",
+      "name": "Kazakhstan",
+      "fame": 0.8879325466808444,
+      "association": 0.34996279564167004,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "417",
+      "name": "Kyrgyzstan",
+      "fame": 0.8510740594355934,
+      "association": 0.30380615050280557,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "659",
+      "name": "Saint Kitts and Nevis",
+      "fame": 0.7380264442626248,
+      "association": 0.28731311860929704,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "662",
+      "name": "Saint Lucia",
+      "fame": 0.7617197366560008,
+      "association": 0.3231568327324469,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "438",
+      "name": "Liechtenstein",
+      "fame": 0.7741640651001247,
+      "association": 0.18213683901122255,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "484",
+      "name": "Mexico",
+      "fame": 0.9368542256777742,
+      "association": 0.08926785535678562,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "496",
+      "name": "Mongolia",
+      "fame": 0.8416191679450316,
+      "association": 0.277550905616129,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "478",
+      "name": "Mauritania",
+      "fame": 0.8357661520850275,
+      "association": 0.24555289442059797,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "458",
+      "name": "Malaysia",
+      "fame": 0.8921074934641439,
+      "association": 0.1847894353491743,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "516",
+      "name": "Namibia",
+      "fame": 0.8255635571052731,
+      "association": 0.15847375900024163,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "558",
+      "name": "Nicaragua",
+      "fame": 0.8359001572880264,
+      "association": 0.08252209300140984,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "608",
+      "name": "Philippines",
+      "fame": 0.9224676983701383,
+      "association": 0.23481902384247605,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "598",
+      "name": "Papua New Guinea",
+      "fame": 0.8447520220942242,
+      "association": 0.2501434121783616,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "620",
+      "name": "Portugal",
+      "fame": 0.880249079413731,
+      "association": 0.2168894087432579,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "090",
+      "name": "Solomon Islands",
+      "fame": 0.7661676720653084,
+      "association": 0.32273348298815646,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "222",
+      "name": "El Salvador",
+      "fame": 0.846850259509348,
+      "association": 0.09647093150270707,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "674",
+      "name": "San Marino",
+      "fame": 0.7575105525573897,
+      "association": 0.1718276449915244,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "688",
+      "name": "Serbia",
+      "fame": 0.8609047058282923,
+      "association": 0.16030163624658775,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "728",
+      "name": "South Sudan",
+      "fame": 0.894976640749364,
+      "association": 0.1467419610234237,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "740",
+      "name": "Suriname",
+      "fame": 0.8104724755373587,
+      "association": 0.18123203933999454,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "748",
+      "name": "Eswatini",
+      "fame": 0.8165183741612552,
+      "association": 0.3707616386687454,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "762",
+      "name": "Tajikistan",
+      "fame": 0.8405665773939601,
+      "association": 0.12945196985754986,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "795",
+      "name": "Turkmenistan",
+      "fame": 0.8435617609414464,
+      "association": 0.19695765460710923,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "626",
+      "name": "Timor-Leste",
+      "fame": 0.8039526340951414,
+      "association": 0.35351195612737063,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "834",
+      "name": "Tanzania",
+      "fame": 0.8819522762523725,
+      "association": 0.3559574822456562,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "858",
+      "name": "Uruguay",
+      "fame": 0.83748086379336,
+      "association": 0.1989065159398589,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "860",
+      "name": "Uzbekistan",
+      "fame": 0.8796986457837003,
+      "association": 0.04564354645876384,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "704",
+      "name": "Vietnam",
+      "fame": 0.9121565551667611,
+      "association": 0.2792579919029475,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "548",
+      "name": "Vanuatu",
+      "fame": 0.7747061965065107,
+      "association": 0.3480788045352182,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "894",
+      "name": "Zambia",
+      "fame": 0.8368029004785617,
+      "association": 0.037019490924826794,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-yellow-area-001",
+      "description": "Countries whose supplied national flag SVG has yellow covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "798",
+      "name": "Tuvalu",
+      "fame": 0.7180925228154814,
+      "association": 0.20732830496983923,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "008",
+      "name": "Albania",
+      "fame": 0.8638388134599302,
+      "association": 0.35175342038138024,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "784",
+      "name": "United Arab Emirates",
+      "fame": 0.8837554332763192,
+      "association": 0.46770717334674267,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "084",
+      "name": "Belize",
+      "fame": 0.7978805046680407,
+      "association": 0.054813842153845285,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "052",
+      "name": "Barbados",
+      "fame": 0.7874320142364107,
+      "association": 0.18125,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "212",
+      "name": "Dominica",
+      "fame": 0.7463680114649549,
+      "association": 0.3053025309699654,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "218",
+      "name": "Ecuador",
+      "fame": 0.8563982380060211,
+      "association": 0.08064679937852463,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "242",
+      "name": "Fiji",
+      "fame": 0.8049641278021054,
+      "association": 0.06938626034742036,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "288",
+      "name": "Ghana",
+      "fame": 0.8710212353274085,
+      "association": 0.1678118210724938,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "624",
+      "name": "Guinea-Bissau",
+      "fame": 0.7976751520419616,
+      "association": 0.1509194908165719,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "328",
+      "name": "Guyana",
+      "fame": 0.8214067336584066,
+      "association": 0.21290624968001054,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "116",
+      "name": "Cambodia",
+      "fame": 0.8665227084741177,
+      "association": 0.12224835973678065,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "410",
+      "name": "South Korea",
+      "fame": 0.9031953305214571,
+      "association": 0.29374445916760145,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "662",
+      "name": "Saint Lucia",
+      "fame": 0.7617197366560008,
+      "association": 0.23303785234377697,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "438",
+      "name": "Liechtenstein",
+      "fame": 0.7741640651001247,
+      "association": 0.12519516015006332,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "144",
+      "name": "Sri Lanka",
+      "fame": 0.883527397483478,
+      "association": 0.13940442514497164,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "426",
+      "name": "Lesotho",
+      "fame": 0.8064587048887899,
+      "association": 0.18936571759428897,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "498",
+      "name": "Moldova",
+      "fame": 0.8303074470572785,
+      "association": 0.12579176327698618,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "484",
+      "name": "Mexico",
+      "fame": 0.9368542256777742,
+      "association": 0.03608439182435161,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "470",
+      "name": "Malta",
+      "fame": 0.8278710539402311,
+      "association": 0.05801625131518467,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "508",
+      "name": "Mozambique",
+      "fame": 0.8533395664972587,
+      "association": 0.43974128283950475,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "600",
+      "name": "Paraguay",
+      "fame": 0.8349027383224616,
+      "association": 0.056883012256150195,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "674",
+      "name": "San Marino",
+      "fame": 0.7575105525573897,
+      "association": 0.06419574557554418,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "728",
+      "name": "South Sudan",
+      "fame": 0.894976640749364,
+      "association": 0.4913079111327912,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "678",
+      "name": "São Tomé and Príncipe",
+      "fame": 0.7594842725179345,
+      "association": 0.18314384146529925,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "748",
+      "name": "Eswatini",
+      "fame": 0.8165183741612552,
+      "association": 0.2765875106393394,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "858",
+      "name": "Uruguay",
+      "fame": 0.83748086379336,
+      "association": 0.11135119461266084,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "710",
+      "name": "South Africa",
+      "fame": 0.9124393793338588,
+      "association": 0.3122394747358721,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "894",
+      "name": "Zambia",
+      "fame": 0.8368029004785617,
+      "association": 0.29623285815385164,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-color-black-area-001",
+      "description": "Countries whose supplied national flag SVG has black covering at least 0.1% of the flag area, including symbols.",
+      "entity_id": "716",
+      "name": "Zimbabwe",
+      "fame": 0.8556134462074918,
+      "association": 0.32033917571848747,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "854",
+      "name": "Burkina Faso",
+      "fame": 0.8755993555027642,
+      "association": 0.1587098046225668,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "152",
+      "name": "Chile",
+      "fame": 0.8768296015048477,
+      "association": 0.12200847392018857,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "156",
+      "name": "China",
+      "fame": 0.9817545396594024,
+      "association": 0.1659685901508676,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "120",
+      "name": "Cameroon",
+      "fame": 0.8744318508359199,
+      "association": 0.1068305219338868,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "262",
+      "name": "Djibouti",
+      "fame": 0.7957025132525634,
+      "association": 0.096335865379065,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "288",
+      "name": "Ghana",
+      "fame": 0.8710212353274085,
+      "association": 0.1678118210724938,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "624",
+      "name": "Guinea-Bissau",
+      "fame": 0.7976751520419616,
+      "association": 0.1509194908165719,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "191",
+      "name": "Croatia",
+      "fame": 0.8546417424077021,
+      "association": 0.028584214029192173,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "504",
+      "name": "Morocco",
+      "fame": 0.9009858488632004,
+      "association": 0.13797267241498706,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "598",
+      "name": "Papua New Guinea",
+      "fame": 0.8447520220942242,
+      "association": 0.11644568833033317,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "686",
+      "name": "Senegal",
+      "fame": 0.8591874851028596,
+      "association": 0.14317138986194133,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "706",
+      "name": "Somalia",
+      "fame": 0.8612887625082607,
+      "association": 0.23858714995782987,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "678",
+      "name": "São Tomé and Príncipe",
+      "fame": 0.7594842725179345,
+      "association": 0.18314384146529925,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "740",
+      "name": "Suriname",
+      "fame": 0.8104724755373587,
+      "association": 0.18123203933999454,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "768",
+      "name": "Togo",
+      "fame": 0.8244192366993285,
+      "association": 0.14185802027614325,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "840",
+      "name": "United States",
+      "fame": 1,
+      "association": 0.19008632907181935,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "704",
+      "name": "Vietnam",
+      "fame": 0.9121565551667611,
+      "association": 0.2792579919029475,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    },
+    {
+      "filter_id": "flag-star-reviewed-masks",
+      "description": "Countries with a star, including in coats of arms; positive coverage only for explicitly annotated SVG masks, other countries unknown.",
+      "entity_id": "882",
+      "name": "Samoa",
+      "fame": 0.7672537034504024,
+      "association": 0.1221018188507717,
+      "method": "objective",
+      "eligible": true,
+      "suspect": true,
+      "reason": "Large association/fame gap; review, not automatically an error"
+    }
+  ],
+  "problems": [
+    {
+      "filter_id": "name-en-contains-a",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-en-contains-e",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-en-contains-o",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-en-multiple-words",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-length-4",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-length-5",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-length-6",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-length-7",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-length-8",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-length-9",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-length-10",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-starts-with-a",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-starts-with-b",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-starts-with-c",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-starts-with-m",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-starts-with-s",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-ends-with-a",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-ends-with-n",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-ends-with-s",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-contains-a",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-contains-e",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-contains-o",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "name-pt-multiple-words",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "landlocked",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "continent-africa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "continent-asia",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "continent-europa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "continent-americas",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "continent-oceania",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "country-borders-zero",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "country-borders-one",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "country-borders-two-three",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "country-borders-five-plus",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "area-km2-under-1000",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "area-km2-under-100000",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "area-km2-100000-to-1000000",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "area-km2-million-plus",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "member-cplp",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "member-commonwealth",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "member-nato",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "member-eu",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "member-schengen",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "member-g20",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "member-opec",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "member-brics",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "member-arab-league",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "member-antarctic-treaty",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "member-former-ussr",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "former-colony-prt",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "former-colony-esp",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "former-colony-gbr",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "former-colony-fra",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "driving-left",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "driving-right",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q1860",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q150",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q13955",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q1321",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q5146",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q188",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q7737",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q8748",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q9299",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q652",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q7838",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q6654",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q9237",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q34340",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "official-language-q9267",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q4916",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q4917",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q861690",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q26365",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q847739",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q259502",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q181907",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q25344",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q39099",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q199462",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q25224",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q80524",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q131309",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q203722",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "currency-q8146",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "country-renamed",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "country-enclave",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "country-exclave",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "microstate-area-1000",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "geo-north",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "geo-south",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "geo-east",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "geo-west",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "geo-equator",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "geo-tropic-cancer",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "geo-tropic-capricorn",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "geo-prime-meridian",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-capital-africa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-million-africa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-altitude-1000-africa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-coast-20km-africa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-largest-africa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "territory-driving-left-africa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-capital-asia",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-million-asia",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-altitude-1000-asia",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-coast-20km-asia",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-largest-asia",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "territory-driving-left-asia",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-capital-europa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-million-europa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-altitude-1000-europa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-coast-20km-europa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-largest-europa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "territory-driving-left-europa",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-capital-americas",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-million-americas",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-altitude-1000-americas",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-coast-20km-americas",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-largest-americas",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "territory-driving-left-americas",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-capital-oceania",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-million-oceania",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-coast-20km-oceania",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "city-largest-oceania",
+      "reason": "Configured daily request limit reached; resume on another day"
+    },
+    {
+      "filter_id": "territory-driving-left-oceania",
+      "reason": "Configured daily request limit reached; resume on another day"
+    }
+  ]
+}

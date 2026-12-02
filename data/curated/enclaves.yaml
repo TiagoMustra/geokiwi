@@ -1,0 +1,25 @@
+schema_version: 1
+checked_at: 2026-11-18
+sources:
+  - https://www.wikidata.org/wiki/Q171441
+  - https://www.gov.sm/pub1/GovSM/San-Marino.html
+  - https://www.vaticanstate.va/en/state-and-government/general-informations.html
+  - https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/
+enclave_definition: Entire independent state surrounded by the land of exactly one other state; no ocean coastline.
+enclaves: [LSO, SMR, VAT]
+exclave_definition: >-
+  A detached continental portion of the state separated from its principal landmass
+  by another state's land. Includes coastal semi-exclaves, excludes ordinary islands
+  and overseas dependencies administered separately in the catalogue.
+exclave_status: candidate_list_for_review
+exclaves: [AGO, AZE, RUS, OMN, BRN, USA, ESP, DEU, ITA, CHE, BEL, HRV]
+verified_positive_examples:
+  DEU: { example: Busingen, source: 'https://www.buesingen.de/willkommen' }
+  ITA: { example: Campione d Italia, source: 'https://m4.ti.ch/user_librerie/php/GC/allegato.php?allid=90204' }
+  OMN: { example: Musandam, source: 'https://www.fm.gov.om/en/about-oman/state/oman-by-region/' }
+  BEL: { example: Baarle-Hertog, source: 'https://www.baarle-hertog.be/30-enclaves' }
+  NLD: { example: Baarle-Nassau counter-enclaves, source: 'https://www.baarle-nassau.nl/bestuur/samenwerking-met-baarle-hertog' }
+coverage: Positive examples only; all other cases remain unknown, including the candidate list above.
+notes:
+  - Exclave candidates must be reviewed against the declared scope; they are not inferred just from multipart island geometry.
+  - The exclave filter is created but remains unevaluated until the candidate list is reviewed.

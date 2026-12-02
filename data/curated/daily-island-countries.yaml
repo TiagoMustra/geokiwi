@@ -1,0 +1,15 @@
+checked_at: 2026-11-19
+definition: >
+  GeoKiwi countries whose main and remaining land is insular, including
+  countries that share an island. Australia is treated as a continental
+  landmass. A country with mainland territory and offshore islands is
+  outside this criterion. SIDS membership alone is insufficient.
+sources:
+  - https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/
+  - https://www.un.org/ohrlls/content/list-sids
+iso3_by_region:
+  africa: [CPV, COM, MDG, MUS, STP, SYC]
+  asia: [BHR, BRN, CYP, IDN, JPN, LKA, MDV, PHL, SGP, TLS, TWN]
+  europe: [GBR, IRL, ISL, MLT]
+  americas: [ATG, BHS, BRB, CUB, DMA, DOM, GRD, HTI, JAM, KNA, LCA, VCT, TTO]
+  oceania: [FJI, FSM, KIR, MHL, NRU, NZL, PLW, PNG, SLB, TON, TUV, VUT, WSM]
