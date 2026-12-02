@@ -6,8 +6,6 @@ import { MODES, REGIONS, getPool } from '../data/index.js';
 import { saveKey } from '../lib/activity.js';
 import { scoreKey } from '../lib/game.js';
 import { Icon } from './Icon.jsx';
-import KeepCorrectControl from './KeepCorrectControl.jsx';
-import MapViewControl from './MapViewControl.jsx';
 import GameCardHeading, { CARD_TITLES } from './GameCardHeading.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
 import KiwiFacts from './KiwiFacts.jsx';
@@ -17,7 +15,7 @@ import StadiumCard, {hasStadiumSave} from './StadiumCard.jsx';
 import { ChallengeCard, hasChallengeSave } from './ChallengeCards.jsx';
 
 export default function Home({
-  difficulty, setDifficulty, mapView = 'flat', setMapView, scores, onStart, saves = {}, onResume, onDaily, onStatistics, moving,
+  difficulty, scores, onStart, saves = {}, onResume, onDaily, onStatistics, moving,
   includeTerritories = false, setIncludeTerritories = () => {}, onExtraStart = () => {}, initialCategory = null,
   onChallengeStart = () => {}, districtSelection = null, onDistrictSelectionChange,
 }) {
@@ -63,8 +61,19 @@ export default function Home({
       <div id="category-games" className={`category-expansion ${selectedCategory ? 'is-open' : ''}`} aria-hidden={!selectedCategory} inert={!selectedCategory}>
         <div className="category-expansion-inner">{activeCategory && <section className={`category-content accent-${activeCategory.color}`} key={activeCategory.id} aria-label={`Jogos de ${activeCategory.name}`}>
           <div className="category-heading"><span>{activeCategory.name}</span></div>
-      {['paises','capitais'].includes(activeCategory.id) && <div className="home-map-settings"><MapViewControl value={mapView} onChange={setMapView} /><button type="button" className={`territories-control ${includeTerritories ? 'is-on' : ''}`} role="switch" aria-checked={includeTerritories} onClick={() => setIncludeTerritories(!includeTerritories)}><span><strong>Incluir territórios</strong><small>{countryTotal} países{includeTerritories ? ` + ${worldTotal - countryTotal} territórios` : ''}</small></span><span className="territories-total" aria-live="polite" aria-atomic="true"><b key={worldTotal}>{worldTotal}</b><small>TOTAL · {includeTerritories ? 'LIGADO' : 'DESLIGADO'}</small></span></button><KeepCorrectControl checked={difficulty === 'normal'} onChange={value => setDifficulty(value ? 'normal' : 'dificil')} /></div>}
-          {activeCategory.id==='regionais'&&<div className="home-map-settings regional-map-settings"><KeepCorrectControl checked={difficulty==='normal'} onChange={value=>setDifficulty(value?'normal':'dificil')}/></div>}
+          {['paises', 'capitais'].includes(activeCategory.id) && <div className="home-map-settings">
+            <button type="button" className={`territories-control ${includeTerritories ? 'is-on' : ''}`}
+              role="switch" aria-checked={includeTerritories} onClick={() => setIncludeTerritories(!includeTerritories)}>
+              <span>
+                <strong>Incluir territórios</strong>
+                <small>{countryTotal} países{includeTerritories ? ` + ${worldTotal - countryTotal} territórios` : ''}</small>
+              </span>
+              <span className="territories-total" aria-live="polite" aria-atomic="true">
+                <b key={worldTotal}>{worldTotal}</b>
+                <small>TOTAL · {includeTerritories ? 'LIGADO' : 'DESLIGADO'}</small>
+              </span>
+            </button>
+          </div>}
           <div className="games-grid category-games-grid">
         {MODES.filter(mode => categoryHasGame(activeCategory, mode.id)).map(mode => {
           const region = regions[mode.id];

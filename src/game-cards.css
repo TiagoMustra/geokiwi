@@ -13,7 +13,6 @@
 .simple-game-card .quiz-bank-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:1120px){.simple-game-card .game-card-heading h3{font-size:21px}.game-card-art{width:60px;height:60px}.game-card-art>.pixel-icon{width:43px;height:43px}.game-card-heading{gap:12px}}
 @media(max-width:680px){.category-games-grid{grid-template-columns:1fr}.category-games-grid>.simple-game-card{padding:20px}.category-games-grid>.simple-game-card:only-child{max-width:none}.simple-game-card .game-card-heading h3{font-size:22px}.game-card-art{width:64px;height:64px}.game-card-heading{margin-bottom:22px}}
-.island-home .regional-map-settings{justify-content:flex-end;width:fit-content;max-width:100%;margin-left:auto;padding:0;border:0;background:transparent;box-shadow:none}
 
 .card-actions{margin-top:auto;display:grid;grid-template-rows:minmax(30px,auto) 44px minmax(34px,auto);gap:8px}
 .card-run-status{display:flex;align-items:center;gap:7px;font:8px/1.5 var(--mono);color:var(--progress-soft);min-width:0}

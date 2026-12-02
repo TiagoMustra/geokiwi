@@ -73,20 +73,13 @@
 .retro-app.scenic-app .header-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
-  grid-template-areas: "play logo controls";
+  grid-template-areas: "logo play controls";
 }
-.retro-app .site-header .brand { grid-area: logo; justify-self: center; }
-.retro-app .site-header .header-play { grid-area: play; margin: 0; justify-self: start; height: auto; }
+.retro-app .site-header .brand { grid-area: logo; justify-self: start; }
+.retro-app .site-header .header-play { grid-area: play; margin: 0; justify-self: center; height: auto; }
 .retro-app .site-header .header-play button { display: flex; min-height: 36px; }
 .retro-app .site-header .header-right { grid-area: controls; justify-self: end; }
-.retro-app.is-home .site-header nav .nav-active {
-  border-bottom-color: transparent;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .55em;
-}
 .retro-app .brand > span { text-shadow: var(--night-glow); }
-.retro-app .site-header nav .nav-active { text-shadow: 0 0 9px #bde89a52; }
 
 .night-daily-entry {
   display: inline-flex;
@@ -244,12 +237,13 @@
   font: normal .68rem/1.6 Pixel, monospace;
 }
 .retro-app .island-home .home-map-settings {
+  justify-content: flex-start;
   padding: 0;
   border: 0;
   background: transparent;
   box-shadow: none;
 }
-.retro-app .island-home .home-map-settings .view-options { background-image: var(--night-panel-lines); }
+.retro-app .island-home .territories-control { min-width: min(240px, 100%); }
 .retro-app .island-home .simple-game-card::before { display: none; }
 .retro-app .island-home :is(.game-card-art, .game-card-art-badge) {
   background-image: var(--night-panel-lines);
@@ -277,8 +271,6 @@
 .retro-app .island-home .simple-game-card :is(.quiz-bank-link, .card-legacy-save summary) {
   transition: var(--night-edge-transition);
 }
-.retro-app .island-home .view-options .active,
-.retro-app .island-home .keep-correct-control.is-on { --control-light: var(--lime); }
 .retro-app .island-home :is(.simple-game-card, .home-map-settings, .kiwi-facts-controls) button:enabled:is(:hover, :focus-visible),
 .retro-app .island-home .simple-game-card :is(.quiz-bank-link, .card-legacy-save summary):is(:hover, :focus-visible) {
   box-shadow: var(--control-shadow, 0 0 transparent), 0 0 7px color-mix(in srgb, var(--control-light, var(--accent)) 14%, transparent);
@@ -346,7 +338,68 @@
   box-shadow: 0 0 12px #92d3bc4a, inset 0 0 10px #9bd5c21c;
 }
 .retro-app :is(.play-question, .play-feedback) { animation: night-reveal .22s ease-out both; }
-.retro-app.scenic-app :is(.results-shell, .modal) { background-image: var(--night-panel-lines); }
+.retro-app.scenic-app .modal { background-image: var(--night-panel-lines); }
+
+.retro-app.scenic-app .clean-results .results-shell {
+  max-width: 860px;
+  padding: clamp(16px, 4vw, 36px);
+  border-color: var(--night-edge);
+  background: var(--night-lines-soft), radial-gradient(ellipse at 15% 0, #9bd5c20b, transparent 56%), #0d1922;
+  box-shadow: 0 0 22px #95d5bb0a;
+}
+.retro-app .clean-results .results-heading > p {
+  color: var(--night-input-light);
+  line-height: 1.5;
+}
+.retro-app .clean-results .results-heading h1 {
+  font: normal clamp(.85rem, 2.4vw, 1.28rem)/1.65 Pixel, monospace;
+  letter-spacing: -.035em;
+  text-shadow: 0 0 8px #c0e0cb25;
+  overflow-wrap: anywhere;
+}
+.retro-app .clean-results .results-metrics {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 0;
+  max-width: 500px;
+  margin: clamp(18px, 3vw, 27px) 0;
+}
+.retro-app .clean-results .results-metrics > div { min-width: 0; padding-inline: clamp(8px, 2.7vw, 20px); }
+.retro-app .clean-results .results-metrics > div:first-child { padding-left: 0; }
+.retro-app .clean-results .results-metrics > div:last-child { padding-right: 0; }
+.retro-app .clean-results .results-metrics strong { font-size: clamp(1.3rem, 3vw, 2rem); }
+.retro-app .clean-results .results-metrics > div:first-child > strong {
+  color: var(--accent);
+  text-shadow: 0 0 12px #bde89a38;
+}
+.retro-app .clean-results .results-metrics strong small { font-size: .58em; }
+.retro-app .clean-results .results-next {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 8px;
+  margin-bottom: 0;
+}
+.retro-app .clean-results .results-next > .result-action {
+  min-height: 46px;
+  gap: 9px;
+  padding: 10px 13px;
+  border-color: var(--night-edge);
+  background: var(--night-lines-soft), #101f28;
+  transition: var(--night-edge-transition);
+}
+.retro-app .clean-results .result-action strong { font-size: .88rem; }
+.retro-app .clean-results .result-action:not(.result-action-primary) > svg { color: var(--night-input-light); }
+.retro-app .clean-results .results-next > .result-action-primary {
+  border-color: color-mix(in srgb, var(--accent) 41%, var(--night-edge));
+}
+.retro-app .clean-results .results-next > .result-action:is(:hover, :focus-visible) {
+  border-color: var(--night-input-light);
+  outline: none;
+  box-shadow: 0 0 9px #9bddce29;
+}
+.retro-app .clean-results .results-next > .result-action:focus-visible { outline: 1px solid var(--night-input-light); }
+.retro-app .clean-results .result-review { margin-top: 24px; }
+.retro-app .clean-results .result-review-map { border-color: var(--night-edge); }
+
 .retro-app .night-daily-live .quiz-answer-card > :is(h1, p) { margin-block: .85rem; }
 
 .retro-app > :is(.home-shell, .daily-quiz) { transition: opacity .27s ease, translate .34s ease; }
@@ -549,10 +602,11 @@
   .retro-app.scenic-app .site-header { height: auto; min-height: 0; }
   .retro-app.scenic-app .site-header .header-inner {
     grid-template-columns: minmax(0, 1fr) max-content;
-    grid-template-areas: "logo logo" "play controls";
+    grid-template-areas: "logo controls" "play play";
     gap: 5px 8px;
-    padding: 10px 12px 0;
+    padding: 10px 12px;
   }
+  .retro-app.scenic-app.is-home .site-header .header-inner { grid-template-areas: "logo controls"; }
   .retro-app.scenic-app .site-header .header-play button { min-height: 42px; }
   .retro-app.scenic-app .site-header .header-right { gap: 4px; }
   .retro-app .site-header .brand { min-width: 0; }
@@ -583,5 +637,6 @@
   .retro-app .island-home :is(.home-statistics, .district-shape),
   .retro-app .night-daily-entry,
   .retro-app .daily-quiz.night-daily-live .primary-button,
+  .retro-app .clean-results .results-next > .result-action,
   .retro-app :is(.play-input-row form, .quiz-question input:not([type=range])) { transition: none; }
 }

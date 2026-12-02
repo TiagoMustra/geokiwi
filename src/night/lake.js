@@ -111,6 +111,7 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
   let openingStart = null;
   let detail, camp, dailyCanvas, size, width, lastFrame, animation, bounds;
   let bodies = [], pointer, homePoints, pointsKey, day, outcome, lastOutcomeKey;
+  let clickSparks = [];
   let dailyEntry, gamesTitle, observedHero;
   let scrollTop = window.scrollY;
   let language = locale;
@@ -155,13 +156,46 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
       const body = { tier, x, y, homeX: x, homeY: y, lane: ry, radius, inverseMass: 1 / radius ** 2,
         vx: 0, vy: 0, phase: index * 2.35, button };
       button.addEventListener('click', () => {
+        if (targets.hidden || reduced.matches || goal !== 0 || cameraStart !== null) return;
         body.vx = (body.x > width / 2 ? -1 : 1) * 46;
         body.vy = body.y > body.homeY ? -12 : 12;
+        scatterClickSparks(body);
       });
       return [body];
     });
     fitHomeLanterns();
     targets.replaceChildren(...bodies.map(body => body.button));
+  }
+
+  function scatterClickSparks({ x, y, tier }) {
+    const now = performance.now();
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+      const angle = (i + Math.random()) / count * Math.PI * 2;
+      const dx = Math.cos(angle), dy = Math.sin(angle);
+      const speed = 16 + Math.random() * 26;
+      clickSparks.push({
+        x: x + dx * tier.width * .3, y: y + dy * tier.height * .3,
+        vx: dx * speed, vy: dy * speed - 10,
+        start: now, lifetime: 440 + Math.random() * 330,
+        color: i % 4 === 0 ? tier.core : tier.color, size: i % 5 === 0 ? 2 : 1,
+      });
+    }
+    if (clickSparks.length > 56) clickSparks.splice(0, clickSparks.length - 56);
+    wake();
+  }
+
+  function paintClickSparks(now, scrollOffset) {
+    clickSparks = clickSparks.filter(spark => now - spark.start < spark.lifetime);
+    for (const spark of clickSparks) {
+      const age = Math.max(0, now - spark.start);
+      const time = age / 1000;
+      const spread = (1 - Math.exp(-2 * time)) / 2;
+      ctx.globalAlpha = .92 * (1 - smooth(.15, 1, age / spark.lifetime));
+      pixels(ctx, spark.color, spark.x + spark.vx * spread,
+        spark.y + spark.vy * spread + 13 * time ** 2 - scrollOffset, spark.size, spark.size);
+    }
+    ctx.globalAlpha = 1;
   }
 
   function simulate(dt, time) {
@@ -305,6 +339,7 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
           body.button.style.transform = `translate(${x}px, ${top}px) translate(-50%, -50%)`;
         }
       }
+      if (!targets.hidden && clickSparks.length) paintClickSparks(now, scrollOffset);
     }
     animateWord(now);
     if (arrived) onRest(goal === 1 ? 'daily' : 'home');
@@ -323,7 +358,11 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
     pointer = null;
     wake();
   }, { ...options, passive: true });
-  reduced.addEventListener('change', () => { openingStart = null; wake(); }, options);
+  reduced.addEventListener('change', () => {
+    openingStart = null;
+    clickSparks = [];
+    wake();
+  }, options);
   narrow.addEventListener('change', () => { populate(); wake(); }, options);
   document.addEventListener('visibilitychange', wake, options);
   resize();
@@ -346,12 +385,14 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
       goal = to;
       openingStart = null;
       pointer = null;
+      clickSparks = [];
       cameraStart = performance.now();
       wake();
     },
     setOpening(active) {
       openingStart = active && !reduced.matches ? performance.now() : null;
       pointer = null;
+      clickSparks = [];
       wake();
     },
     setHomePoints(points, nextLocale) {
