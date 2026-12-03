@@ -231,6 +231,46 @@
 }
 .retro-app .island-home .territories-control { min-width: min(240px, 100%); }
 .retro-app .island-home .simple-game-card::before { display: none; }
+.simple-game-card[aria-labelledby="mode-title-5"] {
+  --illustration: url("../../design/card-art/municipalities.png");
+  --art-width: 90%;
+}
+.simple-game-card[aria-labelledby="mode-title-7"] {
+  --illustration: url("../../design/card-art/states.png");
+  --art-width: 85%;
+}
+.simple-game-card[aria-labelledby="mode-title-8"] {
+  --illustration: url("../../design/card-art/web/explorer.png");
+  --art-width: 93%;
+}
+.simple-game-card[aria-labelledby="mode-title-9"] {
+  --illustration: url("../../design/card-art/web/atlas.png");
+  --art-width: 67%;
+  --art-top: -14px;
+  --art-haze: #302338;
+}
+.simple-game-card[aria-labelledby="mode-title-10"] {
+  --illustration: url("../../design/card-art/web/stadiums.png");
+  --art-width: 89%;
+}
+.retro-app .island-home .simple-game-card:is(
+  [aria-labelledby="mode-title-5"],
+  [aria-labelledby="mode-title-7"],
+  [aria-labelledby="mode-title-8"],
+  [aria-labelledby="mode-title-9"],
+  [aria-labelledby="mode-title-10"]
+) {
+  background:
+    var(--night-panel-lines),
+    linear-gradient(180deg, #0d192200 55px, #0d19221a 130px, #0d1922f0 298px, #0d1922 365px),
+    linear-gradient(90deg, #0d1922 8%, #0d1922ed 26%, #101a26b8 48%, #14192866 83%, #14192852),
+    var(--illustration) right var(--art-right, -13px) top var(--art-top, 1px) / var(--art-width) auto no-repeat,
+    radial-gradient(ellipse at 93% 13%, var(--art-haze, #23343e), #0d1922 72%);
+  image-rendering: pixelated;
+}
+@media (max-width: 480px) {
+  .retro-app .simple-game-card { --art-right: -17px; }
+}
 .retro-app .island-home :is(.game-card-art, .game-card-art-badge) {
   background-image: var(--night-panel-lines);
   border-color: color-mix(in srgb, var(--accent) 26%, #273e46);
