@@ -68,3 +68,13 @@
 }
 .account-sign-in-divider::before,
 .account-sign-in-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+.account-modal :is(#account-name, .secondary-button, .account-leaderboard) {
+  background: var(--night-glass);
+  border-color: #bed4ce42;
+}
+.account-modal :is(#account-name, .secondary-button):enabled:is(:hover, :focus-visible),
+.account-modal .account-leaderboard:focus-within {
+  border-color: var(--night-input-light);
+  box-shadow: 0 0 8px #9bddce29;
+}

@@ -1,5 +1,6 @@
 .retro-app.scenic-app,
 .modal.account-modal {
+  --night-glass: linear-gradient(140deg, #9fbfbb12, #06101a38);
   --night: #08101b;
   --night-panel: #111f27;
   --night-edge: #354c50;

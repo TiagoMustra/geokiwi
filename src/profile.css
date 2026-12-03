@@ -14,7 +14,7 @@
 }
 
 .player-profile {
-  --profile-panel: var(--night-lines-soft), linear-gradient(155deg, #1d231d, #151915);
+  --profile-panel: var(--night-glass);
   width: min(1120px, calc(100% - 32px));
   margin: clamp(16px, 4vw, 36px) auto 0;
   padding-bottom: clamp(30px, 5vw, 52px);
@@ -33,7 +33,7 @@
 }
 .profile-back:is(:hover, :focus-visible) { color: var(--night-paper); }
 .profile-panel {
-  border: 1px solid var(--night-edge);
+  border: 1px solid #bed4ce42;
   background: var(--profile-panel);
   box-shadow: inset 0 1px 0 #b6e2cf13;
 }
@@ -61,7 +61,7 @@
   min-width: 44px;
   min-height: 44px;
   padding: 8px 11px;
-  border: 1px solid var(--night-edge);
+  border: 1px solid #bed4ce42;
   background: var(--profile-panel);
   color: var(--night-input-light);
   font: 600 .82rem Space, sans-serif;
@@ -76,7 +76,7 @@
   min-height: 48px;
   padding: 7px 4px;
   background: var(--profile-panel);
-  border: 1px solid var(--night-edge);
+  border: 1px solid #bed4ce42;
   color: var(--progress-soft);
   font: normal clamp(.47rem, 1.3vw, .65rem)/1.55 Pixel, monospace;
 }
@@ -185,11 +185,12 @@
   padding: 5px 11px;
   border: 1px solid var(--night-edge);
   border-radius: 0;
-  background: transparent;
+  background: var(--night-glass);
   color: var(--night-paper);
   font: .84rem/1.35 Space, sans-serif;
 }
 .stats-filters select { color-scheme: dark; }
+.stats-filters option { background: #10191e; color: var(--night-paper); }
 .stats-page :is(button, select):is(:hover, :focus-visible) {
   border-color: var(--night-input-light);
   box-shadow: 0 0 7px #b4c9a61c;
@@ -343,3 +344,18 @@
 @media (prefers-reduced-motion: reduce) {
   .retro-app .profile-trigger { transition: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-profile-transition="profile"] > :is(.home-shell, .home-legal),
+  [data-profile-transition="home"] > .player-profile {
+    animation: profile-leave 235ms ease-in both;
+  }
+  .player-profile { animation: profile-arrive 480ms cubic-bezier(.16, 1, .3, 1) both; }
+  .retro-app[data-profile-return]:not([data-profile-transition]) > .home-shell { animation: home-settle 400ms ease-out; }
+  @keyframes profile-leave { to { opacity: 0; transform: translateY(18px); } }
+  @keyframes profile-arrive { from { opacity: 0; transform: translateY(-26px); } }
+  @keyframes home-settle { from { opacity: 0; transform: translateY(16px); } }
+}
+
+.player-profile { pointer-events: none; }
+.player-profile :is(button, a, select, input, label, [role="tabpanel"]:focus-visible) { pointer-events: auto; }

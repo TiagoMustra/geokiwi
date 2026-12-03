@@ -64,6 +64,24 @@ export default function App() {
   const [storageNotice, setStorageNotice] = useState(false);
   const audioRef = useRef(null);
   const playing = Boolean(config || extra || challenge);
+  const returningFromProfile = useRef(false);
+  const [profileDestination, setProfileDestination] = useState(null);
+  useEffect(() => {
+    if (!profileDestination) return;
+    const timer = setTimeout(() => {
+      setPage(profileDestination);
+      setProfileDestination(null);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }, 230);
+    return () => clearTimeout(timer);
+  }, [profileDestination]);
+  function switchProfile(destination) {
+    returningFromProfile.current = destination === "home";
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPage(destination);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else setProfileDestination(destination);
+  }
   const pan = cameraDestination !== null;
   const showingRanking = page === 'daily-ranking';
   // Keep the quiz and camera mounted while the leaderboard covers the Daily.
@@ -180,11 +198,13 @@ export default function App() {
   }
   function home() {
     setChallenge(null); setExtra(null); setConfig(null); setModal(null);
-    if (page === 'daily') setCameraDestination('home');
+    if (page === 'profile') switchProfile('home');
+    else if (page === 'daily') setCameraDestination('home');
     else { setCameraDestination(null); setPage('home'); }
   }
   function openProfile() {
     if (page !== 'profile' && user) void account.refreshProfile();
+    if (page === 'home') { switchProfile('profile'); return; }
     setPage('profile');
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -202,6 +222,7 @@ export default function App() {
   }
 
   function openDaily() {
+    returningFromProfile.current = false;
     setChallenge(null); setExtra(null); setConfig(null); setModal(null);
     if (page === 'home' && !playing) {
       setDailyScene(null);
@@ -235,12 +256,12 @@ export default function App() {
     <a href={en ? '/termos/#english' : '/termos/'}>{en ? 'Terms' : 'Termos'}</a>
   </nav>;
 
-  return <div className={`app scenic-app retro-app${playing ? ' is-playing' : homeMounted ? ' is-home' : ''}${pan ? ' is-camera-moving' : ''}${showingRanking ? ' is-daily-ranking' : ''}`} data-home-intro={homeIntro || undefined}>
+  return <div className={`app scenic-app retro-app${playing ? ' is-playing' : homeMounted ? ' is-home' : ''}${pan ? ' is-camera-moving' : ''}${showingRanking ? ' is-daily-ranking' : ''}`} inert={Boolean(profileDestination) || undefined} data-profile-return={homeMounted && returningFromProfile.current || undefined} data-profile-transition={profileDestination || undefined} data-home-intro={homeIntro || undefined}>
     {siteChrome && <header className="site-header" inert={pan || undefined}><div className="header-inner">
       <button className="brand" onClick={() => { if (!config) { home(); window.scrollTo({ top: 0, behavior: 'instant' }); } else setModal('leave'); }} aria-label="GeoKiwi início"><KiwiMark /><span>GEO<span className="brand-accent">KIWI</span></span></button>
       <div className="header-right">
-        {!playing && <button className="account-trigger profile-trigger" type="button" onClick={openProfile}
-          aria-current={page === 'profile' ? 'page' : undefined} aria-label={locale === 'en' ? 'Open profile' : 'Abrir perfil'}>
+        {!playing && <button className="account-trigger profile-trigger" type="button" onClick={page === 'profile' ? home : openProfile}
+          aria-expanded={page === 'profile'} aria-label={page === 'profile' ? (en ? 'Back to home' : 'Voltar ao início') : (en ? 'Open profile' : 'Abrir perfil')}>
           <Avatar src={account.profile?.avatar_url} size={26} frame={frame} />
           <span className="profile-trigger-name" translate="no">{account.profile?.display_name || (locale === 'en' ? 'Profile' : 'Perfil')}</span>
           <Icon name="menu" size={14} />
@@ -284,8 +305,8 @@ export default function App() {
       {showingRanking && <DailyRanking onBack={() => setPage('daily')} />}
     </>}
     {homeMounted && <footer className="home-legal" inert={pan || undefined}>{legalLinks}</footer>}
-    {(homeMounted || dailyMounted) &&
-      <NightBackdrop view={view} paused={showingRanking} homeMounted={homeMounted} opening={Boolean(homeIntro)}
+    {(homeMounted || dailyMounted || page === 'profile') &&
+      <NightBackdrop view={profileDestination ?? view} paused={showingRanking} homeMounted={homeMounted} opening={Boolean(homeIntro)}
         day={dailyScene} result={dailyLanterns} locale={locale} onRest={onCameraRest} scarf={scarf} />}
     {(modal === 'account' || account.recovery) && <AccountControl frame={frame} onClose={() => setModal(null)} />}
     {!dailyMounted && storageNotice && <div className="storage-notice" role="status">Seu navegador bloqueou o armazenamento. O progresso e as estatísticas ficam disponíveis apenas nesta sessão.<button aria-label="Dispensar aviso" onClick={() => setStorageNotice(false)}><Icon name="close" size={14} /></button></div>}
