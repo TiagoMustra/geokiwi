@@ -102,7 +102,7 @@ function layoutTop(element) {
 
 export function mountNightLake({ stage, canvas, targets, flight, word, sparks, view, locale, onRest }) {
   const ctx = canvas.getContext('2d', { alpha: false });
-  if (!ctx) return { setView: onRest, setHomeLayout() {}, setOpening() {}, setHomePoints() {}, setDay() {}, dispose() {} };
+  if (!ctx) return { setView: onRest, setHomeLayout() {}, setOpening() {}, setHomePoints() {}, setDay() {}, setScarf() {}, setPaused() {}, dispose() {} };
   const events = new AbortController();
   const chrome = stage.parentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -111,12 +111,19 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
   let openingStart = null;
   let art, detail, camp, dailyCanvas, size, width, lastFrame, animation, bounds;
   let kiwiWalkTime = 0;
+  let scarf;
   let bodies = [], pointer, homePoints, pointsKey, day, outcome, lastOutcomeKey;
   let clickSparks = [];
   let dailyEntry, gamesTitle, observedHero;
   let scrollTop = window.scrollY;
   let language = locale;
-  const wake = () => { if (animation == null) animation = requestAnimationFrame(frame); };
+  let paused = false;
+  const wake = () => { if (!paused && animation == null) animation = requestAnimationFrame(frame); };
+  const stop = () => {
+    if (animation != null) cancelAnimationFrame(animation);
+    animation = null;
+    lastFrame = undefined;
+  };
   canvas.style.height = `${worldHeight / SCENE_HEIGHT * 100}%`;
 
   function updateFraming() {
@@ -364,7 +371,7 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
     }
     ctx.save();
     ctx.translate(0, Math.round(offsets?.shore ?? cameraTravel));
-    art.kiwi(ctx, now, kiwiWalkTime, reduced.matches, kiwiLighting);
+    art.kiwi(ctx, now, kiwiWalkTime, reduced.matches, kiwiLighting, scarf);
     ctx.restore();
     animateWord(now);
     if (arrived) onRest(goal === 1 ? 'daily' : 'home');
@@ -429,6 +436,15 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
       populate();
       wake();
     },
+    setScarf(next) {
+      scarf = next;
+      wake();
+    },
+    setPaused(next) {
+      paused = next;
+      if (paused) stop();
+      else wake();
+    },
     setDay(next) {
       day = next;
       const reply = next?.outcome;
@@ -454,7 +470,7 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
     dispose() {
       events.abort();
       observer.disconnect();
-      if (animation != null) cancelAnimationFrame(animation);
+      stop();
       targets.replaceChildren();
     },
   };

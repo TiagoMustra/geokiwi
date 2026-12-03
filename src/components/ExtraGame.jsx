@@ -4,7 +4,7 @@ import municipalities from '../data/municipios-index.json';
 import { districts as districtNames, islandRegions } from '../data/districts.js';
 import { features, getPool } from '../data/index.js';
 import { makeQueue, feedbackDuration, POINTS } from '../lib/game.js';
-import { capitalDistance, scoreCapitalGuess, migrateCapitalGame, readExtra, writeExtra, removeExtra, saveExtraRecord, extraScope, extraQueueIds, loadMunicipalityFeatures } from '../lib/extra-game.js';
+import { capitalDistance, scoreCapitalGuess, migrateCapitalGame, readExtra, writeExtra, removeExtra, readExtraRecord, saveExtraRecord, extraScope, extraQueueIds, loadMunicipalityFeatures } from '../lib/extra-game.js';
 import { Icon, KiwiMark } from './Icon.jsx';
 import KeepCorrectControl from './KeepCorrectControl.jsx';
 import Modal from './Modal.jsx';
@@ -31,6 +31,7 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
   const isMunicipal = kind === 'municipios';
   const trainingDistricts = isMunicipal && Boolean(districtSelection?.length);
   const saveRegion = extraScope(kind, region, includeTerritories, districtSelection);
+  const recordScope = isCapital ? `${saveRegion}:sem-verde:v2` : `${saveRegion}:${game?.usedMapHints ? 'normal' : 'dificil'}`;
   useEffect(() => {
     let active = true;
     const json = url => fetch(url).then(r => { if (!r.ok) throw Error('mapa indisponível'); return r.json(); });
@@ -49,7 +50,7 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
     }).catch(() => { if (active) setError('Não foi possível carregar o mapa. Verifica a ligação e tenta novamente.'); });
     return () => { active = false; };
   }, [kind, region, includeTerritories, resume, districtSelection]);
-  useEffect(() => { if (!game) return; if (game.finished) { removeExtra(kind,saveRegion); if (!game.practice) saveExtraRecord(kind, isCapital ? `${saveRegion}:sem-verde:v2` : `${saveRegion}:${game.usedMapHints ? 'normal' : 'dificil'}`, game.score); } else writeExtra(kind, saveRegion, game); }, [game,kind,saveRegion]);
+  useEffect(() => { if (!game) return; if (game.finished) { removeExtra(kind,saveRegion); if (!game.practice) saveExtraRecord(kind, recordScope, game.score); } else writeExtra(kind, saveRegion, game); }, [game,kind,saveRegion,recordScope]);
   const lookup = useMemo(() => Object.fromEntries((data || []).map(x => [String(x.id),x])),[data]);
   // Keep the map selection independent of a shorter queue used to practise mistakes.
   const playableIds = useMemo(() => trainingDistricts ? extraQueueIds(kind, data || [], districtSelection) : null,
@@ -61,11 +62,18 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
     if (!result || confirm || game.finished) return;
     let duration = feedbackDuration(result);
     if (isCapital && result.correct) duration = 2600;
-    // Match the two 1 s cycles of reveal-municipality in play.css.
-    if (kind === 'municipios' && !result.correct) duration = 2000;
-    const timer=setTimeout(() => setGame(g => g.index + 1 >= g.queue.length ? {...g,finished:true} : {...g,index:g.index+1}), duration);
+    // Match the two 1 s cycles of reveal-subdivision in play.css.
+    if (!isCapital && !result.correct) duration = 2000;
+    const timer = setTimeout(() => {
+      if (game.index + 1 < game.queue.length) {
+        setGame(g => ({ ...g, index: g.index + 1 }));
+        return;
+      }
+      const newRecord = !game.practice && game.score > readExtraRecord(kind, recordScope);
+      setGame(g => ({ ...g, finished: true, newRecord }));
+    }, duration);
     return () => clearTimeout(timer);
-  }, [result, confirm, isCapital, kind, game?.finished]);
+  }, [result, confirm, isCapital, game, kind, recordScope]);
   if (error) return <main className="results-page"><p>{error}</p><button className="secondary-button" onClick={onExit}>VOLTAR AO MENU</button></main>;
   if (!game || !target) return <main className="results-page"><p>A preparar o mapa…</p></main>;
   const answer = (value, clickedCountryId = null) => {
@@ -96,8 +104,8 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
       ? areas.find(area => area.id === districtSelection[0])?.label
       : `${districtSelection.length} ${areaLabel}`);
     const context = area ? `${area} · ${game.queue.length} concelhos` : `${game.queue.length} rondas`;
-    return <ResultsScreen title={titles[kind]} context={context} score={game.score} correct={correct.length} total={game.queue.length}
-      mistakes={wrong.length} onRetry={() => setGame(initial(wrong,game.keepCorrect,true))}
+    return <ResultsScreen answers={game.answers} title={titles[kind]} context={context} score={game.score} correct={correct.length} total={game.queue.length}
+      mistakes={wrong.length} newRecord={game.newRecord} onRetry={() => setGame(initial(wrong,game.keepCorrect,true))}
       onReplay={() => setGame(initial(newQueue(),game.keepCorrect))} onExit={onExit} map={map}
       mapNote={isCapital ? 'Vermelho: fora do país ou a mais de 100 km' : 'Vermelho: erros · Verde: acertos'} />;
   }

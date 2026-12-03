@@ -32,6 +32,16 @@ export function createGame({ mode, region, difficulty, keepCorrect, pool, random
   return { id: globalThis.crypto?.randomUUID?.() || `run-${Date.now()}-${Math.random().toString(36).slice(2)}`, startedAt: Date.now(), mode, region, ...(practice ? { practice: true } : {}), ...(typeof includeTerritories === 'boolean' ? { includeTerritories } : {}), keepCorrect: remember, usedMapHints: remember, difficulty: remember ? 'normal' : 'dificil', queue: makeQueue(pool, mode, random), index: 0, answers: [], score: 0, streak: 0, bestStreak: 0, finished: false };
 }
 
+export function longestCorrectStreak(answers) {
+  let longest = 0;
+  let streak = 0;
+  for (const answer of answers) {
+    streak = answer.correct && !answer.skipped ? streak + 1 : 0;
+    longest = Math.max(longest, streak);
+  }
+  return longest;
+}
+
 export function gameReducer(state, action) {
   if (action.type === 'SET_KEEP_CORRECT') {
     if (state.finished) return state;

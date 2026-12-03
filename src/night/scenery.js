@@ -70,7 +70,7 @@ const kiwi = [
   '......#.b#...........',
   '......bb.bb..........',
 ];
-function bird(ctx, { x, y, facing, retreat, walking, gaze, gentle }, lit, time, reduced, flare, reaction) {
+function bird(ctx, { x, y, facing, retreat, walking, gaze, gentle }, lit, time, reduced, flare, reaction, scarf) {
   const dark = {'#':'#211719',l:'#8e694b',n:'#705044',d:'#533b34',k:'#ab7a55',b:'#af8b58'};
   const light = {'#':'#22181a',l:'#b48255',n:'#95613f',d:'#694235',k:'#d1a265',b:'#e0ba76'};
   const palette = lit ? light : dark;
@@ -124,8 +124,20 @@ function bird(ctx, { x, y, facing, retreat, walking, gaze, gentle }, lit, time, 
     pixel(palette['#'],2,5,3,3);
     pixel(palette.d,3,5,2,3);
   }
+  if (scarf?.color) {
+    pixel(scarf.shade, 5, 8, 8);
+    pixel(scarf.color, 5, 7, 9);
+    pixel(scarf.light, 9, 7, 4);
+    pixel(scarf.color, 5, 9, 2, 2);
+    pixel(scarf.shade, 4, 10, 2, 2);
+  }
   if (blink) pixel(palette['#'],10,2+head,3,1);
   else pixel(lit||isStartled?'#f7d797':'#dcb97b',11,2+head,1,isStartled ? 2 : 1);
+}
+
+export function paintKiwiPreview(ctx, scarf) {
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  bird(ctx, { x: 5, y: 4, facing: 1, retreat: 0, gentle: true }, true, 0, true, null, null, scarf);
 }
 
 function lanternKiwi(x,w,time,reduced,watchX) {
@@ -682,9 +694,9 @@ export function createLanternBackdrop(w) {
       const visible = threshold => points < threshold ? 0 : 1;
       campsite(ctx,w,time,reduced,visible,flare,dim);
     },
-    kiwi(ctx, time, walkTime, reduced, { points = 0, watchX = null, flash = null, reaction = null } = {}) {
+    kiwi(ctx, time, walkTime, reduced, { points = 0, watchX = null, flash = null, reaction = null } = {}, scarf) {
       const pose = lanternKiwi(w * FIRE.x, w, walkTime, reduced, watchX);
-      bird(ctx, pose, points >= levels.firelight, pose.walking ? walkTime : time, reduced, flash, reaction);
+      bird(ctx, pose, points >= levels.firelight, pose.walking ? walkTime : time, reduced, flash, reaction, scarf);
     },
   };
 }

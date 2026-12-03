@@ -138,6 +138,7 @@ export default function GlobeMap({ decorative = false, region = 'mundo', target,
   }
   function choose(event, feature) {
     if (event.defaultPrevented || decorative || typed || disabled || !byId[feature.id] || (playableIds && !playableIds.has(feature.id)) || !regionIncludes(region, byId[feature.id].continente)) return;
+    if (keepCorrect && solved.includes(feature.id)) return;
     onCountryClick?.(feature.id);
   }
   function classes(feature) {
@@ -172,7 +173,8 @@ export default function GlobeMap({ decorative = false, region = 'mundo', target,
       <circle className="globe-ocean" cx={width / 2} cy={height / 2} r={radius * camera.zoom} fill={`url(#${gradientId}-ocean)`} />
       <path d={grid} className="graticule" vectorEffect="non-scaling-stroke" />
       {geometries.map(({ feature, d }, index) => {
-        const playable = d && !decorative && !typed && !disabled && byId[feature.id] && (!playableIds || playableIds.has(feature.id)) && regionIncludes(region, byId[feature.id].continente);
+        const locked = !typed && keepCorrect && solved.includes(feature.id);
+        const playable = d && !decorative && !typed && !disabled && !locked && byId[feature.id] && (!playableIds || playableIds.has(feature.id)) && regionIncludes(region, byId[feature.id].continente);
         return <path key={feature.key} data-country-id={feature.id} d={d || undefined} className={classes(feature)} vectorEffect="non-scaling-stroke" tabIndex={playable ? 0 : undefined} role={playable ? 'button' : undefined} aria-label={playable ? `Selecionar território ${index + 1} no globo` : undefined} onClick={event => choose(event, feature)} onKeyDown={event => { if (playable && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); choose({ defaultPrevented: false }, feature); } }} />;
       })}
       <circle className="globe-light" cx={width / 2} cy={height / 2} r={radius * camera.zoom} fill={`url(#${gradientId}-light)`} />

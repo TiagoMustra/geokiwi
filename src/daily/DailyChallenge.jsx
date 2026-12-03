@@ -4,7 +4,7 @@ import { useLocale } from '../i18n/LocaleContext.jsx';
 import { useDailyGame } from './useDailyGame.js';
 import DailyQuizView from './DailyQuizView.jsx';
 
-export default function DailyChallenge({ onSceneChange, onFeedback, retro, moving }) {
+export default function DailyChallenge({ onSceneChange, onFeedback, onRanking, retro, moving }) {
   const { locale } = useLocale();
   const { client } = useAccount();
   const game = useDailyGame();
@@ -47,5 +47,5 @@ export default function DailyChallenge({ onSceneChange, onFeedback, retro, movin
   }, [state, feedback, locale, onSceneChange]);
 
   const dayNumber = date && publishedDay?.date === date ? publishedDay.number : null;
-  return <DailyQuizView game={game} locale={locale} retro={retro} moving={moving} dayNumber={dayNumber} />;
+  return <DailyQuizView game={game} locale={locale} retro={retro} moving={moving} dayNumber={dayNumber} onRanking={onRanking} />;
 }

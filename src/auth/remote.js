@@ -16,3 +16,24 @@ export async function loadDailyStreak(client) {
  if(error)throw error;
  return data?.[0]||{current_streak:0,best_streak:0,last_completed_date:null};
 }
+
+export async function loadDailyRecord(client, userId, signal) {
+  const { data, error } = await client.from('daily_results')
+    .select('challenge_date,total_points')
+    .eq('user_id', userId)
+    .order('total_points', { ascending: false })
+    .order('challenge_date', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+    .abortSignal(signal);
+  if (error) throw error;
+  return data;
+}
+
+export async function loadDailyLeaderboard(client, period, signal) {
+  const { data, error } = await client.rpc('get_daily_leaderboard', { p_period: period }).abortSignal(signal);
+  if (error?.code === 'PGRST202') return null;
+  if (error) throw error;
+  if (!Array.isArray(data?.rows)) throw Error('Invalid Daily leaderboard');
+  return data;
+}

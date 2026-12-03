@@ -91,7 +91,7 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
 
   if (game.finished) {
     const isNewRecord = !game.practice && game.score > (initialScores.current[scoreKey(game.mode, game.region, game.difficulty, game.legacyQueue ? undefined : game.includeTerritories)] || 0);
-    return <ResultsScreen title={mode.title} context={region.name} score={game.score} correct={correctAnswers.length} total={game.queue.length} mistakes={mistakes.length} newRecord={isNewRecord} onRetry={() => onRetry(mistakes)} onReplay={onReplay} onExit={onExit} map={<MapComponent region={game.region} queue={game.queue} solved={correctAnswers.map(a => a.country.id)} wrong={mistakes.map(c => c.id)} disabled />}>
+    return <ResultsScreen answers={game.answers} title={mode.title} context={region.name} score={game.score} correct={correctAnswers.length} total={game.queue.length} mistakes={mistakes.length} newRecord={isNewRecord} onRetry={() => onRetry(mistakes)} onReplay={onReplay} onExit={onExit} map={<MapComponent region={game.region} queue={game.queue} solved={correctAnswers.map(a => a.country.id)} wrong={mistakes.map(c => c.id)} disabled />}>
       <details className="answer-review"><summary>REVISAR AS {game.queue.length} RESPOSTAS <span>+</span></summary><div>{game.answers.map((answer, i) => <div className="review-row" key={answer.country.id}><span>{String(i + 1).padStart(2, '0')}</span><Icon name={answer.correct ? 'check' : 'close'} size={16} /><span>{answer.country.nome_pt}</span><strong>{answer.country.capital}</strong></div>)}</div></details>
     </ResultsScreen>;
   }

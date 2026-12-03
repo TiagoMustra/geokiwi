@@ -1,26 +1,39 @@
-.site-footer {
+.home-legal,
+.profile-legal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
+  gap: 0 16px;
+  color: var(--progress-soft);
+  font: .72rem/1.5 Space, sans-serif;
 }
 
-.site-footer .footer-legal {
+.home-legal { margin: 0 auto; padding: 0 12px 12px; }
+.profile-legal { margin-top: clamp(24px, 5vw, 48px); }
+
+.legal-links {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0 14px;
-  font-size: .75rem;
-  letter-spacing: 0;
+  justify-content: center;
+  gap: 0 16px;
 }
 
-.footer-legal a {
+.legal-links a,
+.profile-legal button {
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
-  color: var(--progress-soft, #9da99d);
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   text-underline-offset: .2em;
   text-decoration: none;
 }
 
-.footer-legal a:is(:hover, :focus-visible) {
-  color: var(--lime);
+:is(.legal-links a, .profile-legal button):is(:hover, :focus-visible) {
+  color: var(--night-paper);
   text-decoration: underline;
 }

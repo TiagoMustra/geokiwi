@@ -1,5 +1,7 @@
 import { geoArea, geoContains, geoMercator, geoGraticule, zoomIdentity } from 'd3';
 
+export const COUNTRY_NAME_ZOOM_FACTOR = 0.85;
+
 /** Count every land part belonging to a country before adding its small-country marker. */
 export function microCountryFeatures(features, maximumArea = 0.000012) {
   const groups = new Map();

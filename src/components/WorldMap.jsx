@@ -3,7 +3,7 @@ import { geoPath, select, zoom, zoomIdentity, zoomTransform, pointer } from 'd3'
 import { regionIncludes } from '../lib/regions.js';
 import { features, byId } from '../data/index.js';
 import { Icon } from './Icon.jsx';
-import { focusGeometry, getRegionTransform, createFlatProjection, getWorldCopies, createFlatGraticule, flatClickCoordinate, microCountryFeatures } from '../lib/map.js';
+import { COUNTRY_NAME_ZOOM_FACTOR, focusGeometry, getRegionTransform, createFlatProjection, getWorldCopies, createFlatGraticule, flatClickCoordinate, microCountryFeatures } from '../lib/map.js';
 import { mapPoliticalFeature } from '../lib/catalog.js';
 import { loadDetailedWorld } from '../lib/flat-detail.js';
 import CapitalPin from './CapitalPin.jsx';
@@ -85,7 +85,8 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
     const pin = showCapitalPin ? projection(target.coordenadas_capital) : null;
     const x0 = pin ? Math.min(left, pin[0]) : left, y0 = pin ? Math.min(top, pin[1]) : top;
     const x1 = pin ? Math.max(right, pin[0]) : right, y1 = pin ? Math.max(bottom, pin[1]) : bottom;
-    const k = Math.max(0.8, Math.min(75, 0.76 / Math.max((x1 - x0) / width, (y1 - y0) / height)));
+    const fit = Math.min(75, 0.76 / Math.max((x1 - x0) / width, (y1 - y0) / height));
+    const k = Math.max(0.8, fit * (showCapitalPin ? 1 : COUNTRY_NAME_ZOOM_FACTOR));
     const transform = zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     select(svgRef.current).interrupt().transition().duration(reduced ? 0 : 650).call(zoomRef.current.transform, transform);
@@ -120,12 +121,13 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
 
   const choose = useCallback((event, f) => {
     if (onPointClick || event.defaultPrevented || disabled || typed || !byId[f.id] || (playableIds && !playableIds.has(f.id)) || !regionIncludes(region, byId[f.id].continente)) return;
+    if (keepCorrect && solved.includes(f.id)) return;
     onCountryClick?.(f.id);
-  }, [disabled, typed, region, onCountryClick, playableIds, onPointClick]);
+  }, [disabled, typed, region, onCountryClick, playableIds, onPointClick, keepCorrect, solved]);
 
   // Reuse the expensive path elements while zooming. Duplicate only the small
   // interactive wrappers; geography remains SVG-sharp at every zoom level.
-  const countryPaths = useMemo(() => geometries.map(({ feature: f, d }, index) => <path key={f.key} data-country-id={f.id} d={d} className={countryClass(f)} vectorEffect="non-scaling-stroke" role={!decorative && !typed && byId[f.id] && (!playableIds || playableIds.has(f.id)) ? 'button' : undefined} aria-label={!decorative && !typed && byId[f.id] ? `Selecionar território ${index + 1} no mapa` : undefined} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose({ defaultPrevented: false }, f); } }} onClick={event => choose(event, f)} />), [geometries, countryClass, decorative, typed, choose, playableIds]);
+  const countryPaths = useMemo(() => geometries.map(({ feature: f, d }, index) => <path key={f.key} data-country-id={f.id} d={d} className={countryClass(f)} vectorEffect="non-scaling-stroke" role={!decorative && !typed && byId[f.id] && (!playableIds || playableIds.has(f.id)) ? 'button' : undefined} aria-disabled={!decorative && !typed && keepCorrect && solved.includes(f.id) ? true : undefined} aria-label={!decorative && !typed && byId[f.id] ? `Selecionar território ${index + 1} no mapa` : undefined} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose({ defaultPrevented: false }, f); } }} onClick={event => choose(event, f)} />), [geometries, countryClass, decorative, typed, choose, playableIds, keepCorrect, solved]);
   const copies = Array.from({ length: view.last - view.first + 1 }, (_, index) => view.first + index);
 
   // Focus only the central visible world via delegated keyboard navigation.
@@ -134,9 +136,9 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
     paths?.forEach(element => {
       const id = element.dataset.countryId;
       const primary = Number(element.closest('[data-world-copy]').dataset.worldCopy) === view.primary;
-      element.setAttribute('tabindex', primary && !disabled && !typed && byId[id] && regionIncludes(region, byId[id].continente) ? '0' : '-1');
+      element.setAttribute('tabindex', primary && !disabled && !typed && !(keepCorrect && solved.includes(id)) && byId[id] && regionIncludes(region, byId[id].continente) ? '0' : '-1');
     });
-  }, [view.primary, view.first, view.last, detail, disabled, typed, region]);
+  }, [view.primary, view.first, view.last, detail, disabled, typed, region, keepCorrect, solved]);
 
   return <div ref={boxRef} className={`map-container mercator-map ${decorative ? 'decorative-map' : ''}`}>
     <svg ref={svgRef} onClick={event => {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { geoPath } from 'd3';
 import { feature } from 'topojson-client';
-import { createGame, gameReducer, makeQueue, matchesAnswer, normalizeAnswer, readScores, saveScore, scoreKey, readKeepCorrect, saveKeepCorrect } from '../src/lib/game.js';
+import { createGame, gameReducer, longestCorrectStreak, makeQueue, matchesAnswer, normalizeAnswer, readScores, saveScore, scoreKey, readKeepCorrect, saveKeepCorrect } from '../src/lib/game.js';
 import { focusGeometry, createFlatProjection } from '../src/lib/map.js';
 
 const countries = JSON.parse(readFileSync(new URL('../src/data/countries.json', import.meta.url)));
@@ -11,6 +11,11 @@ const topology = JSON.parse(readFileSync(new URL('../src/data/world.json', impor
 const extra = JSON.parse(readFileSync(new URL('../src/data/extra-geometries.json', import.meta.url)));
 const brazil = countries.find(c => c.iso3 === 'BRA');
 const china = countries.find(c => c.iso3 === 'CHN');
+test('best streak keeps the longest run and resets on mistakes and skips', () => {
+  const correct = { correct: true };
+  assert.equal(longestCorrectStreak([correct, correct, { correct: false }, correct, correct, correct, { skipped: true }, correct]), 3);
+  assert.equal(longestCorrectStreak([]), 0);
+});
 const memoryStorage = initial => {
   let value = initial || '{}';
   return { getItem: () => value, setItem: (key, next) => { value = next; } };

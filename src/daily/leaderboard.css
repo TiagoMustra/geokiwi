@@ -1,0 +1,75 @@
+.retro-app.scenic-app.is-daily-ranking { background: #0c100f; }
+.retro-app.is-daily-ranking > :is(.daily-quiz, .night-daily-controls) { display: none; }
+.retro-app.is-daily-ranking > .night-world { visibility: hidden; }
+
+.daily-ranking-entry,
+.daily-leaderboard button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--progress-soft);
+  font: 600 .84rem/1.35 Space, sans-serif;
+}
+.daily-ranking-entry,
+.leaderboard-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.daily-ranking-entry { min-width: 44px; }
+.daily-ranking-entry:is(:hover, :focus-visible),
+.daily-leaderboard button:is(:hover, :focus-visible) { color: var(--night-paper); }
+
+.daily-leaderboard {
+  width: min(680px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(12px, 4vw, 44px) 0 42px;
+  color: var(--night-paper);
+}
+.leaderboard-header h1 {
+  margin: clamp(17px, 4vw, 30px) 0 15px;
+  font: normal clamp(.85rem, 2.5vw, 1.1rem)/1.65 Pixel, monospace;
+  text-shadow: 0 0 8px #bde89a24;
+}
+.leaderboard-header h1:focus-visible { outline: none; }
+.leaderboard-periods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid var(--night-edge);
+}
+.leaderboard-periods button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--accent);
+  color: var(--accent);
+}
+.leaderboard-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font: .9rem/1.35 Space, sans-serif;
+}
+.leaderboard-table :is(td, th) {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--night-edge);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.leaderboard-table thead th,
+.leaderboard-table tbody td:first-child {
+  color: var(--progress-soft);
+  font: .76rem/1.35 var(--mono);
+}
+.leaderboard-table tr > :first-child { width: 4.5em; }
+.leaderboard-table tr > :last-child { width: 1%; text-align: right; white-space: nowrap; overflow-wrap: normal; }
+.leaderboard-table td:last-child {
+  color: var(--accent);
+  font: .73rem/1.35 Pixel, monospace;
+}
+.leaderboard-self th { color: var(--accent); }
+.leaderboard-message { margin: 16px 0 0; color: var(--progress-soft); font-size: .88rem; }
+.leaderboard-message button { text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 480px) {
+  .daily-ranking-entry span { display: none; }
+}

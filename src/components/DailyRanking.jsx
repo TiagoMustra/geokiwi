@@ -1,28 +1,87 @@
-import { Icon } from './Icon.jsx';
+import { useEffect, useRef, useState } from 'react';
+import { useAccount } from '../auth/AccountProvider.jsx';
+import { loadDailyLeaderboard } from '../auth/remote.js';
 import { useLocale } from '../i18n/LocaleContext.jsx';
-import '../daily-ranking.css';
+import { Icon } from './Icon.jsx';
+import '../daily/leaderboard.css';
 
-export default function DailyRanking({ onPlay }) {
+export default function DailyRanking({ onBack }) {
   const { locale } = useLocale();
+  const { client, user } = useAccount();
+  const heading = useRef(null);
   const en = locale === 'en';
-  return <main className="daily-ranking-page accent-lime" aria-labelledby="daily-ranking-title">
-    <header className="daily-ranking-heading">
-      <div>
-        <span className="daily-ranking-kicker">GEOKIWI · DAILY</span>
-        <h1 id="daily-ranking-title">{en ? 'Daily Ranking' : 'Ranking diário'}</h1>
+  const [period, setPeriod] = useState('today');
+  const [reply, setReply] = useState(null);
+  const [refresh, setRefresh] = useState(0);
+  const viewer = user?.id;
+  const weekly = period === 'week';
+
+  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
+
+  useEffect(() => {
+    if (!client) return;
+    const request = new AbortController();
+    async function readBoard() {
+      let result = { status: 'error' };
+      try {
+        const data = await loadDailyLeaderboard(client, period, request.signal);
+        result = data ? { status: 'ready', rows: data.rows } : { status: 'unavailable' };
+      } catch {
+        // The retry action also handles network errors.
+      }
+      if (!request.signal.aborted) setReply({ ...result, period, viewer, refresh });
+    }
+    void readBoard();
+    return () => request.abort();
+  }, [client, period, viewer, refresh]);
+
+  const current = reply?.period === period && reply?.viewer === viewer && reply?.refresh === refresh ? reply : null;
+  const status = client ? current?.status ?? 'loading' : 'unavailable';
+  const rows = current?.rows ?? [];
+  const periodLabel = weekly ? en ? 'This week' : 'Esta semana' : en ? 'Today' : 'Hoje';
+  const messages = en ? {
+    loading: 'Loading the leaderboard…',
+    unavailable: 'The leaderboard isn’t available yet.',
+    error: 'Couldn’t load the leaderboard.',
+    empty: 'No results on the leaderboard yet.',
+  } : {
+    loading: 'A carregar a classificação…',
+    unavailable: 'A classificação ainda não está disponível.',
+    error: 'Não foi possível carregar a classificação.',
+    empty: 'Ainda não há resultados na classificação.',
+  };
+
+  return <main className="daily-leaderboard accent-lime" aria-labelledby="daily-leaderboard-title">
+    <button className="leaderboard-back" type="button" onClick={onBack}>
+      <Icon name="back" size={14} />{en ? 'Back to Daily' : 'Voltar ao Diário'}
+    </button>
+    <header className="leaderboard-header">
+      <h1 id="daily-leaderboard-title" ref={heading} tabIndex={-1}>{en ? 'Daily leaderboard' : 'Classificação do Diário'}</h1>
+      <div className="leaderboard-periods" role="group" aria-label={en ? 'Leaderboard period' : 'Período da classificação'}>
+        <button type="button" aria-pressed={!weekly} onClick={() => setPeriod('today')}>{en ? 'Today' : 'Hoje'}</button>
+        <button type="button" aria-pressed={weekly} onClick={() => setPeriod('week')}>{en ? 'This week' : 'Esta semana'}</button>
       </div>
-      <span className="daily-ranking-status">{en ? 'COMING SOON' : 'EM BREVE'}</span>
     </header>
-    <section className="daily-ranking-board" aria-label={en ? 'Daily leaderboard' : 'Classificação diária'}>
-      <div className="daily-ranking-columns" aria-hidden="true">
-        <span>#</span><span>{en ? 'PLAYER' : 'JOGADOR'}</span><span>{en ? 'POINTS' : 'PONTOS'}</span>
-      </div>
-      <div className="daily-ranking-empty">
-        <div className="daily-ranking-emblem" aria-hidden="true"><Icon name="trophy" size={48} /></div>
-        <h2>{en ? 'A new challenge is on its way.' : 'Vem aí um novo desafio.'}</h2>
-        <p>{en ? 'The daily leaderboard will appear here when the challenge launches.' : 'A classificação diária vai aparecer aqui quando o desafio ficar disponível.'}</p>
-        <button className="primary-button" type="button" onClick={onPlay}>{en ? 'EXPLORE THE GAMES' : 'EXPLORAR OS JOGOS'}<Icon name="arrow" size={16} /></button>
-      </div>
-    </section>
+    {status === 'ready' && rows.length > 0 ? <table className="leaderboard-table">
+      <caption className="sr-only">{periodLabel}</caption>
+      <thead><tr>
+        <th scope="col">#</th>
+        <th scope="col">{en ? 'Player' : 'Jogador'}</th>
+        <th scope="col">{en ? 'Points' : 'Pontos'}</th>
+      </tr></thead>
+      <tbody>{rows.map((entry, index) => <tr key={`${entry.position}-${index}`} className={entry.is_you ? 'leaderboard-self' : undefined}>
+        <td>{entry.position}</td>
+        <th scope="row">
+          <span translate="no">{entry.display_name}</span>
+          {entry.is_you && <span className="sr-only">{en ? ' (you)' : ' (tu)'}</span>}
+        </th>
+        <td>{entry.points}</td>
+      </tr>)}</tbody>
+    </table> : <div className="leaderboard-message">
+      <p role="status">{messages[status === 'ready' ? 'empty' : status]}</p>
+      {status === 'error' && <button type="button" onClick={() => setRefresh(value => value + 1)}>
+        {en ? 'Retry' : 'Tentar novamente'}
+      </button>}
+    </div>}
   </main>;
 }
