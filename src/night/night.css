@@ -365,7 +365,7 @@
 .district-selection strong { color: var(--accent); display: block; }
 .district-selection span { display: block; overflow-wrap: anywhere; }
 
-.retro-app :is(.play-score-panel, .play-question, .play-controls, .play-feedback, .play-first-tip, .play-previous) {
+.retro-app :is(.play-score-panel, .play-question, .play-controls, .play-feedback, .play-first-tip) {
   background: var(--night-panel-lines), #101e28f2;
   box-shadow: 0 3px 0 #040a10a0, inset 0 0 15px #8ac8bc12;
 }
@@ -446,30 +446,119 @@
 
 .retro-app .night-daily-live .quiz-answer-card > :is(h1, p) { margin-block: .85rem; }
 
-.retro-app > :is(.home-shell, .daily-quiz) { transition: opacity .27s ease, translate .34s ease; }
-.retro-app.is-camera-moving > :is(.home-shell, .daily-quiz) { opacity: 0; translate: 0 -21px; }
-.retro-app > .daily-quiz { animation: night-fade-in .28s ease both; }
-.retro-app.is-camera-moving > .daily-quiz { animation: none; }
-.retro-app .daily-quiz .daily-ranking-heading { background: var(--night-lines-soft), #0e1a23e6; border-top: 1px solid var(--night-edge); }
-.retro-app .daily-quiz .daily-ranking-heading h1 { font: normal clamp(.75rem, 1.8vw, 1.22rem)/1.55 Pixel, monospace; text-shadow: var(--night-glow); }
-.retro-app .daily-quiz.night-daily-live { margin-top: clamp(16px, 3vh, 30px); position: relative; }
-.retro-app .daily-quiz.night-daily-live .daily-ranking-heading {
+.retro-app.is-camera-moving .night-landscape { will-change: transform; }
+.retro-app.is-camera-moving > :is(.home-shell, .site-header, .site-footer) {
+  opacity: var(--home-visibility, 1);
+  translate: 0 var(--home-travel, 0px);
+}
+.retro-app.is-camera-moving > :is(.daily-quiz, .night-daily-controls) {
+  opacity: var(--daily-visibility, 0);
+  translate: 0 var(--daily-travel, 12px);
+}
+.retro-app.is-home > .daily-quiz { position: absolute; inset: 0 0 auto; }
+
+.night-daily-controls {
+  position: fixed;
+  z-index: 6;
+  top: max(8px, env(safe-area-inset-top));
+  inset-inline: clamp(12px, 3vw, 48px);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .3rem;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.night-daily-controls > * { pointer-events: auto; }
+.night-daily-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 0;
+  background: transparent;
+  color: #b7ceca;
+  font: normal .58rem/1.5 Pixel, monospace;
+  text-shadow: 0 2px #08101b;
+}
+.night-daily-back svg { transform: rotate(90deg); }
+.night-daily-controls .header-right { gap: clamp(2px, 1.3vw, 12px); }
+.night-daily-controls .sound-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b7ceca;
+}
+.night-daily-controls .language-control {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.night-daily-controls .language-control button { min-width: 38px; min-height: 44px; background: transparent; }
+.night-daily-controls .language-control button[aria-pressed="true"] {
+  color: #e0ede2;
+  box-shadow: inset 0 -1px 0 #9dc0ae;
+}
+.night-daily-back:is(:hover, :focus-visible),
+.night-daily-controls .sound-toggle:is(:hover, :focus-visible) {
+  color: var(--night-paper);
+  filter: drop-shadow(0 0 4px #a5cebc4a);
+}
+
+.retro-app .daily-quiz {
+  --daily-top-space: clamp(70px, 12svh, 96px);
+  position: relative;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding-block: var(--daily-top-space) 24px;
+}
+.retro-app .daily-quiz:is(.daily-lobby, .night-daily-loading) {
+  text-align: center;
+  padding-top: clamp(104px, 19svh, 156px);
+}
+.retro-app .daily-quiz .daily-ranking-heading {
+  display: block;
   margin-bottom: 12px;
   padding: 0;
   background: transparent;
   border: 0;
   color: var(--progress-soft);
 }
-.retro-app .daily-quiz.night-daily-live .daily-ranking-heading h1 { margin: 0 0 .35rem; font-size: .62rem; }
-.retro-app .daily-quiz.night-daily-live :is(time, .daily-streak) { font: .78rem Space, sans-serif; }
-.retro-app .daily-quiz.night-daily-live .daily-streak { top: auto; }
+.retro-app .daily-quiz .daily-ranking-heading h1 {
+  margin: 0;
+  font: normal clamp(.9rem, 1.8vw, 1.22rem)/1.55 Pixel, monospace;
+  text-shadow: var(--night-glow);
+}
+.retro-app .daily-quiz.night-daily-live .daily-ranking-heading h1 { font-size: .62rem; }
+.retro-app .daily-quiz .daily-status { color: var(--progress-soft); }
+.retro-app .daily-quiz .daily-guest-actions { justify-content: center; margin-top: 20px; }
+.retro-app .daily-quiz .daily-status button {
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid #7289826b;
+  background: transparent;
+  box-shadow: none;
+  color: var(--night-paper);
+}
+.retro-app .daily-quiz .daily-status button:enabled:is(:hover, :focus-visible) {
+  border-color: var(--night-input-light);
+  box-shadow: 0 0 8px #9bddce29;
+}
+.retro-app .daily-quiz .daily-status .daily-reload {
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.retro-app .daily-quiz .daily-status .daily-reload:is(:hover, :focus-visible) {
+  box-shadow: none;
+  color: var(--night-input-light);
+}
 .night-daily-hud {
   position: absolute;
-  top: 0;
+  top: var(--daily-top-space);
   inset-inline: 0;
   display: flex;
   justify-content: space-between;
@@ -582,8 +671,9 @@
   text-align: center;
   margin-top: clamp(2.5rem, 7svh, 5rem);
   color: var(--progress-ink);
-  background: var(--night-panel-lines), #0c1a23e0;
-  border: 1px solid #405456;
+  background: transparent;
+  border: 0;
+  text-shadow: 0 2px #071017;
   animation: night-feedback-in .27s var(--reveal, 0ms) ease-out both;
 }
 .retro-app .night-daily-live .quiz-answer-card h1 {
@@ -607,7 +697,8 @@
 .retro-app .night-daily-live .quiz-answer-card:has(details[open]) > .primary-button { position: static; translate: none; margin-top: .8rem; }
 .retro-app .night-feedback-map summary { width: fit-content; margin: auto; cursor: pointer; color: var(--progress-soft); }
 .retro-app .night-feedback-map .daily-feedback-map { text-align: left; }
-.retro-app .night-daily-live .daily-result { background: var(--night-lines-soft), #112029eb; border-top-color: #a29c70; }
+.retro-app .night-daily-live .daily-result { background: transparent; border: 0; text-shadow: 0 2px #071017; }
+.retro-app .night-daily-live .daily-result h1 { color: #efcf97; text-shadow: 0 0 10px #debb8750, 0 2px #071017; }
 
 @supports (background-clip: text) {
   @media (forced-colors: none) {

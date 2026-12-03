@@ -244,7 +244,7 @@ export function createDailyLanterns(width, backdrop) {
     ctx.drawImage(revealed.canvas, 0, 0);
     backdrop.finale(ctx, now, reduced, awards,
       active.map(body => ({ x: body.x, width: body.width, color: body.tier.color, dim: body.tier.points === 10 })));
-    backdrop.camp(ctx, now, points, reduced, flash, { dim, watchX: latest?.x, reaction, lanternRest: active.length ? 1 : 0 });
+    backdrop.camp(ctx, now, points, reduced, flash, dim);
 
     if (!reduced) {
       for (const body of active) {
@@ -281,6 +281,7 @@ export function createDailyLanterns(width, backdrop) {
       glow(ctx, body.x, body.y, body.tier.width * 2.4, body.tier.color, afterglow * .36);
       paintLantern(ctx, body.tier, body.x, body.y);
     }
+    return { points, watchX: latest?.x, flash, reaction };
   }
 
   return { setDay, draw };

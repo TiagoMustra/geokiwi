@@ -1,16 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAccount } from '../auth/AccountProvider.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
 import { useDailyGame } from './useDailyGame.js';
 import DailyQuizView from './DailyQuizView.jsx';
 
-export default function DailyChallenge({ onSignIn, onSceneChange, retro, moving }) {
+export default function DailyChallenge({ onSceneChange, onFeedback, retro, moving }) {
   const { locale } = useLocale();
   const { client } = useAccount();
   const game = useDailyGame();
   const { state, feedback } = game;
   const date = state?.date ?? game.releasedDate;
   const [publishedDay, setPublishedDay] = useState(null);
+  const sounded = useRef(null);
+
+  useEffect(() => {
+    if (!feedback || sounded.current === feedback) return;
+    sounded.current = feedback;
+    onFeedback?.(feedback.correct);
+  }, [feedback, onFeedback]);
 
   useEffect(() => {
     if (!client || !date) return;
@@ -40,5 +47,5 @@ export default function DailyChallenge({ onSignIn, onSceneChange, retro, moving 
   }, [state, feedback, locale, onSceneChange]);
 
   const dayNumber = date && publishedDay?.date === date ? publishedDay.number : null;
-  return <DailyQuizView game={game} locale={locale} onSignIn={onSignIn} retro={retro} moving={moving} dayNumber={dayNumber} />;
+  return <DailyQuizView game={game} locale={locale} retro={retro} moving={moving} dayNumber={dayNumber} />;
 }

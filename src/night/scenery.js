@@ -128,22 +128,20 @@ function bird(ctx, { x, y, facing, retreat, walking, gaze, gentle }, lit, time, 
   else pixel(lit||isStartled?'#f7d797':'#dcb97b',11,2+head,1,isStartled ? 2 : 1);
 }
 
-function lanternKiwi(x,w,time,reduced,settled,watchX) {
+function lanternKiwi(x,w,time,reduced,watchX) {
   const cycle=14400, elapsed=time%cycle, repeat=Math.floor(time/cycle);
   const stride=Math.max(0,Math.min(1,(elapsed-6800)/7600));
   const eased=stride*stride*(3-2*stride);
   const angle=Math.PI*(1+repeat+eased);
   const range=Math.min(38,w*.16);
-  const resting=x-range;
-  const walkingX=x+Math.cos(angle)*range;
-  const position=reduced ? resting : walkingX+(resting-walkingX)*settled;
-  const gaze=watchX!==null && (settled>.45 || reduced);
+  const position=reduced ? x-range : x+Math.cos(angle)*range;
+  const gaze=watchX!==null;
   const direction=(repeat%2===0 ? 1 : -1);
-  const moving=!reduced && stride>0 && stride<1 && settled<.8;
+  const moving=!reduced && !gaze && stride>0 && stride<1;
   const facing=gaze ? (watchX<position?-1:1)
-    : settled>.5 ? 1 : moving ? direction : walkingX<x ? 1 : -1;
+    : moving ? direction : position<x ? 1 : -1;
   return {
-    x:position-10, y:landY(position,w)-16-Math.abs(Math.sin(angle))*2*(1-settled),
+    x:position-10, y:landY(position,w)-16-(moving ? Math.abs(Math.sin(angle))*2 : 0),
     facing, retreat:0, walking:moving, gaze, gentle:true,
   };
 }
@@ -357,8 +355,7 @@ function water(ctx,w,time,reduced,visible) {
   }
 }
 
-function campsite(ctx, w, time, reduced, visible, flare, options) {
-  const { dim = .58, watchX = null, lanternRest = 1, kiwiTime = time, reaction = null } = options;
+function campsite(ctx, w, time, reduced, visible, flare, dim) {
   const x = w * FIRE.x, y = FIRE.y;
   const warm=visible(levels.firelight), large=visible(levels.meteors);
   const big=warm*4 + large*5;
@@ -399,7 +396,6 @@ function campsite(ctx, w, time, reduced, visible, flare, options) {
     }
   }
   ctx.globalAlpha=1;
-  const kiwiPosition = lanternKiwi(x,w,kiwiTime,reduced,lanternRest,watchX);
   disc(ctx,'#261e1c',x,y+4,15,4);
   for(const [dx,dy] of [[-13,0],[-9,3],[-3,5],[5,5],[11,3],[15,0]]){
     pixels(ctx,'#686151',x+dx-2,y+dy,4,2);
@@ -443,7 +439,6 @@ function campsite(ctx, w, time, reduced, visible, flare, options) {
     pixels(ctx,i%3===0?'#fbdca0':'#d09060',px,py,i%5===0?2:1,1);
   }
   ctx.globalAlpha=1;
-  bird(ctx,kiwiPosition,warm>.5,kiwiTime,reduced,flare,reaction);
 }
 
 function drawLanternReflections(ctx,w,wave,awards,lanterns) {
@@ -662,7 +657,7 @@ export function createLanternBackdrop(w) {
     distant[name] = layer.canvas;
   }
   nightLife(layers.sky, 1000, true, { milkyWay: 0, island: 0, fullAurora: 0, goldenWake: 0 });
-  campsite(layers.shore, w, 1000, true, faintSky, null, { dim: .58, lanternRest: 1 });
+  campsite(layers.shore, w, 1000, true, faintSky, null, .58);
   return {
     dark, lit, distant,
     atmosphere(ctx,time,points,reduced,awards) {
@@ -683,9 +678,13 @@ export function createLanternBackdrop(w) {
       nightLife(ctx,time,reduced,awards);
     },
     fish(ctx,progress,side) { drawFishJump(ctx,w,progress,side); },
-    camp(ctx,time,points,reduced,flare,kiwi) {
+    camp(ctx,time,points,reduced,flare,dim) {
       const visible = threshold => points < threshold ? 0 : 1;
-      campsite(ctx,w,time,reduced,visible,flare,kiwi);
+      campsite(ctx,w,time,reduced,visible,flare,dim);
+    },
+    kiwi(ctx, time, walkTime, reduced, { points = 0, watchX = null, flash = null, reaction = null } = {}) {
+      const pose = lanternKiwi(w * FIRE.x, w, walkTime, reduced, watchX);
+      bird(ctx, pose, points >= levels.firelight, pose.walking ? walkTime : time, reduced, flash, reaction);
     },
   };
 }

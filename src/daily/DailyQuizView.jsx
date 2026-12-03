@@ -124,7 +124,7 @@ function Result({ state, locale }) {
   </section>;
 }
 
-export default function DailyQuizView({ game, locale, onSignIn, retro = false, moving, dayNumber }) {
+export default function DailyQuizView({ game, locale, retro = false, moving, dayNumber }) {
   const [playing, setPlaying] = useState(retro);
   const en = locale === 'en';
   const { state, feedback, status } = game;
@@ -136,11 +136,12 @@ export default function DailyQuizView({ game, locale, onSignIn, retro = false, m
   const round = feedback?.position ?? Math.min(position, 5);
   const live = retro && status === 'ready' && playing;
   const asking = live && !done && !feedback;
+  const showHeading = !retro || status === 'ready' || status === 'guest';
   const points = state?.total ?? state?.answers.reduce((sum, answer) => sum + answer.points, 0) ?? 0;
-  return <main className={`daily-ranking-page daily-quiz accent-lime${!retro && playing ? ' is-playing' : ''}${live ? ' night-daily-live' : ''}${asking ? ' night-daily-asking' : ''}`} aria-labelledby="daily-title" inert={moving || undefined}>
-    <header className="daily-ranking-heading">
-      <div><h1 id="daily-title">{title}</h1>{date && <time dateTime={date}>{date} · UTC</time>}</div>
-      {game.hasAccount && <span className="daily-streak"><RankBadge rank={rank} size={32} />{en ? 'Streak' : 'Sequência'} {streak}</span>}
+  return <main className={`daily-ranking-page daily-quiz accent-lime${!retro && playing ? ' is-playing' : ''}${live ? ' night-daily-live' : ' daily-lobby'}${asking ? ' night-daily-asking' : ''}`} aria-labelledby="daily-title" inert={moving || undefined}>
+    <header className={showHeading ? 'daily-ranking-heading' : 'sr-only'}>
+      <div><h1 id="daily-title">{title}</h1>{!retro && date && <time dateTime={date}>{date} · UTC</time>}</div>
+      {!retro && game.hasAccount && <span className="daily-streak"><RankBadge rank={rank} size={32} />{en ? 'Streak' : 'Sequência'} {streak}</span>}
     </header>
     {live && <div className="night-daily-hud">
       <div className="night-daily-progress">
@@ -153,23 +154,24 @@ export default function DailyQuizView({ game, locale, onSignIn, retro = false, m
       </div>
       <div className="night-daily-score"><span>{en ? 'Points' : 'Pontos'}</span><strong aria-live="polite">{points}</strong></div>
     </div>}
-    {status === 'guest' && <>
+    {status === 'guest' && <div className="daily-status">
       <div className="daily-guest-actions">
         <button type="button" className="primary-button" disabled={game.guestBusy} onClick={async () => {
           if (await game.playAsGuest()) setPlaying(true);
         }}>{game.guestBusy ? en ? 'Starting…' : 'A começar…' : en ? 'Play as guest' : 'Jogar como convidado'}</button>
-        <button type="button" className="secondary-button" onClick={onSignIn}>{en ? 'Sign in' : 'Entrar'}</button>
       </div>
       <p>{en ? 'Guest progress stays in this browser.' : 'O progresso de convidado fica neste navegador.'}</p>
       {game.issue && <p role="status">{game.issue === 'guest_disabled'
         ? en ? 'Guest play is not available on this server yet.' : 'O modo convidado ainda não está disponível neste servidor.'
         : en ? 'Could not start as a guest. Try again.' : 'Não foi possível jogar como convidado. Tenta novamente.'}</p>}
-    </>}
-    {status === 'loading' && <p role="status">{en ? 'Loading…' : 'A carregar…'}</p>}
-    {['error','unavailable'].includes(status) && <div role="status">
+    </div>}
+    {status === 'loading' && <p className="daily-status" role="status">{en ? 'Loading…' : 'A carregar…'}</p>}
+    {['error','unavailable'].includes(status) && <div className="daily-status" role="status">
       <p>{status === 'error' ? en ? 'Could not load the Daily.' : 'Não foi possível carregar o Diário.'
         : en ? 'The Daily is not available yet.' : 'O Diário ainda não está disponível.'}</p>
-      <button type="button" className="secondary-button" onClick={game.reload}>{en ? 'Reload' : 'Recarregar'}</button>
+      {status === 'error' && <button type="button" className={retro ? 'daily-reload' : 'secondary-button'} onClick={game.reload}>
+        {en ? 'Try again' : 'Tentar novamente'}
+      </button>}
     </div>}
     {status === 'ready' && !playing && <button type="button" className="primary-button" onClick={() => setPlaying(true)}>
       {done ? en ? 'See result' : 'Ver resultado' : position > 1 ? en ? 'Continue' : 'Continuar' : en ? 'Play Daily' : 'Jogar o Diário'}

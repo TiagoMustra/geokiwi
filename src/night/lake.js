@@ -4,7 +4,8 @@ import { collide, createDailyLanterns, paintLantern } from './lanterns.js';
 import { tierFor } from './appearance.js';
 
 const cameraTravel = 57;
-const cameraDuration = 1190;
+const worldHeight = SCENE_HEIGHT + cameraTravel;
+const cameraDuration = 1420;
 const openingHold = 350;
 const openingArrival = 1550;
 const defaultPalette = [30, 100, 85, 60, 10];
@@ -51,16 +52,14 @@ function distantLake(width, landscape) {
 }
 
 function lakeOffsets(camera, opening) {
-  const y = cameraTravel * (1 - camera);
   const lift = opening * SCENE_HEIGHT;
-  const perspective = camera * (1 - camera);
   return {
-    sky: y + lift * .14 + perspective * 24,
-    mountains: y + lift * .47 + perspective * 12,
-    forest: y + lift * .63 - perspective * 8,
-    shore: y + lift * .82 - perspective * 22,
-    trees: -camera * 64 + lift * 1.86,
-    stars: y * .58 + lift * .105,
+    sky: cameraTravel + lift * .14,
+    mountains: cameraTravel + lift * .47,
+    forest: cameraTravel + lift * .63,
+    shore: cameraTravel + lift * .82,
+    trees: -camera * 7 + lift * 1.86,
+    stars: cameraTravel * (.58 + camera * .42) + lift * .105,
   };
 }
 
@@ -105,17 +104,32 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) return { setView: onRest, setHomeLayout() {}, setOpening() {}, setHomePoints() {}, setDay() {}, dispose() {} };
   const events = new AbortController();
+  const chrome = stage.parentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 720px)');
   let camera = view === 'daily' ? 1 : 0, goal = camera, origin = camera, cameraStart = null;
   let openingStart = null;
-  let detail, camp, dailyCanvas, size, width, lastFrame, animation, bounds;
+  let art, detail, camp, dailyCanvas, size, width, lastFrame, animation, bounds;
+  let kiwiWalkTime = 0;
   let bodies = [], pointer, homePoints, pointsKey, day, outcome, lastOutcomeKey;
   let clickSparks = [];
   let dailyEntry, gamesTitle, observedHero;
   let scrollTop = window.scrollY;
   let language = locale;
   const wake = () => { if (animation == null) animation = requestAnimationFrame(frame); };
+  canvas.style.height = `${worldHeight / SCENE_HEIGHT * 100}%`;
+
+  function updateFraming() {
+    // Keep scene pixels fixed in world coordinates and move the composited canvas.
+    canvas.style.transform = `translate3d(0, ${-camera * cameraTravel / worldHeight * 100}%, 0)`;
+    const home = 1 - smooth(.02, .29, camera);
+    const daily = smooth(.62, .99, camera);
+    chrome.style.setProperty('--home-visibility', home);
+    chrome.style.setProperty('--daily-visibility', daily);
+    chrome.style.setProperty('--home-travel', `${-24 * (1 - home)}px`);
+    chrome.style.setProperty('--daily-travel', `${12 * (1 - daily)}px`);
+  }
+  updateFraming();
 
   function fitHomeLanterns() {
     if (!dailyEntry || !gamesTitle || !bounds || !size.height) return;
@@ -276,9 +290,9 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
     const next = clamp(Math.round(size.width / Math.max(1, size.height) * SCENE_HEIGHT), 94, 640);
     if (next !== width) {
       width = canvas.width = next;
-      canvas.height = SCENE_HEIGHT;
+      canvas.height = worldHeight;
       ctx.imageSmoothingEnabled = false;
-      const art = createLanternBackdrop(width);
+      art = createLanternBackdrop(width);
       detail = distantLake(width, art.distant);
       dailyCanvas = surface(width, SCENE_HEIGHT);
       camp = createDailyLanterns(width, art);
@@ -299,24 +313,26 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
       const t = reduced.matches ? 1 : clamp((now - cameraStart) / cameraDuration, 0, 1);
       camera = origin + (goal - origin) * smooth(0, 1, t);
       if (t === 1) { camera = goal; cameraStart = null; arrived = true; }
+      updateFraming();
     }
     const openingAge = openingStart === null ? Infinity : now - openingStart;
     if (openingAge >= openingArrival) openingStart = null;
     const opening = 1 - smooth(openingHold, openingArrival, openingAge);
     targets.hidden = reduced.matches || camera !== 0 || cameraStart !== null || openingStart !== null || !bodies.length;
-    const y = Math.round(cameraTravel * (1 - camera));
     const offsets = camera < 1 ? lakeOffsets(camera, opening) : null;
-    pixels(ctx, '#08101b', 0, 0, width, SCENE_HEIGHT);
+    pixels(ctx, '#08101b', 0, 0, width, worldHeight);
     if (offsets) {
       ctx.drawImage(detail.sky, 0, Math.round(offsets.sky));
       ctx.drawImage(detail.mountains, 0, Math.round(offsets.mountains));
       ctx.drawImage(detail.forest, 0, Math.round(offsets.forest));
       ctx.drawImage(detail.shore, 0, Math.round(offsets.shore));
     }
-    if (camera > .49) {
-      camp.draw(dailyCanvas, now, reduced.matches);
-      ctx.globalAlpha = smooth(.49, .985, camera);
-      ctx.drawImage(dailyCanvas.canvas, 0, y);
+    const campLight = smooth(.12, .95, camera);
+    let kiwiLighting;
+    if (campLight > 0) {
+      kiwiLighting = camp.draw(dailyCanvas, now, reduced.matches);
+      ctx.globalAlpha = campLight;
+      ctx.drawImage(dailyCanvas.canvas, 0, cameraTravel);
       ctx.globalAlpha = 1;
     }
     if (offsets) {
@@ -328,19 +344,28 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
         const delay = index * 64;
         const remaining = 1 - smooth(420 + delay, 1290 + delay, openingAge);
         const lanternX = body.x + Math.sin(remaining * Math.PI) * Math.cos(body.phase) * 9;
-        const restingY = body.y - camera * cameraTravel - scrollOffset;
+        const restingY = body.y - scrollOffset;
         const lanternY = restingY - (restingY + 16) * remaining;
         const glow = opacity * (1 - smooth(.88, 1, remaining));
         if (glow > 0) paintLantern(ctx, body.tier, lanternX, lanternY, glow, .62);
-        body.button.hidden = lanternY < 0 || lanternY > SCENE_HEIGHT;
+        const screenY = lanternY - camera * cameraTravel;
+        body.button.hidden = screenY < 0 || screenY > SCENE_HEIGHT;
         if (!targets.hidden && !body.button.hidden) {
           const x = lanternX / width * size.width;
-          const top = lanternY / SCENE_HEIGHT * size.height;
+          const top = screenY / SCENE_HEIGHT * size.height;
           body.button.style.transform = `translate(${x}px, ${top}px) translate(-50%, -50%)`;
         }
       }
       if (!targets.hidden && clickSparks.length) paintClickSparks(now, scrollOffset);
     }
+    // Both views share one bird on the shore. Keep its walking pose while the camera pans.
+    if (camera === 1 && cameraStart === null && !arrived && !reduced.matches && !kiwiLighting?.points) {
+      kiwiWalkTime += dt * 1000;
+    }
+    ctx.save();
+    ctx.translate(0, Math.round(offsets?.shore ?? cameraTravel));
+    art.kiwi(ctx, now, kiwiWalkTime, reduced.matches, kiwiLighting);
+    ctx.restore();
     animateWord(now);
     if (arrived) onRest(goal === 1 ? 'daily' : 'home');
     if (!reduced.matches || cameraStart !== null) wake();

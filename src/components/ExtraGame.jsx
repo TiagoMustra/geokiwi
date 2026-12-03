@@ -3,13 +3,14 @@ import { useEffect, useMemo, useState } from 'react';
 import municipalities from '../data/municipios-index.json';
 import { districts as districtNames, islandRegions } from '../data/districts.js';
 import { features, getPool } from '../data/index.js';
-import { makeQueue, feedbackDuration } from '../lib/game.js';
+import { makeQueue, feedbackDuration, POINTS } from '../lib/game.js';
 import { capitalDistance, scoreCapitalGuess, migrateCapitalGame, readExtra, writeExtra, removeExtra, saveExtraRecord, extraScope, extraQueueIds, loadMunicipalityFeatures } from '../lib/extra-game.js';
 import { Icon, KiwiMark } from './Icon.jsx';
 import KeepCorrectControl from './KeepCorrectControl.jsx';
 import Modal from './Modal.jsx';
 import SubdivisionMap from './SubdivisionMap.jsx';
 import ProximityMap from './ProximityMap.jsx';
+import PlayScore from './PlayScore.jsx';
 import RestartButton from './RestartButton.jsx';
 import ResultsScreen from './ResultsScreen.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
@@ -65,8 +66,7 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
     const timer=setTimeout(() => setGame(g => g.index + 1 >= g.queue.length ? {...g,finished:true} : {...g,index:g.index+1}), duration);
     return () => clearTimeout(timer);
   }, [result, confirm, isCapital, kind, game?.finished]);
-  if (error) return <main className="results-page">
-    {result&&<PointsBurst points={isCapital?result.points:result.correct?100:0}/>}<p>{error}</p><button className="secondary-button" onClick={onExit}>VOLTAR AO MENU</button></main>;
+  if (error) return <main className="results-page"><p>{error}</p><button className="secondary-button" onClick={onExit}>VOLTAR AO MENU</button></main>;
   if (!game || !target) return <main className="results-page"><p>A preparar o mapa…</p></main>;
   const answer = (value, clickedCountryId = null) => {
     if (result || game.finished || confirm) return;
@@ -77,11 +77,13 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
       setGame(g => g.answers.length > g.index ? g : {...g,score:g.score+points,answers:[...g.answers,{id:target.id,guess:value,distance,points,inCountry,clickedCountryId,correct}]});
     } else {
       const correct=value===String(target.id);
-      setGame(g => g.answers.length > g.index ? g : {...g,score:g.score+(correct?100:0),answers:[...g.answers,{id:String(target.id),value,correct}]});
+      setGame(g => g.answers.length > g.index ? g : {...g,score:g.score+(correct?POINTS:0),answers:[...g.answers,{id:String(target.id),value,correct}]});
     }
   };
   const correct=game.answers.filter(a=>a.correct).map(a=>String(a.id));
   const wrong=game.answers.filter(a=>!a.correct).map(a=>String(a.id));
+  const streak = game.answers.reduce((count, answer) => answer.correct ? count + 1 : 0, 0);
+  const earnedPoints = isCapital ? result?.points ?? 0 : result?.correct ? POINTS : 0;
   const flash=result && !isCapital ? {id:result.value,targetId:String(target.id),correct:result.correct} : null;
   const reviewPoints=isCapital&&game.finished?game.answers.map(a=>({coordinates:lookup[a.id].coordenadas_capital,correct:a.correct,label:`${capitalName(lookup[a.id])} · ${countryName(lookup[a.id])} · ${a.points}/100`})):null;
   const map = isCapital ? <ProximityMap region={region} disabled={Boolean(result)||game.finished||confirm} onPointClick={answer} guessPoint={!game.finished ? result?.guess : null} reviewPoints={reviewPoints} reveal={result && !game.finished ? {country:target,correct:result.correct,showCapital:true} : null} />
@@ -100,10 +102,11 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
       mapNote={isCapital ? 'Vermelho: fora do país ou a mais de 100 km' : 'Vermelho: erros · Verde: acertos'} />;
   }
   return <main className={`game-screen play-screen accent-lime ${isMunicipal ? 'municipality-play' : ''}`}>
+    {earnedPoints === POINTS && <PointsBurst points={earnedPoints} placement="upper" />}
     <div className="game-map-area">{map}</div>
     <div className="play-score-panel">
       <button className="play-exit" aria-label="Guardar e sair" onClick={onExit}><Icon name="back" size={18}/><KiwiMark size={23}/></button>
-      <div className="play-score"><span>PONTOS</span><strong>{game.score}</strong></div>
+      <PlayScore score={game.score} streak={streak} />
       <div className="play-round"><span>RONDA</span><strong>{game.index + 1}<small>/{game.queue.length}</small></strong></div>
     </div>
     <section key={`${game.queue[game.index]}:${game.index}`} className="play-question">
@@ -120,7 +123,7 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
     </div>
     {result && <div className={`play-feedback ${result.correct ? 'is-correct' : 'is-wrong'}`} role="status">
       <div>
-        <EarnedPoints points={isCapital ? result.points : result.correct ? 100 : 0}>
+        <EarnedPoints points={earnedPoints}>
           {isCapital ? ` · ${Math.round(result.distance)} km` : ''}
         </EarnedPoints>
         {isCapital
