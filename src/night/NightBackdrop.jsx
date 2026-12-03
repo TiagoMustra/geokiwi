@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { currentLanternPoints } from './appearance.js';
 import { mountNightLake } from './lake.js';
 
-export default function NightBackdrop({ view, paused = false, homeMounted, opening, day, result, locale, onRest, scarf }) {
+export default function NightBackdrop({ view, paused = false, homeMounted, opening, day, result, locale, onRest, scarf, hat }) {
   const stage = useRef(null);
   const canvas = useRef(null);
   const targets = useRef(null);
@@ -23,7 +23,7 @@ export default function NightBackdrop({ view, paused = false, homeMounted, openi
   useLayoutEffect(() => { lake.current?.setPaused(paused); }, [paused, onRest]);
   useLayoutEffect(() => { lake.current?.setHomeLayout(homeMounted); }, [homeMounted]);
   useLayoutEffect(() => { lake.current?.setOpening(opening); }, [opening]);
-  useLayoutEffect(() => { lake.current?.setScarf(scarf); }, [scarf]);
+  useLayoutEffect(() => { lake.current?.setAccessories(scarf, hat); }, [scarf, hat]);
   useEffect(() => { lake.current?.setView(view); }, [view]);
   useEffect(() => { lake.current?.setHomePoints(currentLanternPoints(result), locale); }, [result, locale, view]);
   useEffect(() => { lake.current?.setDay(day); }, [day]);

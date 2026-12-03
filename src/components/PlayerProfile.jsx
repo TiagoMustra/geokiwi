@@ -16,15 +16,16 @@ const tabs = [
 ];
 const cosmeticGroups = [
   { slot: 'frame', pt: 'Molduras do perfil', en: 'Profile frames' },
-  { slot: 'scarf', pt: 'Cachecóis do kiwi', en: 'Kiwi scarves' },
+  { slot: 'hat', pt: 'Chapéus do kiwi', en: 'Kiwi hats' },
+  { slot: 'scarf', pt: 'Cachecóis e lenços', en: 'Kiwi neckwear' },
 ];
 
-function KiwiPreview({ scarf }) {
+function KiwiPreview({ scarf, hat }) {
   const canvas = useRef(null);
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d');
-    if (ctx) paintKiwiPreview(ctx, scarf);
-  }, [scarf]);
+    if (ctx) paintKiwiPreview(ctx, scarf, hat);
+  }, [scarf, hat]);
   return <canvas ref={canvas} className="cosmetic-kiwi-preview" width={32} height={24} aria-hidden="true" />;
 }
 
@@ -40,7 +41,8 @@ function Cosmetics({ locale, avatar, equipped, onEquip }) {
           return <button type="button" className="profile-panel cosmetic-choice" aria-pressed={active} key={item.id}
             onClick={() => setStored(onEquip(slot, item.id))}>
             <span className="cosmetic-preview" aria-hidden="true">
-              {slot === 'frame' ? <Avatar src={avatar} size={48} frame={item.color} /> : <KiwiPreview scarf={item} />}
+              {slot === 'frame' ? <Avatar src={avatar} size={48} frame={item.color} /> : <KiwiPreview scarf={slot === 'scarf' ? item : COSMETIC_OPTIONS.scarf.find(s => s.id === equipped.scarf)}
+                hat={slot === 'hat' ? item.id : equipped.hat} />}
             </span>
             <strong>{item[locale]}</strong>
             <small>{active ? en ? 'Equipped' : 'Equipado' : en ? 'Equip' : 'Equipar'}</small>

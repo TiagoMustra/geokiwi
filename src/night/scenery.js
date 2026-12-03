@@ -70,7 +70,48 @@ const kiwi = [
   '......#.b#...........',
   '......bb.bb..........',
 ];
-function bird(ctx, { x, y, facing, retreat, walking, gaze, gentle }, lit, time, reduced, flare, reaction, scarf) {
+// Side views, starting at column 2 and row 4 of the bird sprite.
+const neckwear = {
+  scarf: [
+    '..ss.........',
+    '.smms......ls',
+    '.ssmmlmmmllms',
+    '...ssmmmmmmss',
+    '.....sssslms.',
+    '........smms.',
+    '.......slms..',
+    '.......sms...',
+  ],
+  striped: [
+    '..ss.........',
+    '.slms......ls',
+    '.sslmmllmmlls',
+    '...sslmmllmss',
+    '.....sssslls.',
+    '........smms.',
+    '.......slls..',
+    '.......sms...',
+  ],
+  bandana: [
+    '..ss.........',
+    '.sms.......ls',
+    'smssmmmmllmms',
+    'ss..sssmmmmms',
+    '.......smlms.',
+    '........smms.',
+    '.........ss..',
+  ],
+  bow: [
+    '..ss.........',
+    '..mms........',
+    '...smmmslm..ls',
+    '......ssmmlmms',
+    '........smssms',
+    '........ss..ss',
+  ],
+};
+
+function bird(ctx, { x, y, facing, retreat, walking, gaze, gentle }, lit, time, reduced, flare, reaction, scarf, hat) {
   const dark = {'#':'#211719',l:'#8e694b',n:'#705044',d:'#533b34',k:'#ab7a55',b:'#af8b58'};
   const light = {'#':'#22181a',l:'#b48255',n:'#95613f',d:'#694235',k:'#d1a265',b:'#e0ba76'};
   const palette = lit ? light : dark;
@@ -125,19 +166,59 @@ function bird(ctx, { x, y, facing, retreat, walking, gaze, gentle }, lit, time, 
     pixel(palette.d,3,5,2,3);
   }
   if (scarf?.color) {
-    pixel(scarf.shade, 5, 8, 8);
-    pixel(scarf.color, 5, 7, 9);
-    pixel(scarf.light, 9, 7, 4);
-    pixel(scarf.color, 5, 9, 2, 2);
-    pixel(scarf.shade, 4, 10, 2, 2);
+    const fabric = neckwear[scarf.id] ?? neckwear.scarf;
+    const inks = { s: scarf.shade, m: scarf.color, l: scarf.light };
+    const collarY = 4 + Math.min(0, Math.ceil(head / 2));
+    for (const [row, stitches] of fabric.entries()) {
+      for (let column = 0; column < stitches.length; column++) {
+        const ink = inks[stitches[column]];
+        if (ink) pixel(ink, 2 + column, collarY + row);
+      }
+    }
+  }
+  if (hat === 'beanie') {
+    pixel('#e8b99a', 9, head - 4, 2, 2);
+    pixel('#819cb8', 7, head - 2, 6, 2);
+    pixel('#556f99', 6, head - 1, 8, 2);
+    pixel('#a4c5d2', 6, head, 8, 2);
+    for (const column of [7, 10, 13]) pixel('#708ea8', column, head, 1, 2);
+  } else if (hat === 'frog') {
+    for (const column of [6, 12]) {
+      pixel('#81ac68', column, head - 4, 3, 3);
+      pixel('#f4e3b2', column + 1, head - 3);
+      pixel('#344739', column + 1, head - 2);
+    }
+    pixel('#84ab68', 6, head - 1, 9, 2);
+    pixel('#587f55', 5, head + 1, 10);
+  } else if (hat === 'mushroom') {
+    pixel('#e88464', 7, head - 4, 5);
+    pixel('#ba514d', 5, head - 3, 9, 2);
+    pixel('#b34b49', 3, head - 1, 13, 2);
+    pixel('#efc7a2', 4, head + 1, 11);
+    pixel('#ffe2bb', 7, head - 3, 2);
+    pixel('#ffe2bb', 12, head - 2);
+    pixel('#ffe2bb', 5, head - 1);
+  } else if (hat === 'santa') {
+    pixel('#98364a', 5, head - 3, 5, 2);
+    pixel('#df5557', 7, head - 4, 4, 2);
+    pixel('#dd454d', 7, head - 2, 6, 2);
+    pixel('#f6e8cd', 6, head, 8, 2);
+    pixel('#fff4da', 4, head - 2, 2, 2);
+  } else if (hat === 'angler') {
+    pixel('#777e54', 7, head - 3, 5, 3);
+    pixel('#a6aa74', 6, head - 2, 7, 2);
+    pixel('#4c5844', 6, head - 1, 7);
+    pixel('#919668', 4, head, 11);
+    pixel('#69764e', 4, head + 1, 2);
+    pixel('#dbc381', 12, head - 2);
   }
   if (blink) pixel(palette['#'],10,2+head,3,1);
   else pixel(lit||isStartled?'#f7d797':'#dcb97b',11,2+head,1,isStartled ? 2 : 1);
 }
 
-export function paintKiwiPreview(ctx, scarf) {
+export function paintKiwiPreview(ctx, scarf, hat) {
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-  bird(ctx, { x: 5, y: 4, facing: 1, retreat: 0, gentle: true }, true, 0, true, null, null, scarf);
+  bird(ctx, { x: 5, y: 4, facing: 1, retreat: 0, gentle: true }, true, 0, true, null, null, scarf, hat);
 }
 
 function lanternKiwi(x,w,time,reduced,watchX) {
@@ -694,9 +775,9 @@ export function createLanternBackdrop(w) {
       const visible = threshold => points < threshold ? 0 : 1;
       campsite(ctx,w,time,reduced,visible,flare,dim);
     },
-    kiwi(ctx, time, walkTime, reduced, { points = 0, watchX = null, flash = null, reaction = null } = {}, scarf) {
+    kiwi(ctx, time, walkTime, reduced, { points = 0, watchX = null, flash = null, reaction = null } = {}, scarf, hat) {
       const pose = lanternKiwi(w * FIRE.x, w, walkTime, reduced, watchX);
-      bird(ctx, pose, points >= levels.firelight, pose.walking ? walkTime : time, reduced, flash, reaction, scarf);
+      bird(ctx, pose, points >= levels.firelight, pose.walking ? walkTime : time, reduced, flash, reaction, scarf, hat);
     },
   };
 }

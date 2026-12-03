@@ -77,6 +77,7 @@
 }
 .retro-app .site-header .brand { grid-area: logo; justify-self: start; }
 .retro-app .site-header .header-right { grid-area: controls; justify-self: end; }
+.retro-app .site-header .sound-toggle { border-left: 0; padding-inline-start: 8px; }
 .retro-app .brand > span { text-shadow: var(--night-glow); }
 
 .night-daily-entry {

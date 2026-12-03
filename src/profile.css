@@ -1,6 +1,7 @@
 .retro-app .profile-trigger {
   min-height: 44px;
-  max-width: 175px;
+  inline-size: 150px;
+  justify-content: flex-start;
   background: var(--night-lines-soft), color-mix(in srgb, var(--night-panel) 84%, transparent);
   border-color: var(--night-edge);
   color: var(--night-paper);
@@ -335,7 +336,7 @@
   .profile-cosmetics { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
-  .retro-app .profile-trigger { gap: 6px; padding: 5px 7px; }
+  .retro-app .profile-trigger { inline-size: auto; gap: 6px; padding: 5px 7px; }
   .profile-trigger-name { display: none; }
 }
 @media (max-width: 480px) {
