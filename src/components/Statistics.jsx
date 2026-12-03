@@ -97,8 +97,11 @@ export default function Statistics({ activity, active }) {
   const strengths = stats.strongest.filter(row => row.correct > row.attempts / 2).slice(0, 10);
   const strengthIds = new Set(strengths.map(row => row.country.id));
   const toPractice = stats.weakest.filter(row => !strengthIds.has(row.country.id)).slice(0, 10);
-  const rankedContinents = stats.continents.filter(row => row.attempts >= 3)
-    .sort((a, b) => b.accuracy - a.accuracy || b.attempts - a.attempts);
+  const continents = REGIONS.filter(region => region.id !== 'mundo').map(region => ({
+    ...stats.continents.find(row => row.id === region.id),
+    name: region.name,
+  })).sort((a, b) => (b.accuracy ?? -1) - (a.accuracy ?? -1) || b.attempts - a.attempts);
+  const rankedContinents = continents.filter(row => row.attempts >= 3);
   const strongest = rankedContinents[0];
   const weakest = rankedContinents.at(-1);
 
@@ -124,14 +127,13 @@ export default function Statistics({ activity, active }) {
     </div>
     <section aria-labelledby="stats-continents">
       <h2 className="stats-section-title" id="stats-continents">{en ? 'By continent' : 'Por continente'}</h2>
-      <ul className="stats-continents">{REGIONS.filter(region => region.id !== 'mundo').map(region => {
-        const performance = stats.continents.find(row => row.id === region.id);
-        const { attempts, correct, accuracy } = performance;
+      <ol className="stats-continents">{continents.map(performance => {
+        const { id, name, attempts, correct, accuracy } = performance;
         const strong = performance === strongest && accuracy > .5;
         const practice = performance === weakest && weakest.accuracy < strongest.accuracy;
-        return <li key={region.id}>
+        return <li key={id}>
           <span className="stats-continent-name">
-            {t(region.name)}
+            {t(name)}
             {strong && <small>{en ? 'Strength' : 'Ponto forte'}</small>}
             {practice && <small>{en ? 'To practise' : 'Para treinar'}</small>}
           </span>
@@ -141,7 +143,7 @@ export default function Statistics({ activity, active }) {
             <span className="sr-only">{en ? `${correct} correct out of ${attempts} attempts` : `${correct} acertos em ${attempts} tentativas`}</span>
           </> : <span className="stats-no-attempts">{en ? 'No answers yet' : 'Sem respostas'}</span>}
         </li>;
-      })}</ul>
+      })}</ol>
     </section>
   </div>;
 }

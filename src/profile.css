@@ -108,6 +108,26 @@
   display: grid;
   gap: clamp(20px, 3vw, 32px);
 }
+@media (prefers-reduced-motion: no-preference) {
+  #profile-panel-statistics:not([hidden]) .stats-page > * {
+    animation: stats-enter 300ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  #profile-panel-statistics:not([hidden]) .stats-filters { animation-delay: 40ms; }
+  #profile-panel-statistics:not([hidden]) .stats-insights { animation-delay: 80ms; }
+  #profile-panel-statistics:not([hidden]) .stats-page > :last-child { animation-delay: 120ms; }
+  #profile-panel-statistics:not([hidden]) .stats-continent-track i {
+    transform-origin: left center;
+    animation: stats-fill 420ms cubic-bezier(.22, 1, .36, 1) 150ms both;
+  }
+}
+@keyframes stats-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes stats-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 .stats-daily-record {
   display: flex;
   align-items: center;
