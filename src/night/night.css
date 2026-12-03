@@ -308,7 +308,13 @@
   font: .7rem/1.35 Space, sans-serif;
 }
 .district-map-credit { font-size: .58rem; white-space: nowrap; }
-.district-mainland { display: block; width: 100%; height: clamp(230px, 40svh, 290px); }
+.district-mainland {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 40svh, 290px);
+  -webkit-tap-highlight-color: transparent;
+}
+.district-keyboard { clip-path: inset(50%); }
 .district-shape {
   fill: #203944;
   stroke: #63828a;
@@ -319,9 +325,9 @@
   transition: fill .18s ease-out;
 }
 .district-shape:hover { fill: #365762; }
-.district-shape[aria-pressed="true"] { fill: #497780; }
-.district-shape[aria-pressed="true"]:hover { fill: #588891; }
-.district-shape:focus-visible, .district-shape[aria-pressed="true"]:focus-visible { fill: #88afb4; outline: none; }
+.district-shape[data-selected] { fill: #497780; }
+.district-shape[data-selected]:where(:hover) { fill: #588891; }
+.district-shape[data-keyboard-focus] { fill: #88afb4; }
 .district-map-islands {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

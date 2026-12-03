@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { geoMercator, geoPath } from 'd3';
 import { districts, islandRegions } from '../data/districts.js';
 import municipalities from '../data/municipios-index.json';
@@ -37,7 +37,8 @@ export default function DistrictPicker({ selected, onChange }) {
   const [request, setRequest] = useState(0);
   const [hoveredDistrict, setHoveredDistrict] = useState(null);
   const [focusedDistrict, setFocusedDistrict] = useState(null);
-  const activeName = hoveredDistrict ?? focusedDistrict;
+  const mainlandMap = useRef(null);
+  const activeName = districts.find(district => district.id === focusedDistrict)?.label ?? hoveredDistrict;
   const names = [
     ...districts.filter(district => selected.includes(district.id)).map(district => district.label),
     ...islandRegions.filter(region => selected.includes(region.id)).map(region => translate(region.label, locale)),
@@ -61,6 +62,13 @@ export default function DistrictPicker({ selected, onChange }) {
     });
   }
 
+  function focusDistrict(id) {
+    setFocusedDistrict(id);
+    mainlandMap.current?.querySelector(`[data-district="${id}"]`)?.scrollIntoView({
+      block: 'nearest', inline: 'nearest',
+    });
+  }
+
   return <div className="district-picker">
     <p className="district-picker-prompt">Escolhe os distritos ou as ilhas que queres treinar.</p>
     <div className="district-map">
@@ -71,18 +79,20 @@ export default function DistrictPicker({ selected, onChange }) {
             : 'Portugal continental'}</span>
           <span className="district-map-credit">DGT · CAOP</span>
         </div>
-        <svg className="district-mainland" viewBox={`0 0 ${width} ${height}`} role="group" aria-label="Distritos de Portugal continental">
+        <div className="sr-only district-keyboard" role="group" aria-label="Distritos de Portugal continental">
+          {shapes.districts.map(({ id, label }) => <button key={id}
+            type="button" translate="no" lang="pt-PT" aria-pressed={selected.includes(id)}
+            onClick={() => toggle(id)} onFocus={() => focusDistrict(id)} onBlur={() => setFocusedDistrict(null)}>
+            {label}
+          </button>)}
+        </div>
+        <svg ref={mainlandMap} className="district-mainland" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
           {shapes.districts.map(({ id, label, path }) => <path key={id}
             d={path} className="district-shape" vectorEffect="non-scaling-stroke"
-            role="button" tabIndex={0} translate="no" lang="pt-PT" aria-label={label} aria-pressed={selected.includes(id)}
+            data-district={id} data-selected={selected.includes(id) || undefined}
+            data-keyboard-focus={focusedDistrict === id || undefined}
             onClick={() => toggle(id)}
-            onPointerEnter={() => setHoveredDistrict(label)} onPointerLeave={() => setHoveredDistrict(null)}
-            onFocus={() => setFocusedDistrict(label)} onBlur={() => setFocusedDistrict(null)}
-            onKeyDown={event => {
-              if (!['Enter', ' '].includes(event.key)) return;
-              event.preventDefault();
-              if (!event.repeat) toggle(id);
-            }} />)}
+            onPointerEnter={() => setHoveredDistrict(label)} onPointerLeave={() => setHoveredDistrict(null)} />)}
         </svg>
         <div className="district-map-islands" role="group" aria-label="Regiões autónomas">
           {shapes.islands.map(({ id, label, path }) => <button key={id} type="button" className="district-island"
