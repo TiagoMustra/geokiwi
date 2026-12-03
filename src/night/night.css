@@ -1,4 +1,5 @@
-.retro-app.scenic-app {
+.retro-app.scenic-app,
+.modal:is(.account-modal, .stats-records) {
   --night: #08101b;
   --night-panel: #111f27;
   --night-edge: #354c50;
@@ -9,6 +10,8 @@
   --night-panel-lines: repeating-linear-gradient(#a7d7cd0c 0 1px, transparent 1px 3px, #020a1442 3px 4px);
   --night-input-light: #a7d2c2;
   --night-edge-transition: border-color .25s ease-out, box-shadow .25s ease-out;
+}
+.retro-app.scenic-app {
   --progress-panel: var(--night-panel);
   --progress-ink: var(--night-paper);
   --progress-soft: #adbfbd;
@@ -130,23 +133,6 @@
   color: var(--night-paper);
   text-shadow: 0 0 7px #afdac34d;
 }
-.retro-app .island-home .home-statistics {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  margin: 14px auto 0;
-  padding: 0 13px;
-  background: var(--night-panel-lines), #0c1921;
-  border: 1px solid var(--night-edge);
-  color: var(--progress-soft);
-  font: 600 .78rem Space, sans-serif;
-  transition: var(--night-edge-transition);
-}
-.retro-app .home-statistics:is(:hover, :focus-visible) {
-  border-color: #88b5a7;
-  box-shadow: 0 0 7px #88b5a72e;
-}
 .retro-app .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 @media (prefers-reduced-motion: no-preference) {
   .retro-app[data-home-intro] { --home-intro-ease: cubic-bezier(.22, 1, .36, 1); }
@@ -164,7 +150,7 @@
     animation-timing-function: linear;
   }
   .retro-app[data-home-intro] > :is(.site-header, .site-footer),
-  .retro-app[data-home-intro] :is(.kiwi-facts, .home-statistics) {
+  .retro-app[data-home-intro] .kiwi-facts {
     animation: home-intro-fade .3s ease-out 2.1s both;
   }
 }
@@ -383,6 +369,75 @@
 }
 .retro-app :is(.play-question, .play-feedback) { animation: night-reveal .22s ease-out both; }
 .retro-app.scenic-app .modal { background-image: var(--night-panel-lines); }
+
+.modal.account-modal .account-statistics {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  background: var(--night-lines-soft), #101f28;
+  border-color: var(--night-edge);
+  color: var(--night-paper);
+  font: 600 .84rem/1.5 Space, sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  transition: var(--night-edge-transition);
+}
+.account-statistics .pixel-icon { color: var(--night-input-light); }
+.modal.account-modal .account-statistics:enabled:is(:hover, :focus-visible) {
+  border-color: var(--night-input-light);
+  box-shadow: 0 0 8px #9bddce29;
+  filter: none;
+}
+
+.retro-app:has(> .stats-page) {
+  background-image: var(--night-lines-soft), radial-gradient(ellipse at 50% 0, #182a34, transparent 65%);
+}
+.retro-app .stats-page {
+  background: var(--night-lines-soft), radial-gradient(ellipse at 85% 0, #9bd5c20c, transparent 48%), #0b1620;
+  border-color: var(--night-edge);
+}
+.stats-page > h1 { margin-top: 0; }
+.retro-app .stats-page h1,
+.modal.stats-records > h2 { text-shadow: var(--night-glow); }
+.retro-app .stats-page :is(.stats-metrics > div, .stats-panel, .stats-empty) {
+  background: var(--night-lines-soft), linear-gradient(155deg, #14262e, #0d1b24);
+  border-color: var(--night-edge);
+  box-shadow: inset 0 1px 0 #b6e2cf13;
+}
+.retro-app .stats-page .stats-metrics > div {
+  border-top-color: color-mix(in srgb, var(--accent) 35%, var(--night-edge));
+}
+.retro-app .stats-metrics strong { text-shadow: 0 0 9px #bde89a47; }
+.retro-app .stats-page :is(.stats-panel h2, .stats-empty h2) {
+  font: normal clamp(.69rem, 1.5vw, .92rem)/1.6 Pixel, monospace;
+  letter-spacing: -.025em;
+  color: var(--night-paper);
+}
+.retro-app .stats-page :where(.stats-top button, .stats-filters > div, .stats-filters select, .stats-empty .primary-button) {
+  background: var(--night-lines-soft), #101f28;
+  border-color: var(--night-edge);
+  color: var(--night-paper);
+}
+.retro-app .stats-page :is(button, select) { min-height: 44px; transition: var(--night-edge-transition); }
+.retro-app .stats-filters button[aria-pressed="true"] { background: var(--night-lines-soft), #21332a; }
+.retro-app .stats-page :is(button, select):is(:hover, :focus-visible) {
+  border-color: var(--night-input-light);
+  box-shadow: 0 0 8px #9bddce29;
+  filter: none;
+}
+.retro-app .stats-page .continent-track { background: #0a161e; box-shadow: inset 0 0 0 1px var(--night-edge); }
+.retro-app .stats-page .continent-track i {
+  background: repeating-linear-gradient(90deg, transparent 0 5px, #13272249 5px 7px), #abd780;
+  box-shadow: 0 0 6px #bde89a38;
+}
+.modal.stats-records {
+  background: var(--night-lines-soft), #101e28;
+  border-color: var(--night-edge);
+  border-top-color: #769585;
+  box-shadow: 0 0 22px #95d5bb13;
+}
 
 .retro-app.scenic-app .clean-results .results-shell {
   max-width: 860px;
@@ -769,8 +824,10 @@
   .retro-app .island-home :is(.category-card, .simple-game-card, .kiwi-facts),
   .retro-app .island-home :is(.simple-game-card, .home-map-settings, .kiwi-facts-controls) button,
   .retro-app .island-home .simple-game-card :is(.quiz-bank-link, .card-legacy-save summary),
-  .retro-app .island-home :is(.home-statistics, .district-shape, .district-island path),
+  .retro-app .island-home :is(.district-shape, .district-island path),
   .retro-app .night-daily-entry,
+  .modal.account-modal .account-statistics,
+  .retro-app .stats-page :is(button, select),
   .retro-app .daily-quiz.night-daily-live .primary-button,
   .retro-app .clean-results .results-next > .result-action,
   .retro-app :is(.play-input-row form, .quiz-question input:not([type=range])) { transition: none; }

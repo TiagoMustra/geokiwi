@@ -15,7 +15,7 @@ import StadiumCard, {hasStadiumSave} from './StadiumCard.jsx';
 import { ChallengeCard, hasChallengeSave } from './ChallengeCards.jsx';
 
 export default function Home({
-  difficulty, scores, onStart, saves = {}, onResume, onDaily, onStatistics, moving,
+  difficulty, scores, onStart, saves = {}, onResume, onDaily, moving,
   includeTerritories = false, setIncludeTerritories = () => {}, onExtraStart = () => {}, initialCategory = null,
   onChallengeStart = () => {}, districtSelection = null, onDistrictSelectionChange,
 }) {
@@ -125,9 +125,6 @@ export default function Home({
       </div>
         </section>}</div>
       </div>
-      <button type="button" className="home-statistics" onClick={onStatistics}>
-        <Icon name="chart" size={14} /> Estatísticas
-      </button>
       <KiwiFacts locale={locale} />
     </section>
 

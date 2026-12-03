@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { countries, MODES, REGIONS } from '../data/index.js';
 import { summarizeStats } from '../lib/activity.js';
 import { Icon } from './Icon.jsx';
@@ -6,6 +6,8 @@ import { Icon } from './Icon.jsx';
 const percentage = (correct, attempts) => attempts ? `${Math.round(correct / attempts * 100)}%` : '—';
 export default function Statistics({ activity, onBack, onRecords }) {
   const [filter, setFilter] = useState('all');
+  const heading = useRef(null);
+  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
   const stats = useMemo(() => summarizeStats(activity, countries, filter), [activity, filter]);
   const capitals = filter === 'capitals' || filter === '3' || filter === '4';
   // Require more than one lucky answer before labelling a continent a strength.
@@ -15,9 +17,10 @@ export default function Statistics({ activity, onBack, onRecords }) {
   const ranking = (rows, empty) => rows.length ? <ol className="country-ranking">{rows.slice(0, 10).map(row => <li key={row.country.id}>
     <img src={row.country.bandeira_url} alt="" /><div><strong>{capitals ? row.country.capital : row.country.nome_pt}</strong><small>{capitals ? row.country.nome_pt : name(row.country.continente)}{row.skips ? ` · ${row.skips} saltada${row.skips > 1 ? 's' : ''}` : ''}</small></div><span><b>{percentage(row.correct, row.attempts)}</b><small>{row.correct}/{row.attempts} acertos</small></span>
   </li>)}</ol> : <p className="stats-empty-small">{empty}</p>;
-  return <main className="stats-page accent-lime">
+  return <main className="stats-page accent-lime" aria-labelledby="statistics-title">
     <div className="stats-top"><button className="secondary-button" onClick={onBack}><Icon name="back" size={15} /> JOGAR</button><button className="secondary-button" onClick={onRecords}><Icon name="trophy" size={15} /> RECORDES</button></div>
-    <div className="section-kicker">DIÁRIO DE EXPLORAÇÃO</div><h1>O teu conhecimento no mapa<span>.</span></h1><p className="stats-intro">Descobre o que já dominas e o que vale a pena treinar. Cada resposta conta, mesmo numa partida por acabar.</p>
+    <h1 id="statistics-title" ref={heading} tabIndex={-1}>Estatísticas</h1>
+    <p className="stats-intro">Descobre o que já dominas e o que vale a pena treinar. Cada resposta conta, mesmo numa partida por acabar.</p>
     <div className="stats-filters"><div role="group" aria-label="Filtrar estatísticas">{[['all', 'Tudo'], ['countries', 'Países'], ['capitals', 'Capitais']].map(([value, label]) => <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>)}</div><label>POR JOGO <select value={['all', 'countries', 'capitals'].includes(filter) ? '' : filter} onChange={event => setFilter(event.target.value || 'all')}><option value="">Todos os jogos</option>{MODES.map(mode => <option value={mode.id} key={mode.id}>0{mode.id} · {mode.title}</option>)}</select></label></div>
     <div className="stats-metrics"><div><span>RESPOSTAS</span><strong>{stats.attempts}</strong><small>{stats.skips} perguntas saltadas</small></div><div><span>TAXA DE ACERTO</span><strong>{percentage(stats.correct, stats.attempts)}</strong><small>{stats.correct} respostas certas</small></div><div><span>DESTINOS EXPLORADOS</span><strong>{stats.coverage}<em>/{countries.length}</em></strong><small>Países e territórios únicos</small></div><div><span>PERCURSOS COMPLETOS</span><strong>{activity.completed}</strong><small>Todos os jogos · melhor sequência: {activity.bestStreak}</small></div></div>
     {!stats.attempts && <div className="stats-empty"><Icon name="chart" size={34} /><h2>A tua próxima resposta começa este mapa.</h2><p>As estatísticas são recolhidas a partir desta atualização e ficam guardadas neste navegador. Os recordes anteriores continuam disponíveis.</p><button className="primary-button" onClick={onBack}>COMEÇAR A EXPLORAR <Icon name="arrow" size={16} /></button></div>}

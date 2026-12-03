@@ -26,14 +26,14 @@ const errorText=(error,en)=>{
  if(code==='weak_password')return en?'Choose a stronger password with at least 8 characters.':'Escolhe uma palavra-passe mais forte, com pelo menos 8 caracteres.';
  return en?'Could not complete the request. Please try again.':'Não foi possível concluir o pedido. Tenta novamente.';
 };
-export default function AccountControl({ loginRequest = 0, returnToDaily = false }){
+export default function AccountControl({ loginRequest = 0, returnToDaily = false, onStatistics }){
  const account=useAccount(),{locale}=useLocale(),en=locale==='en',say=(pt,eng)=>en?eng:pt;
  const photoInput=useRef(null);
  const [open,setOpen]=useState(false),[mode,setMode]=useState('login'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[nickname,setNickname]=useState('');
  useEffect(()=>{if(loginRequest>0){setMode('login');setError('');setNotice('');setOpen(true);}},[loginRequest]);
  useEffect(()=>{if(account.recovery){setMode('recovery');setOpen(true);}},[account.recovery]);
  useEffect(()=>{setNickname(account.profile?.display_name||'');},[account.profile?.display_name]);
- if(!account.available)return null;
+ if(!account.available&&!onStatistics)return null;
  const switchMode=next=>{setMode(next);setError('');setNotice('');};
  const close=()=>{if(busy)return;setOpen(false);setError('');setNotice('');if(account.recovery)account.dismissRecovery();};
  async function submit(event){
@@ -73,11 +73,23 @@ export default function AccountControl({ loginRequest = 0, returnToDaily = false
  }
  async function deletePhoto(){if(busy)return;setBusy(true);setError('');setNotice('');try{await account.removeAvatar();setNotice(say('Fotografia removida.','Photo removed.'));}catch(e){setError(errorText(e,en));}finally{setBusy(false);}}
  const syncing={loading:say('A carregar o progresso…','Loading progress…'),syncing:say('A guardar na conta…','Saving to your account…'),pending:say('Alterações por guardar…','Changes waiting to sync…'),synced:say('Progresso guardado na conta','Progress saved to your account'),offline:say('Sem ligação à conta. O progresso fica neste dispositivo até voltar a sincronizar.','Cannot reach your account. Progress stays on this device until it can sync.'),conflict:say('Há alterações neste dispositivo e noutra sessão. Escolhe o progresso que queres manter.','Progress changed on this device and another session. Choose which progress to keep.')};
+ const signIn=say('Entrar','Sign in');
+ const profileLabel=say('Perfil','Profile');
+ const showProfile=account.user&&!account.recovery;
+ const triggerLabel=account.user?(account.profile?.display_name||say('Conta','Account')):account.available?signIn:profileLabel;
  return <>
-  <button type="button" className="account-trigger" aria-haspopup="dialog" aria-expanded={open} aria-label={account.user?say('Abrir perfil','Open profile'):say('Entrar','Sign in')} onClick={()=>{setOpen(true);if(account.user)void account.refreshProfile();if(!account.recovery)switchMode('login');}}><Avatar src={account.user?account.profile?.avatar_url:null} size={26}/><span>{account.user?(account.profile?.display_name||say('Conta','Account')):say('Entrar','Sign in')}</span></button>
-  {open&&<Modal title={account.recovery?say('Nova palavra-passe','New password'):account.user?say('A tua conta','Your account'):mode==='signup'?say('Criar conta','Create account'):mode==='reset'?say('Recuperar acesso','Recover access'):say('Entrar no GeoKiwi','Sign in to GeoKiwi')} kicker="GEOKIWI" className="account-modal" onClose={close}>
-   {account.user&&!account.recovery?<>
-    <div className="profile-identity"><Avatar src={account.profile?.avatar_url} size={76}/><div><strong>{account.profile?.display_name||say('Explorador','Explorer')}</strong><p className="account-email">{account.user.email}</p></div></div>
+  <button type="button" className="account-trigger" aria-haspopup="dialog" aria-expanded={open}
+   aria-label={account.user||!account.available?say('Abrir perfil','Open profile'):signIn}
+   onClick={()=>{setOpen(true);if(account.user)void account.refreshProfile();if(!account.recovery)switchMode('login');}}>
+   <Avatar src={account.user?account.profile?.avatar_url:null} size={26}/><span>{triggerLabel}</span>
+  </button>
+  {open&&<Modal title={!account.available?profileLabel:account.recovery?say('Nova palavra-passe','New password'):account.user?say('A tua conta','Your account'):mode==='signup'?say('Criar conta','Create account'):mode==='reset'?say('Recuperar acesso','Recover access'):say('Entrar no GeoKiwi','Sign in to GeoKiwi')} kicker="GEOKIWI" className="account-modal" onClose={close}>
+   {showProfile&&<div className="profile-identity"><Avatar src={account.profile?.avatar_url} size={76}/><div><strong>{account.profile?.display_name||say('Explorador','Explorer')}</strong><p className="account-email">{account.user.email}</p></div></div>}
+   {onStatistics&&!account.recovery&&<button type="button" className="secondary-button account-statistics" disabled={busy}
+    onClick={()=>{close();onStatistics();}}>
+    <Icon name="chart" size={16}/><span>{say('Estatísticas','Statistics')}</span><Icon name="arrow" size={13}/>
+   </button>}
+   {account.available&&(showProfile?<>
     <div className="profile-photo-actions"><input ref={photoInput} className="sr-only" id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={changePhoto} disabled={busy} tabIndex={-1} aria-label={say('Escolher fotografia de perfil','Choose profile photo')}/><button type="button" className="secondary-button" disabled={busy||!account.profile} onClick={()=>photoInput.current?.click()}><Icon name="plus" size={13}/>{busy?say('A guardar…','Saving…'):say('Alterar fotografia','Change photo')}</button>{account.profile?.avatar_path&&<button type="button" className="profile-photo-remove" onClick={deletePhoto} disabled={busy}>{say('Remover','Remove')}</button>}<small>JPG, PNG, WebP · {say('até 10 MB · recorte quadrado','up to 10 MB · square crop')}</small></div>
     <form className="account-form" onSubmit={saveProfile}><label htmlFor="account-name">{say('Nome público','Display name')}</label><input id="account-name" name="nickname" required minLength={2} maxLength={24} autoComplete="nickname" value={nickname} onChange={e=>setNickname(e.target.value)} disabled={busy}/><button className="secondary-button" disabled={busy||!account.profile}>{say('Guardar nome','Save name')}</button></form>
     <KiwiRank daily={account.daily} loading={account.dailyLoading}/><p className={`account-sync is-${account.status}`} role="status">{syncing[account.status]||''}</p>
@@ -101,7 +113,7 @@ export default function AccountControl({ loginRequest = 0, returnToDaily = false
      <button className="primary-button" type="submit" disabled={busy}>{busy?say('Aguarda…','Please wait…'):mode==='signup'?say('Criar conta','Create account'):mode==='reset'?say('Enviar email','Send email'):account.recovery?say('Guardar palavra-passe','Save password'):say('Entrar','Sign in')}</button>
     </form>
     {!account.recovery&&<div className="account-links"><button disabled={busy} onClick={()=>switchMode(mode==='signup'?'login':'signup')}>{mode==='signup'?say('Já tenho conta','I already have an account'):say('Criar conta','Create account')}</button><button disabled={busy} onClick={()=>switchMode(mode==='reset'?'login':'reset')}>{mode==='reset'?say('Voltar a entrar','Back to sign in'):say('Esqueci a palavra-passe','Forgot password')}</button></div>}
-   </>}
+   </>)}
    {error&&<p className="account-message is-error" role="alert">{error}</p>}{notice&&<p className="account-message" role="status">{notice}</p>}
   </Modal>}
  </>;
