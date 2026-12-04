@@ -10,8 +10,20 @@
 .game-card-heading>.card-number{align-self:flex-start;font-size:11px;margin-left:0}
 .simple-game-card .game-card-description{font:13px/1.5 Space,sans-serif;color:var(--progress-soft);margin:-6px 0 18px}
 .simple-game-card .quiz-bank-link{display:inline-flex;align-items:center;gap:5px;width:fit-content;font:11px/1.5 Space,sans-serif;color:var(--progress-soft);text-decoration:underline;text-underline-offset:3px;margin:-10px 0 20px}
-.simple-game-card .quiz-bank-link:hover{color:var(--progress-ink)}
 .simple-game-card .quiz-bank-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:1120px){.simple-game-card .game-card-heading h3{font-size:21px}.game-card-art{width:60px;height:60px}.game-card-art>.pixel-icon{width:43px;height:43px}.game-card-heading{gap:12px}}
 @media(max-width:680px){.category-games-grid{grid-template-columns:1fr}.category-games-grid>.simple-game-card{padding:20px}.category-games-grid>.simple-game-card:only-child{max-width:none}.simple-game-card .game-card-heading h3{font-size:22px}.game-card-art{width:64px;height:64px}.game-card-heading{margin-bottom:22px}}
-.island-home .regional-map-settings{justify-content:flex-end;width:fit-content;max-width:100%;margin-left:auto;padding:0;border:0;background:transparent;box-shadow:none}
+
+.card-actions{margin-top:auto;display:grid;grid-template-rows:minmax(30px,auto) 44px minmax(34px,auto);gap:8px}
+.card-run-status{display:flex;align-items:center;gap:7px;font:8px/1.5 var(--mono);color:var(--progress-soft);min-width:0}
+.card-run-status span{overflow-wrap:anywhere}
+.island-home .card-actions .start-button{width:100%;min-height:44px;margin:0;padding:11px 13px;--control-edge:color-mix(in srgb,var(--accent) 55%,var(--line));border:1px solid var(--control-edge);background:color-mix(in srgb,var(--accent) 5%,var(--progress-panel));color:var(--accent);--control-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:var(--control-shadow);filter:none;transition:background .18s ease,border-color .18s ease}
+.island-home .card-actions .start-button:active:enabled{transform:translateY(1px);box-shadow:none}
+.card-secondary-actions{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;min-height:34px}
+.card-actions .new-run-button{padding:8px 0;min-height:34px;font-size:8px;gap:10px}
+.card-secondary-actions>.new-run-button{flex:1}
+.card-legacy-save{flex:none;color:var(--progress-soft);font:8px/1.5 var(--mono)}
+.card-legacy-save summary{cursor:pointer;padding:8px 0;min-height:34px}
+.card-legacy-save>div{position:absolute;right:0;top:100%;width:min(100%,260px);padding:12px;background:var(--progress-panel);border:1px solid var(--line);z-index:2;box-shadow:3px 3px 0 #0002}
+.card-legacy-save>div>span{display:block;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.card-actions .start-button{transition:none}}

@@ -1,5 +1,11 @@
 import {collectProgress,applyProgress,readSyncMeta,writeSyncMeta,validSnapshot,validOwner} from './game-storage.js';
 
+function sameSnapshot(first, second) {
+ const entries = Object.entries(first);
+ return entries.length === Object.keys(second).length
+  && entries.every(([key, value]) => Object.hasOwn(second, key) && second[key] === value);
+}
+
 /** Serialize reads/writes and use revision compare-and-swap across devices. */
 export function createProgressSync({userId,remote,storage=globalThis.localStorage,onStatus=()=>{},onHydrated=()=>{},delay=1200}){
  let active=true,hydrated=false,delivered=false,hydrating=false,timer=null,working=false,resolving=false,pending=false,refreshPending=false,conflict=false;
@@ -19,10 +25,10 @@ export function createProgressSync({userId,remote,storage=globalThis.localStorag
    // Another tab may have committed while this request was in flight.
    if(revision<meta.revision)throw Error('Stale progress response');
    if(meta.dirty&&meta.revision!==revision){conflict=true;hydrated=true;status('conflict');deliver(false);return;}
-   const reload=delivered&&!meta.dirty&&JSON.stringify(collectProgress(userId,storage))!==JSON.stringify(snapshot);
-   if(!meta.dirty)applyProgress(userId,snapshot,storage);
+   const snapshotChanged = !meta.dirty && !sameSnapshot(collectProgress(userId, storage), snapshot);
+   if(snapshotChanged)applyProgress(userId,snapshot,storage);
    writeSyncMeta(userId,{revision,dirty:meta.dirty},storage);
-   conflict=false;hydrated=true;deliver(reload);status(meta.dirty?'pending':'synced');
+   conflict=false;hydrated=true;deliver(delivered && snapshotChanged);status(meta.dirty?'pending':'synced');
    pending=pending||meta.dirty;
   }catch{if(active){status('offline');deliver(false);}}
   finally{hydrating=false;if(active&&pending&&hydrated&&!conflict){pending=false;void flush();}}
@@ -39,7 +45,7 @@ export function createProgressSync({userId,remote,storage=globalThis.localStorag
    const row=await remote.save(userId,snapshot,meta.revision,abort.signal);if(!active)return;
    if(!row){conflict=true;status('conflict');return;}
    if(!Number.isSafeInteger(row.revision)||row.revision!==meta.revision+1)throw Error('Invalid revision');
-   const changedDuringWrite=JSON.stringify(collectProgress(userId,storage))!==JSON.stringify(snapshot);
+   const changedDuringWrite = !sameSnapshot(collectProgress(userId, storage), snapshot);
    const latest=metadata();
    // Never lower a revision shared with another tab.
    writeSyncMeta(userId,{revision:Math.max(row.revision,latest.revision),dirty:changedDuringWrite},storage);

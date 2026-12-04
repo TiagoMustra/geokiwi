@@ -9,7 +9,9 @@ export function saveLocale(locale, storage) {
   try { (storage ?? globalThis.localStorage).setItem(LOCALE_KEY, locale === 'en' ? 'en' : 'pt'); } catch { /* The switch still works for this session. */ }
 }
 export const countryName = (country, locale = 'pt') => locale === 'en' ? country.nome_en || country.nome_pt : country.nome_pt;
-export const capitalName = (country, locale = 'pt') => locale === 'en' ? capitalTranslations[country.capital] || country.capital : country.capital;
+// Some catalogue entries retain the original English spelling.
+const portugueseCapitalNames = { Lisbon: 'Lisboa', 'San Salvador': 'São Salvador' };
+export const capitalName = (country, locale = 'pt') => (locale === 'en' ? capitalTranslations : portugueseCapitalNames)[country.capital] || country.capital;
 const dictionary = { ...capitalTranslations, ...countryTranslations, ...english };
 const escape = text => [...text].map(char => '^$.*+?()[]{}|\\'.includes(char) ? '\\' + char : char).join('');
 const keys = Object.keys(dictionary).filter(key => dictionary[key] !== key).sort((a,b) => b.length-a.length);

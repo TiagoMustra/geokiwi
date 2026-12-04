@@ -4,7 +4,7 @@ import { supabase } from './client.js';
 import { createProgressSync } from './progress-sync.js';
 import { progressRemote,loadProfile,loadDailyStreak } from './remote.js';
 import { signAvatar,saveAvatar,removeAvatar } from './avatar.js';
-import {setGameStorageOwner,collectProgress,applyProgress,writeSyncMeta,readSyncMeta,ownerPrefix,metaKey} from './game-storage.js';
+import {setGameStorageOwner,collectProgress,applyProgress,writeSyncMeta,readSyncMeta,ownerPrefix,isProgressKey} from './game-storage.js';
 
 const safeProgress=owner=>{try{return collectProgress(owner);}catch{return {};}};
 const Context=createContext({available:false,user:null,ready:true,status:'guest',profile:null,dataEpoch:0,recovery:false,client:null});
@@ -26,15 +26,16 @@ export default function AccountProvider({children,client=supabase,remoteFactory=
   setGameStorageOwner(owner);setProfileState(null);setDaily(null);lastProfile.current++;
   if(!owner){setHydration({owner:null,ready:true,status:'guest'});return;}
   setHydration({owner,ready:false,status:'loading'});
-  let sync;try{sync=createProgressSync({userId:owner,remote:remoteFactory(client),onStatus:status=>setHydration(old=>old.owner===owner?{...old,status}:old),onHydrated:reload=>{setHydration(old=>old.owner===owner?{...old,ready:true}:old);if(reload)setEpoch(e=>e+1);}});}catch{setHydration({owner,ready:true,status:'offline'});return;}
+  let sync;try{sync=createProgressSync({userId:owner,remote:remoteFactory(client),onStatus:status=>setHydration(old=>old.owner===owner?{...old,status}:old),onHydrated:progressChanged=>{setHydration(old=>old.owner===owner?{...old,ready:true}:old);if(progressChanged)setEpoch(e=>e+1);}});}catch{setHydration({owner,ready:true,status:'offline'});return;}
   syncRef.current=sync;
   const changed=()=>sync.changed(),online=()=>{void sync.hydrate();};
+  const prefix = ownerPrefix(owner);
   let tabTimer;
-  const otherTab=event=>{
-   if(event.key!==null&&(!event.key.startsWith(ownerPrefix(owner))||event.key===metaKey(owner)))return;
-   // Unmount stale React state before it can save over another tab’s cache.
-   setHydration(old=>old.owner===owner?{...old,ready:false}:old);
-   clearTimeout(tabTimer);tabTimer=setTimeout(()=>{setEpoch(e=>e+1);void sync.hydrate();},50);
+  const otherTab = event => {
+   if (event.key !== null && (!event.key.startsWith(prefix) || !isProgressKey(event.key.slice(prefix.length)))) return;
+   // Reload saved progress independently of the live game.
+   clearTimeout(tabTimer);
+   tabTimer = setTimeout(() => { setEpoch(e => e + 1); void sync.hydrate(); }, 50);
   };
   window.addEventListener('storage',otherTab);
   window.addEventListener('geokiwi:progress-change',changed);window.addEventListener('online',online);

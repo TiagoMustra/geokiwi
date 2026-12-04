@@ -1,0 +1,4375 @@
+schema_version: 1
+themes:
+  country-names:
+    min_answers: 15
+  borders:
+    min_answers: 15
+  country-population:
+    min_answers: 15
+  population-density:
+    min_answers: 15
+  urban-population:
+    min_answers: 15
+  life-expectancy:
+    min_answers: 15
+  human-development:
+    min_answers: 15
+  gdp-per-capita:
+    min_answers: 15
+  average-elevation:
+    min_answers: 15
+  currencies:
+    min_answers: 15
+  government:
+    min_answers: 15
+  languages:
+    min_answers: 15
+  island-countries:
+    min_answers: 15
+  country-coasts:
+    min_answers: 15
+  territory-coasts:
+    min_answers: 15
+  flag-symbols:
+    min_answers: 15
+  flag-colors:
+    min_answers: 15
+  olympic-hosts:
+    min_answers: 15
+  world-cup-hosts:
+    min_answers: 15
+  formula-one:
+    min_answers: 15
+  marriage-law:
+    min_answers: 15
+  women-leaders:
+    min_answers: 15
+  space-agency:
+    min_answers: 15
+  alcohol-law:
+    min_answers: 15
+  olympic-medals:
+    min_answers: 15
+  capitals:
+    min_answers: 15
+  city-population:
+    min_answers: 15
+  capital-population:
+    min_answers: 15
+  capital-altitude:
+    min_answers: 15
+  capital-coast:
+    min_answers: 15
+  capital-largest:
+    min_answers: 15
+  port-cities:
+    min_answers: 15
+  city-history:
+    min_answers: 15
+  capital-names:
+    min_answers: 15
+  territory-region:
+    min_answers: 15
+  cities-by-country:
+    min_answers: 15
+  territory-administration:
+    min_answers: 15
+  territory-hemisphere:
+    min_answers: 15
+  territory-islands:
+    min_answers: 15
+filters:
+  - id: daily-name-pt-length-10-plus
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_length_min
+      value: 10
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-d
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: d
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-e
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: e
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-f
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: f
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-g
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: g
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-h
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: h
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-i
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: i
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-j
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: j
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-k
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: k
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-l
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: l
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-n
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: n
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-o
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: o
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-p
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: p
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-q
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: q
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-r
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: r
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-t
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: t
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-u
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: u
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-v
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: v
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-w
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: w
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-x
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: x
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-y
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: y
+      language: pt
+    enabled: false
+  - id: daily-name-starts-with-pt-z
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: z
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-b
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: b
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-c
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: c
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-d
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: d
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-e
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: e
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-f
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: f
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-g
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: g
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-h
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: h
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-i
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: i
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-j
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: j
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-k
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: k
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-l
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: l
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-m
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: m
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-o
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: o
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-p
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: p
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-q
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: q
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-r
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: r
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-t
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: t
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-u
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: u
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-v
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: v
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-w
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: w
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-x
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: x
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-y
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: y
+      language: pt
+    enabled: false
+  - id: daily-name-ends-with-pt-z
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: z
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-b
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: b
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-c
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: c
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-d
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: d
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-f
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: f
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-g
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: g
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-h
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: h
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-i
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: i
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-j
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: j
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-k
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: k
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-l
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: l
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-m
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: m
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-n
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: n
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-p
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: p
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-q
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: q
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-r
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: r
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-s
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: s
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-t
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: t
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-u
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: u
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-v
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: v
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-w
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: w
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-x
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: x
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-y
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: y
+      language: pt
+    enabled: false
+  - id: daily-name-contains-pt-z
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: z
+      language: pt
+    enabled: false
+  - id: daily-name-en-length-10-plus
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_length_min
+      value: 10
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-d
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: d
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-e
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: e
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-f
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: f
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-g
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: g
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-h
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: h
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-i
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: i
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-j
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: j
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-k
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: k
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-l
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: l
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-n
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: n
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-o
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: o
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-p
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: p
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-q
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: q
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-r
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: r
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-t
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: t
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-u
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: u
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-v
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: v
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-w
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: w
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-x
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: x
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-y
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: y
+      language: en
+    enabled: false
+  - id: daily-name-starts-with-en-z
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_starts_with
+      value: z
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-b
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: b
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-c
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: c
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-d
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: d
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-e
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: e
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-f
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: f
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-g
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: g
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-h
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: h
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-i
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: i
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-j
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: j
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-k
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: k
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-l
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: l
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-m
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: m
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-o
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: o
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-p
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: p
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-q
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: q
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-r
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: r
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-t
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: t
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-u
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: u
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-v
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: v
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-w
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: w
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-x
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: x
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-y
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: y
+      language: en
+    enabled: false
+  - id: daily-name-ends-with-en-z
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_ends_with
+      value: z
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-b
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: b
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-c
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: c
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-d
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: d
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-f
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: f
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-g
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: g
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-h
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: h
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-i
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: i
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-j
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: j
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-k
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: k
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-l
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: l
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-m
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: m
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-n
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: n
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-p
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: p
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-q
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: q
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-r
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: r
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-s
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: s
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-t
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: t
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-u
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: u
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-v
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: v
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-w
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: w
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-x
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: x
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-y
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: y
+      language: en
+    enabled: false
+  - id: daily-name-contains-en-z
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    definition:
+      type: name_contains
+      value: z
+      language: en
+    enabled: false
+  - id: daily-borders-chn
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "156"
+    enabled: false
+  - id: daily-borders-rus
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "643"
+    enabled: false
+  - id: daily-borders-fra
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "250"
+    enabled: false
+  - id: daily-borders-bra
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "076"
+    enabled: false
+  - id: daily-borders-deu
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "276"
+    enabled: false
+  - id: daily-borders-ind
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "356"
+    enabled: false
+  - id: daily-borders-cod
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "180"
+    enabled: false
+  - id: daily-borders-sdn
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "729"
+    enabled: false
+  - id: daily-borders-zmb
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "894"
+    enabled: false
+  - id: daily-borders-tur
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "792"
+    enabled: false
+  - id: daily-borders-irn
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "364"
+    enabled: false
+  - id: daily-borders-sau
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "682"
+    enabled: false
+  - id: daily-borders-dza
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "012"
+    enabled: false
+  - id: daily-borders-aut
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "040"
+    enabled: false
+  - id: daily-borders-srb
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "688"
+    enabled: false
+  - id: daily-borders-arg
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "032"
+    enabled: false
+  - id: daily-borders-col
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "170"
+    enabled: false
+  - id: daily-borders-zaf
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "710"
+    enabled: false
+  - id: daily-borders-pol
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "616"
+    enabled: false
+  - id: daily-borders-ukr
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: border_neighbor
+      value: "804"
+    enabled: false
+  - id: daily-population-over-1m
+    theme_id: country-population
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      min_inclusive: false
+    enabled: false
+  - id: daily-population-over-10m
+    theme_id: country-population
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 10000000
+      min_inclusive: false
+    enabled: false
+  - id: daily-population-over-30m
+    theme_id: country-population
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 30000000
+      min_inclusive: false
+    enabled: false
+  - id: daily-population-over-50m
+    theme_id: country-population
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 50000000
+      min_inclusive: false
+    enabled: false
+  - id: daily-population-over-100m
+    theme_id: country-population
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 100000000
+      min_inclusive: false
+    enabled: false
+  - id: daily-density-top-20
+    theme_id: population-density
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: density_rank
+      value: true
+      key: top
+    enabled: false
+  - id: daily-density-bottom-20
+    theme_id: population-density
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: density_rank
+      value: true
+      key: bottom
+    enabled: false
+  - id: daily-urban-population-over-25
+    theme_id: urban-population
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: urban_percent
+      min: 25
+      min_inclusive: false
+    enabled: false
+  - id: daily-urban-population-over-50
+    theme_id: urban-population
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: urban_percent
+      min: 50
+      min_inclusive: false
+    enabled: false
+  - id: daily-urban-population-over-75
+    theme_id: urban-population
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: urban_percent
+      min: 75
+      min_inclusive: false
+    enabled: false
+  - id: daily-life-expectancy-over-65
+    theme_id: life-expectancy
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: life_expectancy_years
+      min: 65
+      min_inclusive: false
+    enabled: false
+  - id: daily-life-expectancy-over-70
+    theme_id: life-expectancy
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: life_expectancy_years
+      min: 70
+      min_inclusive: false
+    enabled: false
+  - id: daily-life-expectancy-over-75
+    theme_id: life-expectancy
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: life_expectancy_years
+      min: 75
+      min_inclusive: false
+    enabled: false
+  - id: daily-life-expectancy-over-80
+    theme_id: life-expectancy
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: life_expectancy_years
+      min: 80
+      min_inclusive: false
+    enabled: false
+  - id: daily-life-expectancy-under-65
+    theme_id: life-expectancy
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: life_expectancy_years
+      max: 65
+      max_inclusive: false
+    enabled: false
+  - id: daily-life-expectancy-under-70
+    theme_id: life-expectancy
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: life_expectancy_years
+      max: 70
+      max_inclusive: false
+    enabled: false
+  - id: daily-human-development-over-0-5
+    theme_id: human-development
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: hdi
+      min: 0.5
+      min_inclusive: false
+    enabled: false
+  - id: daily-human-development-over-0-7
+    theme_id: human-development
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: hdi
+      min: 0.7
+      min_inclusive: false
+    enabled: false
+  - id: daily-human-development-over-0-8
+    theme_id: human-development
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: hdi
+      min: 0.8
+      min_inclusive: false
+    enabled: false
+  - id: daily-human-development-under-0-7
+    theme_id: human-development
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: hdi
+      max: 0.7
+      max_inclusive: false
+    enabled: false
+  - id: daily-human-development-under-0-9
+    theme_id: human-development
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: hdi
+      max: 0.9
+      max_inclusive: false
+    enabled: false
+  - id: daily-gdp-per-capita-over-10000
+    theme_id: gdp-per-capita
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: gdp_per_capita_usd
+      min: 10000
+      min_inclusive: false
+    enabled: false
+  - id: daily-gdp-per-capita-over-30000
+    theme_id: gdp-per-capita
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: gdp_per_capita_usd
+      min: 30000
+      min_inclusive: false
+    enabled: false
+  - id: daily-gdp-per-capita-over-50000
+    theme_id: gdp-per-capita
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: gdp_per_capita_usd
+      min: 50000
+      min_inclusive: false
+    enabled: false
+  - id: daily-gdp-per-capita-under-10000
+    theme_id: gdp-per-capita
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: gdp_per_capita_usd
+      max: 10000
+      max_inclusive: false
+    enabled: false
+  - id: daily-gdp-per-capita-under-30000
+    theme_id: gdp-per-capita
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: gdp_per_capita_usd
+      max: 30000
+      max_inclusive: false
+    enabled: false
+  - id: daily-gdp-per-capita-under-90000
+    theme_id: gdp-per-capita
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: gdp_per_capita_usd
+      max: 90000
+      max_inclusive: false
+    enabled: false
+  - id: daily-average-elevation-over-100
+    theme_id: average-elevation
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: average_elevation_m
+      min: 100
+      min_inclusive: false
+    enabled: false
+  - id: daily-average-elevation-over-500
+    theme_id: average-elevation
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: average_elevation_m
+      min: 500
+      min_inclusive: false
+    enabled: false
+  - id: daily-average-elevation-over-1000
+    theme_id: average-elevation
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: average_elevation_m
+      min: 1000
+      min_inclusive: false
+    enabled: false
+  - id: daily-average-elevation-under-500
+    theme_id: average-elevation
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: average_elevation_m
+      max: 500
+      max_inclusive: false
+    enabled: false
+  - id: daily-average-elevation-under-2000
+    theme_id: average-elevation
+    family: demography
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: average_elevation_m
+      max: 2000
+      max_inclusive: false
+    enabled: false
+  - id: daily-currency-cfa
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    definition:
+      type: attribute_contains
+      attribute: currency_groups
+      value: cfa-franc
+    enabled: false
+  - id: daily-monarchy
+    theme_id: government
+    family: politics
+    answer_kind: country
+    definition:
+      type: attribute_contains
+      attribute: government_type
+      value: monarchy
+    enabled: false
+  - id: daily-republic
+    theme_id: government
+    family: politics
+    answer_kind: country
+    definition:
+      type: attribute_contains
+      attribute: government_type
+      value: republic
+    enabled: false
+  - id: daily-english-not-official
+    theme_id: languages
+    family: society
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: english_not_official
+      value: true
+    enabled: false
+  - id: daily-island-country
+    theme_id: island-countries
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: island_country
+      value: true
+    enabled: false
+  - id: daily-country-atlantic-coast
+    theme_id: country-coasts
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: attribute_contains
+      attribute: ocean_coasts
+      value: atlantic
+      prompt_pt: com costa no Atlântico
+      prompt_en: with a coast on the Atlantic
+    enabled: false
+  - id: daily-territory-atlantic-coast
+    theme_id: territory-coasts
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: ocean_coasts
+      value: atlantic
+      prompt_pt: com costa no Atlântico
+      prompt_en: with a coast on the Atlantic
+    enabled: false
+  - id: daily-country-pacific-coast
+    theme_id: country-coasts
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: attribute_contains
+      attribute: ocean_coasts
+      value: pacific
+      prompt_pt: com costa no Pacífico
+      prompt_en: with a coast on the Pacific
+    enabled: false
+  - id: daily-territory-pacific-coast
+    theme_id: territory-coasts
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: ocean_coasts
+      value: pacific
+      prompt_pt: com costa no Pacífico
+      prompt_en: with a coast on the Pacific
+    enabled: false
+  - id: daily-country-indian-coast
+    theme_id: country-coasts
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: attribute_contains
+      attribute: ocean_coasts
+      value: indian
+      prompt_pt: com costa no Índico
+      prompt_en: with a coast on the Indian
+    enabled: false
+  - id: daily-territory-indian-coast
+    theme_id: territory-coasts
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: ocean_coasts
+      value: indian
+      prompt_pt: com costa no Índico
+      prompt_en: with a coast on the Indian
+    enabled: false
+  - id: daily-country-arctic-coast
+    theme_id: country-coasts
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: attribute_contains
+      attribute: ocean_coasts
+      value: arctic
+      prompt_pt: com costa no Ártico
+      prompt_en: with a coast on the Arctic
+    enabled: false
+  - id: daily-territory-arctic-coast
+    theme_id: territory-coasts
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: ocean_coasts
+      value: arctic
+      prompt_pt: com costa no Ártico
+      prompt_en: with a coast on the Arctic
+    enabled: false
+  - id: daily-country-mediterranean-coast
+    theme_id: country-coasts
+    family: physical-geography
+    answer_kind: country
+    definition:
+      type: attribute_contains
+      attribute: ocean_coasts
+      value: mediterranean
+      prompt_pt: com costa no mar Mediterrâneo
+      prompt_en: with a coast on the Mediterranean Sea
+    enabled: false
+  - id: daily-territory-mediterranean-coast
+    theme_id: territory-coasts
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: ocean_coasts
+      value: mediterranean
+      prompt_pt: com costa no mar Mediterrâneo
+      prompt_en: with a coast on the Mediterranean Sea
+    enabled: false
+  - id: daily-flag-sun
+    theme_id: flag-symbols
+    family: flags
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: flag_symbols
+      value: true
+      key: sun
+    enabled: false
+  - id: daily-flag-crescent
+    theme_id: flag-symbols
+    family: flags
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: flag_symbols
+      value: true
+      key: crescent
+    enabled: false
+  - id: daily-flag-cross
+    theme_id: flag-symbols
+    family: flags
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: flag_symbols
+      value: true
+      key: cross
+    enabled: false
+  - id: daily-flag-animal
+    theme_id: flag-symbols
+    family: flags
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: flag_symbols
+      value: true
+      key: animal
+    enabled: false
+  - id: daily-flag-weapon
+    theme_id: flag-symbols
+    family: flags
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: flag_symbols
+      value: true
+      key: weapon
+    enabled: false
+  - id: daily-flag-coat-of-arms
+    theme_id: flag-symbols
+    family: flags
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: flag_symbols
+      value: true
+      key: coat_of_arms
+    enabled: false
+  - id: daily-flag-horizontal-stripes
+    theme_id: flag-symbols
+    family: flags
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: flag_symbols
+      value: true
+      key: horizontal_stripes
+    enabled: false
+  - id: daily-flag-vertical-stripes
+    theme_id: flag-symbols
+    family: flags
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: flag_symbols
+      value: true
+      key: vertical_stripes
+    enabled: false
+  - id: daily-flag-colors-3
+    theme_id: flag-colors
+    family: flags
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: flag_color_count
+      min: 3
+      max: 3
+    enabled: false
+  - id: daily-flag-colors-5
+    theme_id: flag-colors
+    family: flags
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: flag_color_count
+      min: 5
+    enabled: false
+  - id: daily-olympic-hosts
+    theme_id: olympic-hosts
+    family: sports
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: sport_facts
+      value: true
+      key: hosted_olympics
+      prompt_pt: que já recebeu os Jogos Olímpicos
+      prompt_en: that has hosted the Olympics
+    enabled: false
+  - id: daily-world-cup-hosts
+    theme_id: world-cup-hosts
+    family: sports
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: sport_facts
+      value: true
+      key: hosted_world_cup
+      prompt_pt: que já recebeu o Mundial masculino de Futebol
+      prompt_en: that has hosted the men’s FIFA World Cup
+    enabled: false
+  - id: daily-formula-one
+    theme_id: formula-one
+    family: sports
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: sport_facts
+      value: true
+      key: hosted_f1
+      prompt_pt: que já recebeu um GP de Fórmula 1
+      prompt_en: that has hosted a Formula 1 Grand Prix
+    enabled: false
+  - id: daily-marriage-law
+    theme_id: marriage-law
+    family: society
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: social_facts
+      value: true
+      key: same_sex_marriage
+      prompt_pt: com casamento entre pessoas do mesmo sexo legal
+      prompt_en: with legal same-sex marriage
+    enabled: false
+  - id: daily-women-leaders
+    theme_id: women-leaders
+    family: society
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: social_facts
+      value: true
+      key: woman_leader
+      prompt_pt: que já teve uma mulher como chefe de Estado ou de Governo
+      prompt_en: that has had a woman as head of state or government
+    enabled: false
+  - id: daily-space-agency
+    theme_id: space-agency
+    family: society
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: social_facts
+      value: true
+      key: space_agency
+      prompt_pt: com uma agência espacial nacional
+      prompt_en: with a national space agency
+    enabled: false
+  - id: daily-alcohol-law
+    theme_id: alcohol-law
+    family: society
+    answer_kind: country
+    definition:
+      type: attribute_boolean
+      attribute: social_facts
+      value: true
+      key: alcohol_prohibition
+      prompt_pt: onde a venda de álcool é proibida
+      prompt_en: where alcohol sales are prohibited
+    enabled: false
+  - id: daily-olympic-medals-1
+    theme_id: olympic-medals
+    family: sports
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: olympic_medals
+      min: 1
+      prompt_pt: com 1+ medalhas olímpicas
+      prompt_en: with 1+ Olympic medals
+    enabled: false
+  - id: daily-olympic-medals-20
+    theme_id: olympic-medals
+    family: sports
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: olympic_medals
+      min: 20
+      prompt_pt: com 20+ medalhas olímpicas
+      prompt_en: with 20+ Olympic medals
+    enabled: false
+  - id: daily-olympic-medals-100
+    theme_id: olympic-medals
+    family: sports
+    answer_kind: country
+    definition:
+      type: attribute_number
+      attribute: olympic_medals
+      min: 100
+      prompt_pt: com 100+ medalhas olímpicas
+      prompt_en: with 100+ Olympic medals
+    enabled: false
+  - id: daily-capitals-africa
+    theme_id: capitals
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_nonempty
+      attribute: capital_country_ids
+      scope: &a2
+        region: africa
+        capital_only: true
+    enabled: false
+  - id: daily-city-more-than-500000-africa
+    theme_id: city-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 500000
+      scope: &a1
+        region: africa
+      min_inclusive: false
+    enabled: false
+  - id: daily-city-more-than-1000000-africa
+    theme_id: city-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a1
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-50000-africa
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 50000
+      scope: *a2
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-100000-africa
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 100000
+      scope: *a2
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-500000-africa
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 500000
+      scope: *a2
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-1000000-africa
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a2
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-100-africa
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 100
+      scope: *a2
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-500-africa
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 500
+      scope: *a2
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-1000-africa
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 1000
+      scope: *a2
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-coast-africa
+    theme_id: capital-coast
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: coastal
+      value: true
+      scope: *a2
+    enabled: false
+  - id: daily-capital-smaller-africa
+    theme_id: capital-largest
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: largest_city
+      value: false
+      scope: *a2
+    enabled: false
+  - id: daily-city-port-africa
+    theme_id: port-cities
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: port_city
+      value: true
+      scope: *a1
+      prompt_pt: portuária
+      prompt_en: with a seaport
+    enabled: false
+  - id: daily-city-former-foreign-capital-africa
+    theme_id: city-history
+    family: history
+    answer_kind: city
+    definition:
+      type: attribute_nonempty
+      attribute: historical_capital_of
+      scope: *a1
+      prompt_pt: que já foi capital de outro país
+      prompt_en: that was once the capital of another country
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-africa-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: a
+      language: pt
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-africa-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: e
+      language: pt
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-africa-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: i
+      language: pt
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-africa-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: n
+      language: pt
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-africa-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: s
+      language: pt
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-africa-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: a
+      language: pt
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-africa-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: e
+      language: pt
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-africa-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: i
+      language: pt
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-africa-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: n
+      language: pt
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-africa-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: s
+      language: pt
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-starts-with-en-africa-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: a
+      language: en
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-starts-with-en-africa-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: e
+      language: en
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-starts-with-en-africa-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: i
+      language: en
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-starts-with-en-africa-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: n
+      language: en
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-starts-with-en-africa-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: s
+      language: en
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-ends-with-en-africa-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: a
+      language: en
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-ends-with-en-africa-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: e
+      language: en
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-ends-with-en-africa-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: i
+      language: en
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-ends-with-en-africa-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: n
+      language: en
+      scope: *a2
+    enabled: false
+  - id: daily-capital-name-ends-with-en-africa-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: s
+      language: en
+      scope: *a2
+    enabled: false
+  - id: daily-territory-africa
+    theme_id: territory-region
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: continent
+      value: africa
+    enabled: false
+  - id: daily-capitals-asia
+    theme_id: capitals
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_nonempty
+      attribute: capital_country_ids
+      scope: &a4
+        region: asia
+        capital_only: true
+    enabled: false
+  - id: daily-city-more-than-500000-asia
+    theme_id: city-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 500000
+      scope: &a3
+        region: asia
+      min_inclusive: false
+    enabled: false
+  - id: daily-city-more-than-1000000-asia
+    theme_id: city-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a3
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-50000-asia
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 50000
+      scope: *a4
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-100000-asia
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 100000
+      scope: *a4
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-500000-asia
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 500000
+      scope: *a4
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-1000000-asia
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a4
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-100-asia
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 100
+      scope: *a4
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-500-asia
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 500
+      scope: *a4
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-1000-asia
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 1000
+      scope: *a4
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-coast-asia
+    theme_id: capital-coast
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: coastal
+      value: true
+      scope: *a4
+    enabled: false
+  - id: daily-capital-smaller-asia
+    theme_id: capital-largest
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: largest_city
+      value: false
+      scope: *a4
+    enabled: false
+  - id: daily-city-port-asia
+    theme_id: port-cities
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: port_city
+      value: true
+      scope: *a3
+      prompt_pt: portuária
+      prompt_en: with a seaport
+    enabled: false
+  - id: daily-city-former-foreign-capital-asia
+    theme_id: city-history
+    family: history
+    answer_kind: city
+    definition:
+      type: attribute_nonempty
+      attribute: historical_capital_of
+      scope: *a3
+      prompt_pt: que já foi capital de outro país
+      prompt_en: that was once the capital of another country
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-asia-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: a
+      language: pt
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-asia-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: e
+      language: pt
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-asia-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: i
+      language: pt
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-asia-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: n
+      language: pt
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-asia-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: s
+      language: pt
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-asia-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: a
+      language: pt
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-asia-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: e
+      language: pt
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-asia-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: i
+      language: pt
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-asia-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: n
+      language: pt
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-asia-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: s
+      language: pt
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-starts-with-en-asia-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: a
+      language: en
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-starts-with-en-asia-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: e
+      language: en
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-starts-with-en-asia-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: i
+      language: en
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-starts-with-en-asia-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: n
+      language: en
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-starts-with-en-asia-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: s
+      language: en
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-ends-with-en-asia-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: a
+      language: en
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-ends-with-en-asia-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: e
+      language: en
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-ends-with-en-asia-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: i
+      language: en
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-ends-with-en-asia-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: n
+      language: en
+      scope: *a4
+    enabled: false
+  - id: daily-capital-name-ends-with-en-asia-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: s
+      language: en
+      scope: *a4
+    enabled: false
+  - id: daily-territory-asia
+    theme_id: territory-region
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: continent
+      value: asia
+    enabled: false
+  - id: daily-capitals-europa
+    theme_id: capitals
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_nonempty
+      attribute: capital_country_ids
+      scope: &a6
+        region: europa
+        capital_only: true
+    enabled: false
+  - id: daily-city-more-than-500000-europa
+    theme_id: city-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 500000
+      scope: &a5
+        region: europa
+      min_inclusive: false
+    enabled: false
+  - id: daily-city-more-than-1000000-europa
+    theme_id: city-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a5
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-50000-europa
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 50000
+      scope: *a6
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-100000-europa
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 100000
+      scope: *a6
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-500000-europa
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 500000
+      scope: *a6
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-1000000-europa
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a6
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-100-europa
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 100
+      scope: *a6
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-500-europa
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 500
+      scope: *a6
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-1000-europa
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 1000
+      scope: *a6
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-coast-europa
+    theme_id: capital-coast
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: coastal
+      value: true
+      scope: *a6
+    enabled: false
+  - id: daily-capital-smaller-europa
+    theme_id: capital-largest
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: largest_city
+      value: false
+      scope: *a6
+    enabled: false
+  - id: daily-city-port-europa
+    theme_id: port-cities
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: port_city
+      value: true
+      scope: *a5
+      prompt_pt: portuária
+      prompt_en: with a seaport
+    enabled: false
+  - id: daily-city-former-foreign-capital-europa
+    theme_id: city-history
+    family: history
+    answer_kind: city
+    definition:
+      type: attribute_nonempty
+      attribute: historical_capital_of
+      scope: *a5
+      prompt_pt: que já foi capital de outro país
+      prompt_en: that was once the capital of another country
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-europa-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: a
+      language: pt
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-europa-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: e
+      language: pt
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-europa-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: i
+      language: pt
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-europa-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: n
+      language: pt
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-europa-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: s
+      language: pt
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-europa-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: a
+      language: pt
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-europa-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: e
+      language: pt
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-europa-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: i
+      language: pt
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-europa-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: n
+      language: pt
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-europa-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: s
+      language: pt
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-starts-with-en-europa-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: a
+      language: en
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-starts-with-en-europa-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: e
+      language: en
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-starts-with-en-europa-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: i
+      language: en
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-starts-with-en-europa-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: n
+      language: en
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-starts-with-en-europa-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: s
+      language: en
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-ends-with-en-europa-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: a
+      language: en
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-ends-with-en-europa-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: e
+      language: en
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-ends-with-en-europa-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: i
+      language: en
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-ends-with-en-europa-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: n
+      language: en
+      scope: *a6
+    enabled: false
+  - id: daily-capital-name-ends-with-en-europa-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: s
+      language: en
+      scope: *a6
+    enabled: false
+  - id: daily-territory-europa
+    theme_id: territory-region
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: continent
+      value: europa
+    enabled: false
+  - id: daily-capitals-americas
+    theme_id: capitals
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_nonempty
+      attribute: capital_country_ids
+      scope: &a8
+        region: americas
+        capital_only: true
+    enabled: false
+  - id: daily-city-more-than-500000-americas
+    theme_id: city-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 500000
+      scope: &a7
+        region: americas
+      min_inclusive: false
+    enabled: false
+  - id: daily-city-more-than-1000000-americas
+    theme_id: city-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a7
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-50000-americas
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 50000
+      scope: *a8
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-100000-americas
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 100000
+      scope: *a8
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-500000-americas
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 500000
+      scope: *a8
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-1000000-americas
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a8
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-100-americas
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 100
+      scope: *a8
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-500-americas
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 500
+      scope: *a8
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-1000-americas
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 1000
+      scope: *a8
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-coast-americas
+    theme_id: capital-coast
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: coastal
+      value: true
+      scope: *a8
+    enabled: false
+  - id: daily-capital-smaller-americas
+    theme_id: capital-largest
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: largest_city
+      value: false
+      scope: *a8
+    enabled: false
+  - id: daily-city-port-americas
+    theme_id: port-cities
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: port_city
+      value: true
+      scope: *a7
+      prompt_pt: portuária
+      prompt_en: with a seaport
+    enabled: false
+  - id: daily-city-former-foreign-capital-americas
+    theme_id: city-history
+    family: history
+    answer_kind: city
+    definition:
+      type: attribute_nonempty
+      attribute: historical_capital_of
+      scope: *a7
+      prompt_pt: que já foi capital de outro país
+      prompt_en: that was once the capital of another country
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-americas-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: a
+      language: pt
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-americas-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: e
+      language: pt
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-americas-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: i
+      language: pt
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-americas-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: n
+      language: pt
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-americas-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: s
+      language: pt
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-americas-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: a
+      language: pt
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-americas-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: e
+      language: pt
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-americas-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: i
+      language: pt
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-americas-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: n
+      language: pt
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-americas-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: s
+      language: pt
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-starts-with-en-americas-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: a
+      language: en
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-starts-with-en-americas-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: e
+      language: en
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-starts-with-en-americas-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: i
+      language: en
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-starts-with-en-americas-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: n
+      language: en
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-starts-with-en-americas-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: s
+      language: en
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-ends-with-en-americas-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: a
+      language: en
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-ends-with-en-americas-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: e
+      language: en
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-ends-with-en-americas-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: i
+      language: en
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-ends-with-en-americas-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: n
+      language: en
+      scope: *a8
+    enabled: false
+  - id: daily-capital-name-ends-with-en-americas-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: s
+      language: en
+      scope: *a8
+    enabled: false
+  - id: daily-territory-americas
+    theme_id: territory-region
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: continent
+      value: americas
+    enabled: false
+  - id: daily-capitals-oceania
+    theme_id: capitals
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_nonempty
+      attribute: capital_country_ids
+      scope: &a10
+        region: oceania
+        capital_only: true
+    enabled: false
+  - id: daily-city-more-than-500000-oceania
+    theme_id: city-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 500000
+      scope: &a9
+        region: oceania
+      min_inclusive: false
+    enabled: false
+  - id: daily-city-more-than-1000000-oceania
+    theme_id: city-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a9
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-50000-oceania
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 50000
+      scope: *a10
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-100000-oceania
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 100000
+      scope: *a10
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-500000-oceania
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 500000
+      scope: *a10
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-population-1000000-oceania
+    theme_id: capital-population
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a10
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-100-oceania
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 100
+      scope: *a10
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-500-oceania
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 500
+      scope: *a10
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-altitude-1000-oceania
+    theme_id: capital-altitude
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 1000
+      scope: *a10
+      min_inclusive: false
+    enabled: false
+  - id: daily-capital-coast-oceania
+    theme_id: capital-coast
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: coastal
+      value: true
+      scope: *a10
+    enabled: false
+  - id: daily-capital-smaller-oceania
+    theme_id: capital-largest
+    family: demography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: largest_city
+      value: false
+      scope: *a10
+    enabled: false
+  - id: daily-city-port-oceania
+    theme_id: port-cities
+    family: physical-geography
+    answer_kind: city
+    definition:
+      type: attribute_boolean
+      attribute: port_city
+      value: true
+      scope: *a9
+      prompt_pt: portuária
+      prompt_en: with a seaport
+    enabled: false
+  - id: daily-city-former-foreign-capital-oceania
+    theme_id: city-history
+    family: history
+    answer_kind: city
+    definition:
+      type: attribute_nonempty
+      attribute: historical_capital_of
+      scope: *a9
+      prompt_pt: que já foi capital de outro país
+      prompt_en: that was once the capital of another country
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-oceania-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: a
+      language: pt
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-oceania-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: e
+      language: pt
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-oceania-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: i
+      language: pt
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-oceania-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: n
+      language: pt
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-starts-with-pt-oceania-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: s
+      language: pt
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-oceania-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: a
+      language: pt
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-oceania-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: e
+      language: pt
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-oceania-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: i
+      language: pt
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-oceania-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: n
+      language: pt
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-ends-with-pt-oceania-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: s
+      language: pt
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-starts-with-en-oceania-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: a
+      language: en
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-starts-with-en-oceania-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: e
+      language: en
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-starts-with-en-oceania-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: i
+      language: en
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-starts-with-en-oceania-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: n
+      language: en
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-starts-with-en-oceania-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_starts_with
+      value: s
+      language: en
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-ends-with-en-oceania-a
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: a
+      language: en
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-ends-with-en-oceania-e
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: e
+      language: en
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-ends-with-en-oceania-i
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: i
+      language: en
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-ends-with-en-oceania-n
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: n
+      language: en
+      scope: *a10
+    enabled: false
+  - id: daily-capital-name-ends-with-en-oceania-s
+    theme_id: capital-names
+    family: name
+    answer_kind: city
+    definition:
+      type: name_ends_with
+      value: s
+      language: en
+      scope: *a10
+    enabled: false
+  - id: daily-territory-oceania
+    theme_id: territory-region
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: continent
+      value: oceania
+    enabled: false
+  - id: daily-cities-in-esp
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "724"
+      scope:
+        country_id: "724"
+    enabled: false
+  - id: daily-cities-in-prt
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "620"
+      scope:
+        country_id: "620"
+    enabled: false
+  - id: daily-cities-in-fra
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "250"
+      scope:
+        country_id: "250"
+    enabled: false
+  - id: daily-cities-in-gbr
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "826"
+      scope:
+        country_id: "826"
+    enabled: false
+  - id: daily-cities-in-ita
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "380"
+      scope:
+        country_id: "380"
+    enabled: false
+  - id: daily-cities-in-deu
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "276"
+      scope:
+        country_id: "276"
+    enabled: false
+  - id: daily-cities-in-chn
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "156"
+      scope:
+        country_id: "156"
+    enabled: false
+  - id: daily-cities-in-ind
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "356"
+      scope:
+        country_id: "356"
+    enabled: false
+  - id: daily-cities-in-usa
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "840"
+      scope:
+        country_id: "840"
+    enabled: false
+  - id: daily-cities-in-jpn
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "392"
+      scope:
+        country_id: "392"
+    enabled: false
+  - id: daily-cities-in-bra
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "076"
+      scope:
+        country_id: "076"
+    enabled: false
+  - id: daily-cities-in-mex
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "484"
+      scope:
+        country_id: "484"
+    enabled: false
+  - id: daily-cities-in-rus
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "643"
+      scope:
+        country_id: "643"
+    enabled: false
+  - id: daily-cities-in-idn
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "360"
+      scope:
+        country_id: "360"
+    enabled: false
+  - id: daily-cities-in-can
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "124"
+      scope:
+        country_id: "124"
+    enabled: false
+  - id: daily-cities-in-aus
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "036"
+      scope:
+        country_id: "036"
+    enabled: false
+  - id: daily-cities-in-tur
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "792"
+      scope:
+        country_id: "792"
+    enabled: false
+  - id: daily-cities-in-irn
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "364"
+      scope:
+        country_id: "364"
+    enabled: false
+  - id: daily-cities-in-kor
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "410"
+      scope:
+        country_id: "410"
+    enabled: false
+  - id: daily-cities-in-pak
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "586"
+      scope:
+        country_id: "586"
+    enabled: false
+  - id: daily-cities-in-nga
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "566"
+      scope:
+        country_id: "566"
+    enabled: false
+  - id: daily-cities-in-zaf
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "710"
+      scope:
+        country_id: "710"
+    enabled: false
+  - id: daily-cities-in-egy
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "818"
+      scope:
+        country_id: "818"
+    enabled: false
+  - id: daily-cities-in-vnm
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "704"
+      scope:
+        country_id: "704"
+    enabled: false
+  - id: daily-cities-in-phl
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "608"
+      scope:
+        country_id: "608"
+    enabled: false
+  - id: daily-cities-in-arg
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "032"
+      scope:
+        country_id: "032"
+    enabled: false
+  - id: daily-cities-in-col
+    theme_id: cities-by-country
+    family: geography
+    answer_kind: city
+    definition:
+      type: attribute_contains
+      attribute: country_ids
+      value: "170"
+      scope:
+        country_id: "170"
+    enabled: false
+  - id: daily-territory-admin-gbr
+    theme_id: territory-administration
+    family: politics
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: administrator_iso3
+      value: GBR
+    enabled: false
+  - id: daily-territory-admin-fra
+    theme_id: territory-administration
+    family: politics
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: administrator_iso3
+      value: FRA
+    enabled: false
+  - id: daily-territory-admin-usa
+    theme_id: territory-administration
+    family: politics
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: administrator_iso3
+      value: USA
+    enabled: false
+  - id: daily-territory-admin-nld
+    theme_id: territory-administration
+    family: politics
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: administrator_iso3
+      value: NLD
+    enabled: false
+  - id: daily-territory-admin-dnk
+    theme_id: territory-administration
+    family: politics
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: administrator_iso3
+      value: DNK
+    enabled: false
+  - id: daily-territory-admin-nzl
+    theme_id: territory-administration
+    family: politics
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: administrator_iso3
+      value: NZL
+    enabled: false
+  - id: daily-territory-admin-aus
+    theme_id: territory-administration
+    family: politics
+    answer_kind: territory
+    definition:
+      type: attribute_contains
+      attribute: administrator_iso3
+      value: AUS
+    enabled: false
+  - id: daily-territory-north
+    theme_id: territory-hemisphere
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      value: true
+      key: north
+    enabled: false
+  - id: daily-territory-south
+    theme_id: territory-hemisphere
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      value: true
+      key: south
+    enabled: false
+  - id: daily-territory-east
+    theme_id: territory-hemisphere
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      value: true
+      key: east
+    enabled: false
+  - id: daily-territory-west
+    theme_id: territory-hemisphere
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      value: true
+      key: west
+    enabled: false
+  - id: daily-territory-island
+    theme_id: territory-islands
+    family: physical-geography
+    answer_kind: territory
+    definition:
+      type: attribute_boolean
+      attribute: island
+      value: true
+    enabled: false

@@ -1,5 +1,6 @@
 import { getGameStorage } from '../auth/game-storage.js';
-import { geoDistance, geoContains } from 'd3';
+import { islandRegions } from '../data/districts.js';
+import { geoArea, geoDistance, geoContains, greatest } from 'd3';
 export function capitalDistance(guess, capital) { return geoDistance(guess, capital) * 6371.0088; }
 // 100 at the capital, around 82 at 100 km, and 14 at 1,000 km.
 // A different country (or the sea) caps the award at 25 points.
@@ -42,13 +43,50 @@ export function readCapitalRecord(scope, storage) {
   return Math.max(...['sem-verde','normal','dificil'].map(setting => readExtraRecord('capitais', `${scope}:${setting}:v2`, storage)));
 }
 
-/** Namespaces individual municipality practice separately from full runs. */
-export function extraScope(kind, region = 'mundo', includeTerritories = false, municipalityId = null) {
+let municipalityFeatures;
+export function loadMunicipalityFeatures() {
+  municipalityFeatures ||= fetch('/maps/municipios.json').then(async response => {
+    if (!response.ok) throw new Error('Municipality map unavailable');
+    const map = await response.json();
+    if (!Array.isArray(map.features) || !map.features.length) throw new Error('Invalid municipality map');
+    return map.features;
+  }).catch(error => {
+    municipalityFeatures = undefined;
+    throw error;
+  });
+  return municipalityFeatures;
+}
+
+// Frame the main islands using the principal polygon of each municipality.
+export function largestMunicipalityPolygons(features) {
+  const geometries = features.map(({ geometry }) => {
+    if (geometry.type !== 'MultiPolygon' || geometry.coordinates.length < 2) return geometry;
+    const polygons = geometry.coordinates.map(coordinates => ({ type: 'Polygon', coordinates }));
+    return greatest(polygons, geoArea);
+  });
+  return { type: 'GeometryCollection', geometries };
+}
+
+function districtList(selection) {
+  if (Array.isArray(selection)) return [...new Set(selection)].sort();
+  return selection ? [selection] : [];
+}
+
+/** Keep the same save key for a single district as in earlier versions. */
+export function extraScope(kind, region = 'mundo', includeTerritories = false, districtSelection = null) {
   if (kind === 'capitais') return `${region}:${includeTerritories ? 'territorios' : 'paises'}`;
-  if (kind === 'municipios' && municipalityId) return `${region}:distrito:${municipalityId}`;
+  if (kind === 'municipios') {
+    const ids = districtList(districtSelection);
+    if (ids.length === 1) return `${region}:distrito:${ids[0]}`;
+    if (ids.length > 1) return `${region}:distritos:${ids.join('+')}`;
+  }
   return region;
 }
-export function extraQueueIds(kind, features, municipalityId = null) {
+
+export function extraQueueIds(kind, features, districtSelection = null) {
   const ids = features.map(feature => String(feature.id));
-  return kind === 'municipios' && municipalityId ? ids.filter(id => id.startsWith(municipalityId)) : ids;
+  if (kind !== 'municipios') return ids;
+  const selected = new Set(districtList(districtSelection).flatMap(id =>
+    islandRegions.find(region => region.id === id)?.prefixes ?? [id]));
+  return selected.size ? ids.filter(id => selected.has(id.slice(0, 2))) : ids;
 }

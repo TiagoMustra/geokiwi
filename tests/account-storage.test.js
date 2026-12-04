@@ -47,10 +47,29 @@ test('browser config accepts only public credentials and refuses service keys',(
  assert.ok(accountConfig('https://example.supabase.co','sb_publishable_abcdefghijklmnop'));
  const jwt=role=>'eyJhbGciOiJIUzI1NiJ9.'+btoa(JSON.stringify({role}))+'.signature';assert.ok(accountConfig('https://example.supabase.co',jwt('anon')));assert.equal(accountConfig('https://example.supabase.co',jwt('service_role')),null);
 });
-test('a newer cloud snapshot remounts already hydrated game state before it can write stale saves',async()=>{
+test('a newer cloud snapshot signals that saved progress changed',async()=>{
  const raw=memory(),reloads=[];let revision=1;
  const remote={read:async()=>({snapshot:{[key]:String(revision*100)},revision}),save:async()=>{throw Error('unexpected write')}};
  const sync=createProgressSync({userId:A,remote,storage:raw,onHydrated:reload=>reloads.push(reload)});await sync.hydrate();assert.deepEqual(reloads,[false]);revision=2;await sync.hydrate();assert.deepEqual(reloads,[false,true]);assert.equal(collectProgress(A,raw)[key],'200');sync.stop();
+});
+test('refocusing with identical progress in a different key order does not invalidate the game', async () => {
+ const raw = memory();
+ const activityKey = 'geoquest.activity.v1';
+ const first = { [key]: '100', [activityKey]: '{}' };
+ const second = { [activityKey]: '{}', [key]: '100' };
+ const notifications = [];
+ let snapshot = first;
+ const sync = createProgressSync({
+  userId: A, storage: raw, onHydrated: changed => notifications.push(changed),
+  remote: { read: async () => ({ snapshot, revision: 1 }) },
+ });
+ try {
+  await sync.hydrate();
+  snapshot = second;
+  await sync.hydrate();
+  assert.deepEqual(notifications, [false, false]);
+  assert.deepEqual(Object.keys(collectProgress(A, raw)), Object.keys(first));
+ } finally { sync.stop(); }
 });
 test('a failed snapshot read during upload releases the sync lock and retains dirty data',async()=>{
  const raw=memory();let fail=false;const broken={get length(){if(fail)throw Error('blocked');return raw.length},key:raw.key,getItem:raw.getItem,setItem:raw.setItem,removeItem:raw.removeItem};

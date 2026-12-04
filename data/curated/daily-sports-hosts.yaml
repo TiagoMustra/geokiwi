@@ -1,0 +1,17 @@
+checked_at: 2026-11-19
+definition: >
+  Countries on whose present-day territory official host cities held completed
+  editions of the senior Summer or Winter Olympic Games or the men's FIFA World Cup.
+  Historical hosts use the location of the host city. Reassigned or cancelled
+  editions and outlying competition venues are excluded.
+facts:
+  hosted_olympics:
+    sources:
+      - https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Games-of-the-Olympiad.pdf
+      - https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/The-Olympic-Winter-Games.pdf
+    iso3: [AUS, AUT, BEL, BRA, CAN, CHN, DEU, ESP, FIN, FRA, GBR, GRC, ITA, JPN, KOR, NLD, NOR, RUS, SWE, CHE, USA, BIH]
+  hosted_world_cup:
+    sources:
+      - https://www.archives.fifa.com/fifa_world_cup
+      - https://www.archives.fifa.com/fifa_world_cup_2026
+    iso3: [ARG, BRA, CAN, CHE, CHL, DEU, ESP, FRA, GBR, ITA, JPN, KOR, MEX, QAT, RUS, SWE, URY, USA, ZAF]

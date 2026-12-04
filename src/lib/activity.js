@@ -46,7 +46,7 @@ export function restoreGame(snapshot, countries) {
   return game;
 }
 
-export function readActivity(countries, storage) {
+export function readActivity(countries, storage, fallback) {
   const activity = emptyActivity();
   try {
     const value = JSON.parse((storage ?? getGameStorage()).getItem(ACTIVITY_KEY) || 'null');
@@ -69,7 +69,7 @@ export function readActivity(countries, storage) {
     activity.completed = count(value.completed) ? value.completed : 0;
     activity.bestStreak = count(value.bestStreak) ? value.bestStreak : 0;
     return activity;
-  } catch { return activity; }
+  } catch { return fallback ?? activity; }
 }
 
 /** Save and aggregate atomically. The run ledger prevents double counting when
@@ -85,10 +85,15 @@ export function checkpoint(previous, game, now = Date.now()) {
   activity.runs[game.id] = { answers: Math.max(recorded.answers, game.answers.length), complete: recorded.complete || game.finished };
   activity.bestStreak = Math.max(activity.bestStreak, game.bestStreak);
   const key = saveKey(game.mode, game.region, game.legacyQueue ? undefined : game.includeTerritories);
+  const saved = activity.saves[key];
+  const savedFurtherAhead = saved?.id === game.id
+    && (saved.index > game.index || saved.answers.length > game.answers.length);
   if (game.finished) {
     if (!recorded.complete) activity.completed++;
-    if (activity.saves[key]?.id === game.id) delete activity.saves[key];
-  } else if (!recorded.complete) activity.saves[key] = serializeGame(game, now);
+    if (saved?.id === game.id) delete activity.saves[key];
+  } else if (!recorded.complete && game.answers.length >= recorded.answers && !savedFurtherAhead) {
+    activity.saves[key] = serializeGame(game, now);
+  }
   return activity;
 }
 

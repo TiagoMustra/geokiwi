@@ -1,0 +1,29 @@
+schema_version: 1
+checked_at: 2026-11-18
+source: https://github.com/lipis/flag-icons/tree/main/flags/4x3
+definition: >-
+  Verified star masks in the local SVG artwork. Rectangles are in 640x480 display
+  coordinates. A mask selects the named colour inside a region, never an association
+  score. Countries not annotated are UNKNOWN for this symbol, not false. Coats of
+  arms count, including Croatia. The coverage is deliberately incomplete until review.
+symbol: star
+coverage: partial-positive-set
+regions:
+  CHN: { color: yellow, boxes: [[0, 0, 640, 480]] }
+  VNM: { color: yellow, boxes: [[0, 0, 640, 480]] }
+  SOM: { color: white, boxes: [[0, 0, 640, 480]] }
+  MAR: { color: green, boxes: [[0, 0, 640, 480]] }
+  SUR: { color: yellow, boxes: [[0, 0, 640, 480]] }
+  PNG: { color: white, boxes: [[0, 0, 640, 480]] }
+  WSM: { color: white, boxes: [[0, 0, 640, 480]] }
+  TGO: { color: white, boxes: [[0, 0, 640, 480]] }
+  GHA: { color: black, boxes: [[0, 0, 640, 480]] }
+  GNB: { color: black, boxes: [[0, 0, 640, 480]] }
+  STP: { color: black, boxes: [[0, 0, 640, 480]] }
+  BFA: { color: yellow, boxes: [[0, 0, 640, 480]] }
+  DJI: { color: red, boxes: [[0, 0, 640, 480]] }
+  HRV: { color: yellow, boxes: [[224, 98, 20, 19], [399, 91, 20, 20]], note: 'Two tiny six-point stars in the crown; golden animals elsewhere are excluded.' }
+  USA: { color: white, boxes: [[0, 0, 365, 258]] }
+  CHL: { color: white, boxes: [[0, 0, 213, 240]] }
+  CMR: { color: yellow, boxes: [[214, 0, 212, 480]] }
+  SEN: { color: green, boxes: [[214, 0, 212, 480]] }

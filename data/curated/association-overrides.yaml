@@ -1,0 +1,6 @@
+schema_version: 1
+checked_at: 2026-11-18
+source: Manual review of the association CSV; no adjustments yet.
+overrides: []
+# Entries require entity_id, filter_id, association (0..1), method (manual or
+# llm_reviewed), reason, and reviewed_at. They never change matches or validity.

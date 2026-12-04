@@ -1,15 +1,16 @@
 import { PointsBurst, EarnedPoints } from './PointsFeedback.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import municipalities from '../data/municipios-index.json';
-import { districts as districtNames } from '../data/districts.js';
+import { districts as districtNames, islandRegions } from '../data/districts.js';
 import { features, getPool } from '../data/index.js';
-import { makeQueue, feedbackDuration } from '../lib/game.js';
-import { capitalDistance, scoreCapitalGuess, migrateCapitalGame, readExtra, writeExtra, removeExtra, saveExtraRecord, extraScope, extraQueueIds } from '../lib/extra-game.js';
+import { makeQueue, feedbackDuration, POINTS } from '../lib/game.js';
+import { capitalDistance, scoreCapitalGuess, migrateCapitalGame, readExtra, writeExtra, removeExtra, readExtraRecord, readCapitalRecord, saveExtraRecord, extraScope, extraQueueIds, loadMunicipalityFeatures } from '../lib/extra-game.js';
 import { Icon, KiwiMark } from './Icon.jsx';
 import KeepCorrectControl from './KeepCorrectControl.jsx';
 import Modal from './Modal.jsx';
 import SubdivisionMap from './SubdivisionMap.jsx';
 import ProximityMap from './ProximityMap.jsx';
+import PlayScore from './PlayScore.jsx';
 import RestartButton from './RestartButton.jsx';
 import ResultsScreen from './ResultsScreen.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
@@ -22,40 +23,58 @@ function validSaved(saved, ids) {
 }
 export default function ExtraGame({ config, onExit, keepCorrectInitial = true }) {
   const {countryName,capitalName}=useLocale();
-  const { kind, region = 'mundo', includeTerritories = false, resume = false, municipalityId = null } = config;
+  const { kind, region = 'mundo', includeTerritories = false, resume = false, districts: districtSelection = null } = config;
   const [data, setData] = useState(null), [game, setGame] = useState(null), [error, setError] = useState('');
-  const [districts, setDistricts] = useState(null);
+  const [districtLines, setDistrictLines] = useState(null);
   const [confirm, setConfirm] = useState(false);
   const isCapital = kind === 'capitais';
-  const saveRegion = extraScope(kind, region, includeTerritories, municipalityId);
+  const isMunicipal = kind === 'municipios';
+  const trainingDistricts = isMunicipal && Boolean(districtSelection?.length);
+  const saveRegion = extraScope(kind, region, includeTerritories, districtSelection);
+  const recordScope = isCapital ? `${saveRegion}:sem-verde:v2` : `${saveRegion}:${game?.usedMapHints ? 'normal' : 'dificil'}`;
   useEffect(() => {
     let active = true;
     const json = url => fetch(url).then(r => { if (!r.ok) throw Error('mapa indisponível'); return r.json(); });
-    const load = isCapital ? Promise.resolve([getPool(region, includeTerritories), null]) : Promise.all([json(`/maps/${kind}.json`).then(x => x.features), kind === 'municipios' ? json('/maps/distritos.json') : Promise.resolve(null)]);
-    load.then(([items, districtLines]) => {
+    const itemsRequest = isCapital ? getPool(region, includeTerritories) : isMunicipal
+      ? loadMunicipalityFeatures() : json(`/maps/${kind}.json`).then(map => map.features);
+    const linesRequest = isMunicipal ? json('/maps/distritos.json') : null;
+    Promise.all([itemsRequest, linesRequest]).then(([items, lines]) => {
       if (!active) return;
-      const ids = extraQueueIds(kind, items, municipalityId);
-      if (!ids.length) { setError('Não foi possível encontrar o distrito selecionado.'); return; }
+      const ids = extraQueueIds(kind, items, districtSelection);
+      if (!ids.length) { setError('Não foi possível encontrar concelhos nas zonas selecionadas.'); return; }
       let saved = resume && readExtra(kind, saveRegion);
       if (isCapital && saved && saved.scoringVersion !== 2 && validSaved(saved, ids)) {
         saved = migrateCapitalGame(saved, items, features);
       }
-      setDistricts(districtLines); setData(items); setGame(validSaved(saved, ids) ? saved : initial(ids, keepCorrectInitial));
+      setDistrictLines(lines); setData(items); setGame(validSaved(saved, ids) ? saved : initial(ids, keepCorrectInitial));
     }).catch(() => { if (active) setError('Não foi possível carregar o mapa. Verifica a ligação e tenta novamente.'); });
     return () => { active = false; };
-  }, [kind, region, includeTerritories, resume, municipalityId]);
-  useEffect(() => { if (!game) return; if (game.finished) { removeExtra(kind,saveRegion); if (!game.practice) saveExtraRecord(kind, isCapital ? `${saveRegion}:sem-verde:v2` : `${saveRegion}:${game.usedMapHints ? 'normal' : 'dificil'}`, game.score); } else writeExtra(kind, saveRegion, game); }, [game,kind,saveRegion]);
+  }, [kind, region, includeTerritories, resume, districtSelection]);
+  useEffect(() => { if (!game) return; if (game.finished) { removeExtra(kind,saveRegion); if (!game.practice) saveExtraRecord(kind, recordScope, game.score); } else writeExtra(kind, saveRegion, game); }, [game,kind,saveRegion,recordScope]);
   const lookup = useMemo(() => Object.fromEntries((data || []).map(x => [String(x.id),x])),[data]);
-  // Keep the district scope independent of a shorter queue used to practise mistakes.
-  const playableIds = useMemo(() => kind==='municipios'&&municipalityId ? extraQueueIds(kind,data||[],municipalityId) : null,[kind,data,municipalityId]);
+  // Keep the map selection independent of a shorter queue used to practise mistakes.
+  const playableIds = useMemo(() => trainingDistricts ? extraQueueIds(kind, data || [], districtSelection) : null,
+    [trainingDistricts, kind, data, districtSelection]);
   const target = game && lookup[game.queue[game.index]];
   const result = game?.answers[game.index];
   const targetName = kind === 'municipios' && target ? municipalities.find(item => item.id === String(target.id))?.label || target.properties.name : target?.properties?.name;
   useEffect(() => {
     if (!result || confirm || game.finished) return;
-    const timer=setTimeout(() => setGame(g => g.index + 1 >= g.queue.length ? {...g,finished:true} : {...g,index:g.index+1}), isCapital ? (result.correct ? 2600 : feedbackDuration(result)) : feedbackDuration(result));
+    let duration = feedbackDuration(result);
+    if (isCapital && result.correct) duration = 2600;
+    // Match the two 1 s cycles of reveal-subdivision in play.css.
+    if (!isCapital && !result.correct) duration = 2000;
+    const timer = setTimeout(() => {
+      if (game.index + 1 < game.queue.length) {
+        setGame(g => ({ ...g, index: g.index + 1 }));
+        return;
+      }
+      const previousBest = isCapital ? readCapitalRecord(saveRegion) : readExtraRecord(kind, recordScope);
+      const newRecord = !game.practice && game.score > previousBest;
+      setGame(g => ({ ...g, finished: true, newRecord }));
+    }, duration);
     return () => clearTimeout(timer);
-  }, [result, confirm, isCapital, game?.finished]);
+  }, [result, confirm, isCapital, game, kind, recordScope, saveRegion]);
   if (error) return <main className="results-page"><p>{error}</p><button className="secondary-button" onClick={onExit}>VOLTAR AO MENU</button></main>;
   if (!game || !target) return <main className="results-page"><p>A preparar o mapa…</p></main>;
   const answer = (value, clickedCountryId = null) => {
@@ -67,15 +86,70 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
       setGame(g => g.answers.length > g.index ? g : {...g,score:g.score+points,answers:[...g.answers,{id:target.id,guess:value,distance,points,inCountry,clickedCountryId,correct}]});
     } else {
       const correct=value===String(target.id);
-      setGame(g => g.answers.length > g.index ? g : {...g,score:g.score+(correct?100:0),answers:[...g.answers,{id:String(target.id),value,correct}]});
+      setGame(g => g.answers.length > g.index ? g : {...g,score:g.score+(correct?POINTS:0),answers:[...g.answers,{id:String(target.id),value,correct}]});
     }
   };
   const correct=game.answers.filter(a=>a.correct).map(a=>String(a.id));
   const wrong=game.answers.filter(a=>!a.correct).map(a=>String(a.id));
+  const streak = game.answers.reduce((count, answer) => answer.correct ? count + 1 : 0, 0);
+  const earnedPoints = isCapital ? result?.points ?? 0 : result?.correct ? POINTS : 0;
   const flash=result && !isCapital ? {id:result.value,targetId:String(target.id),correct:result.correct} : null;
   const reviewPoints=isCapital&&game.finished?game.answers.map(a=>({coordinates:lookup[a.id].coordenadas_capital,correct:a.correct,label:`${capitalName(lookup[a.id])} · ${countryName(lookup[a.id])} · ${a.points}/100`})):null;
   const map = isCapital ? <ProximityMap region={region} disabled={Boolean(result)||game.finished||confirm} onPointClick={answer} guessPoint={!game.finished ? result?.guess : null} reviewPoints={reviewPoints} reveal={result && !game.finished ? {country:target,correct:result.correct,showCapital:true} : null} />
-    : <SubdivisionMap kind={kind} features={data} districts={districts} playableIds={playableIds} answered={Boolean(result)||game.finished||confirm} onChoose={answer} solved={correct} wrong={game.finished?wrong:[]} flash={game.finished ? null : flash} keepCorrect={game.finished || game.keepCorrect} review={game.finished} focusIds={game.queue} />;
-  if (game.finished) return <ResultsScreen title={titles[kind]} context={kind === 'municipios' && municipalityId ? `${districtNames.find(d => d.id === municipalityId)?.label || 'Distrito'} · ${game.queue.length} concelhos` : `${game.queue.length} rondas`} score={game.score} correct={correct.length} total={game.queue.length} mistakes={wrong.length} onRetry={() => setGame(initial(wrong,game.keepCorrect,true))} onReplay={() => setGame(initial(extraQueueIds(kind,data,municipalityId),game.keepCorrect))} onExit={onExit} map={map} mapNote={isCapital ? 'Vermelho: fora do país ou a mais de 100 km' : 'Vermelho: erros · Verde: acertos'} />;
-  return <main className={`game-screen play-screen accent-lime ${kind === 'municipios' ? 'municipality-play' : ''}`}><div className="game-map-area">{map}</div><div className="play-score-panel"><button className="play-exit" aria-label="Guardar e sair" onClick={onExit}><Icon name="back" size={18}/><KiwiMark size={23}/></button><div className="play-score"><span>PONTOS</span><strong>{game.score}</strong></div><div className="play-round"><span>RONDA</span><strong>{game.index+1}<small>/{game.queue.length}</small></strong></div></div><section key={`${game.queue[game.index]}:${game.index}`} className="play-question">{result&&<PointsBurst points={isCapital?result.points:result.correct?100:0}/>}<span className="play-instruction">{isCapital?'COLOCA O PIN O MAIS PERTO POSSÍVEL':kind==='municipios'?'ENCONTRA O CONCELHO':'ENCONTRA O ESTADO'}</span><h1>{isCapital ? `${target.capital} · ${target.nome_pt}` : targetName}</h1></section><div className="play-controls"><RestartButton onClick={() => setConfirm(true)} />{!isCapital && <KeepCorrectControl compact checked={game.keepCorrect} onChange={value=>setGame(g=>({...g,keepCorrect:value,usedMapHints:g.usedMapHints || value}))}/>}{isCapital && <div className="play-scope">ATÉ 100 PONTOS · FORA DO PAÍS: MÁXIMO 25</div>}</div>{result && <div className={`play-feedback ${result.correct?'is-correct':'is-wrong'}`} role="status"><div><EarnedPoints points={isCapital?result.points:result.correct?100:0}>{isCapital?` · ${Math.round(result.distance)} km`:''}</EarnedPoints><p>{isCapital ? `${target.capital} · ${target.nome_pt} · ${result.inCountry ? 'No país certo' : 'Fora do país · máximo 25 pontos'}` : `${targetName}${kind === 'municipios' && !result.correct ? ' · resposta a amarelo' : ''}`}</p></div></div>}{confirm && <Modal title="Reiniciar esta partida?" onClose={() => setConfirm(false)}><p>O progresso desta partida será substituído.</p><div className="modal-actions"><button className="primary-button" onClick={() => setConfirm(false)}>CONTINUAR</button><button className="secondary-button" onClick={() => {setGame(initial(game.practice ? game.queue : extraQueueIds(kind,data,municipalityId),game.keepCorrect,game.practice));setConfirm(false);}}>REINICIAR</button></div></Modal>}</main>;
+    : <SubdivisionMap kind={kind} features={data} districts={districtLines} playableIds={playableIds} answered={Boolean(result)||game.finished||confirm} onChoose={answer} solved={correct} wrong={game.finished?wrong:[]} flash={game.finished ? null : flash} keepCorrect={game.finished || game.keepCorrect} review={game.finished} focusIds={game.queue} />;
+  const newQueue = () => extraQueueIds(kind, data, districtSelection);
+  if (game.finished) {
+    const areas = [...districtNames, ...islandRegions];
+    const areaLabel = islandRegions.some(region => districtSelection?.includes(region.id)) ? 'zonas' : 'distritos';
+    const area = trainingDistricts && (districtSelection.length === 1
+      ? areas.find(area => area.id === districtSelection[0])?.label
+      : `${districtSelection.length} ${areaLabel}`);
+    const context = area ? `${area} · ${game.queue.length} concelhos` : `${game.queue.length} rondas`;
+    return <ResultsScreen answers={game.answers} title={titles[kind]} context={context} score={game.score} correct={correct.length} total={game.queue.length}
+      mistakes={wrong.length} newRecord={game.newRecord} onRetry={() => setGame(initial(wrong,game.keepCorrect,true))}
+      onReplay={() => setGame(initial(newQueue(),game.keepCorrect))} onExit={onExit} map={map}
+      mapNote={isCapital ? 'Vermelho: fora do país ou a mais de 100 km' : 'Vermelho: erros · Verde: acertos'} />;
+  }
+  return <main className={`game-screen play-screen accent-lime ${isMunicipal ? 'municipality-play' : ''}`}>
+    {earnedPoints === POINTS && <PointsBurst points={earnedPoints} placement="upper" />}
+    <div className="game-map-area">{map}</div>
+    <div className="play-score-panel">
+      <button className="play-exit" aria-label="Guardar e sair" onClick={onExit}><Icon name="back" size={18}/><KiwiMark size={23}/></button>
+      <PlayScore score={game.score} streak={streak} />
+      <div className="play-round"><span>RONDA</span><strong>{game.index + 1}<small>/{game.queue.length}</small></strong></div>
+    </div>
+    <section key={`${game.queue[game.index]}:${game.index}`} className="play-question">
+      <span className="play-instruction">{isCapital ? 'COLOCA O PIN O MAIS PERTO POSSÍVEL' : isMunicipal ? 'ENCONTRA O CONCELHO' : 'ENCONTRA O ESTADO'}</span>
+      <h1 translate={isMunicipal ? 'no' : undefined} lang={isMunicipal ? 'pt-PT' : undefined}>
+        {isCapital ? `${target.capital} · ${target.nome_pt}` : targetName}
+      </h1>
+    </section>
+    <div className="play-controls">
+      <RestartButton onClick={() => setConfirm(true)} />
+      {!isCapital && <KeepCorrectControl compact checked={game.keepCorrect}
+        onChange={value => setGame(g => ({ ...g, keepCorrect: value, usedMapHints: g.usedMapHints || value }))} />}
+      {isCapital && <div className="play-scope">ATÉ 100 PONTOS · FORA DO PAÍS: MÁXIMO 25</div>}
+    </div>
+    {result && <div className={`play-feedback ${result.correct ? 'is-correct' : 'is-wrong'}`} role="status">
+      <div>
+        <EarnedPoints points={earnedPoints}>
+          {isCapital ? ` · ${Math.round(result.distance)} km` : ''}
+        </EarnedPoints>
+        {isCapital
+          ? <p>{`${target.capital} · ${target.nome_pt} · ${result.inCountry ? 'No país certo' : 'Fora do país · máximo 25 pontos'}`}</p>
+          : <p><span translate={isMunicipal ? 'no' : undefined} lang={isMunicipal ? 'pt-PT' : undefined}>{targetName}</span>
+            {isMunicipal && !result.correct ? ' · resposta a amarelo' : ''}</p>}
+      </div>
+    </div>}
+    {confirm && <Modal title="Reiniciar esta partida?" onClose={() => setConfirm(false)}>
+      <p>O progresso desta partida será substituído.</p>
+      <div className="modal-actions">
+        <button className="primary-button" onClick={() => setConfirm(false)}>CONTINUAR</button>
+        <button className="secondary-button" onClick={() => {
+          setGame(initial(game.practice ? game.queue : newQueue(), game.keepCorrect, game.practice));
+          setConfirm(false);
+        }}>REINICIAR</button>
+      </div>
+    </Modal>}
+  </main>;
 }

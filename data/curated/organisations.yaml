@@ -1,0 +1,93 @@
+schema_version: 1
+as_of: 2026-11-18
+source: Official membership lists; URLs below. Wikidata P463 is a cross-check, never an automatic replacement.
+definition: Full state members only; G20 regional organisations and partners/observers are excluded. Antarctic Treaty means all parties, not only consultative parties. Former USSR means the 15 final union republics, not former Warsaw Pact states.
+organisations:
+  - id: cplp
+    wikidata_qid: Q182500
+    source: https://www.cplp.org/estados-membros/
+    checked_at: 2026-11-18
+    cross_check_property: P463
+    cross_check_applicability: current-membership
+    expected_count: 9
+    members: [AGO, BRA, CPV, GNB, GNQ, MOZ, PRT, STP, TLS]
+  - id: commonwealth
+    wikidata_qid: Q7785
+    source: https://thecommonwealth.org/our-member-countries
+    checked_at: 2026-11-18
+    cross_check_property: P463
+    cross_check_applicability: current-membership
+    expected_count: 56
+    members: [BWA, CMR, GAB, GMB, GHA, KEN, LSO, MWI, MUS, MOZ, NAM, NGA, RWA, SYC, SLE, ZAF, SWZ, TZA, TGO, UGA, ZMB, BGD, BRN, IND, MYS, MDV, PAK, SGP, LKA, ATG, BHS, BRB, BLZ, CAN, DMA, GRD, GUY, JAM, KNA, LCA, VCT, TTO, CYP, MLT, GBR, AUS, FJI, KIR, NRU, NZL, PNG, WSM, SLB, TON, TUV, VUT]
+  - id: nato
+    wikidata_qid: Q7184
+    source: https://www.nato.int/en/about-us/organization/nato-member-countries
+    checked_at: 2026-11-18
+    cross_check_property: P463
+    cross_check_applicability: current-membership
+    expected_count: 32
+    members: [ALB, BEL, BGR, CAN, HRV, CZE, DNK, EST, FIN, FRA, DEU, GRC, HUN, ISL, ITA, LVA, LTU, LUX, MNE, NLD, MKD, NOR, POL, PRT, ROU, SVK, SVN, ESP, SWE, TUR, GBR, USA]
+  - id: eu
+    wikidata_qid: Q458
+    source: https://european-union.europa.eu/principles-countries-history/eu-countries_en
+    checked_at: 2026-11-18
+    cross_check_property: P463
+    cross_check_applicability: current-membership
+    expected_count: 27
+    members: [AUT, BEL, BGR, HRV, CYP, CZE, DNK, EST, FIN, FRA, DEU, GRC, HUN, IRL, ITA, LVA, LTU, LUX, MLT, NLD, POL, PRT, ROU, SVK, SVN, ESP, SWE]
+  - id: schengen
+    wikidata_qid: Q1969730
+    source: https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en
+    checked_at: 2026-11-18
+    cross_check_property: P463
+    cross_check_applicability: current-membership
+    expected_count: 29
+    members: [AUT, BEL, BGR, HRV, CZE, DNK, EST, FIN, FRA, DEU, GRC, HUN, ITA, LVA, LTU, LUX, MLT, NLD, POL, PRT, ROU, SVK, SVN, ESP, SWE, ISL, NOR, CHE, LIE]
+  - id: g20
+    wikidata_qid: Q19771
+    source: https://www.dfat.gov.au/trade/organisations/g20
+    checked_at: 2026-11-18
+    cross_check_property: P463
+    cross_check_applicability: current-membership
+    expected_count: 19
+    members: [ARG, AUS, BRA, CAN, CHN, FRA, DEU, IND, IDN, ITA, JPN, KOR, MEX, RUS, SAU, ZAF, TUR, GBR, USA]
+  - id: opec
+    wikidata_qid: Q7795
+    source: https://www.opec.org/member-countries.html
+    checked_at: 2026-11-18
+    cross_check_property: P463
+    cross_check_applicability: current-membership
+    expected_count: 12
+    members: [DZA, COG, GNQ, GAB, IRN, IRQ, KWT, LBY, NGA, SAU, ARE, VEN]
+  - id: brics
+    wikidata_qid: Q243630
+    source: https://brics.br/en/about-the-brics
+    checked_at: 2026-11-18
+    cross_check_property: P463
+    cross_check_applicability: current-membership
+    expected_count: 11
+    members: [BRA, RUS, IND, CHN, ZAF, EGY, ETH, IRN, ARE, IDN, SAU]
+  - id: arab-league
+    wikidata_qid: Q7172
+    source: https://n.alecso.org/en/members_states/
+    checked_at: 2026-11-18
+    cross_check_property: P463
+    cross_check_applicability: current-membership
+    expected_count: 22
+    members: [DZA, BHR, COM, DJI, EGY, IRQ, JOR, KWT, LBN, LBY, MRT, MAR, OMN, PSE, QAT, SAU, SOM, SDN, SYR, TUN, ARE, YEM]
+  - id: antarctic-treaty
+    wikidata_qid: Q182814
+    source: https://www.ats.aq/devAS/e/Parties
+    checked_at: 2026-11-18
+    cross_check_property: P463
+    cross_check_applicability: limited-treaty-or-historical
+    expected_count: 58
+    members: [ARG, AUS, BEL, BRA, BGR, CHL, CHN, CZE, ECU, FIN, FRA, DEU, IND, ITA, JPN, KOR, NLD, NZL, NOR, PER, POL, RUS, ZAF, ESP, SWE, UKR, GBR, USA, URY, AUT, BLR, CAN, COL, CRI, CUB, DNK, EST, GRC, GTM, HUN, ISL, KAZ, PRK, MYS, MCO, MNG, PAK, PNG, PRT, ROU, SMR, SAU, SVK, SVN, CHE, TUR, ARE, VEN]
+  - id: former-ussr
+    wikidata_qid: Q15180
+    source: https://2001-2009.state.gov/r/pa/ho/time/pcw/108229.htm
+    checked_at: 2026-11-18
+    cross_check_property: P463
+    cross_check_applicability: limited-treaty-or-historical
+    expected_count: 15
+    members: [ARM, AZE, BLR, EST, GEO, KAZ, KGZ, LVA, LTU, MDA, RUS, TJK, TKM, UKR, UZB]

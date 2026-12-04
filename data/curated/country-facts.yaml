@@ -1,0 +1,3774 @@
+schema_version: 1
+checked_at: 2026-11-18
+source: Wikidata current non-deprecated statements; snapshot/checksum in
+  data/daily/phase2/manifest.json
+definition: National-level official-language statements exclude statements
+  explicitly scoped to a regional jurisdiction. Raw/regional statements are
+  preserved separately.
+entities:
+  - entity_id: "533"
+    qid: Q21203
+    driving_side: right
+    official_languages:
+      - qid: Q7411
+        name: Dutch
+        code: nld
+      - qid: Q33856
+        name: Papiamento
+        code: pap
+    currencies:
+      - qid: Q232270
+        name: Aruban florin
+        code: AWG
+    source: https://www.wikidata.org/wiki/Q21203
+    revision: null
+  - entity_id: "004"
+    qid: Q889
+    driving_side: right
+    official_languages:
+      - qid: Q58680
+        name: Pashto
+        code: pus
+      - qid: Q178440
+        name: Dari
+        code: prs
+      - qid: Q9267
+        name: Turkmen
+        code: tuk
+    currencies:
+      - qid: Q199471
+        name: afghani
+        code: AFN
+    source: https://www.wikidata.org/wiki/Q889
+    revision: null
+  - entity_id: "024"
+    qid: Q916
+    driving_side: right
+    official_languages:
+      - qid: Q5146
+        name: Portuguese
+        code: por
+    currencies:
+      - qid: Q200337
+        name: kwanza
+        code: AOA
+    source: https://www.wikidata.org/wiki/Q916
+    revision: null
+  - entity_id: "660"
+    qid: Q25228
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q26365
+        name: Eastern Caribbean dollar
+        code: XCD
+    source: https://www.wikidata.org/wiki/Q25228
+    revision: null
+  - entity_id: "248"
+    qid: Q5689
+    driving_side: right
+    official_languages:
+      - qid: Q9027
+        name: Swedish
+        code: swe
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q5689
+    revision: null
+  - entity_id: "008"
+    qid: Q222
+    driving_side: right
+    official_languages:
+      - qid: Q8748
+        name: Albanian
+        code: sqi
+    currencies:
+      - qid: Q125999
+        name: Albanian lek
+        code: ALL
+    source: https://www.wikidata.org/wiki/Q222
+    revision: null
+  - entity_id: "020"
+    qid: Q228
+    driving_side: right
+    official_languages:
+      - qid: Q7026
+        name: Catalan
+        code: cat
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q228
+    revision: null
+  - entity_id: "784"
+    qid: Q878
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q200294
+        name: United Arab Emirates dirham
+        code: AED
+    source: https://www.wikidata.org/wiki/Q878
+    revision: null
+  - entity_id: "032"
+    qid: Q414
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q199578
+        name: Argentine convertible peso
+        code: ARS
+    source: https://www.wikidata.org/wiki/Q414
+    revision: null
+  - entity_id: "051"
+    qid: Q399
+    driving_side: right
+    official_languages:
+      - qid: Q8785
+        name: Armenian
+        code: hye
+    currencies:
+      - qid: Q130498
+        name: Armenian dram
+        code: AMD
+    source: https://www.wikidata.org/wiki/Q399
+    revision: null
+  - entity_id: "016"
+    qid: Q16641
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q34011
+        name: Samoan
+        code: smo
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q16641
+    revision: null
+  - entity_id: "028"
+    qid: Q781
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q26365
+        name: Eastern Caribbean dollar
+        code: XCD
+    source: https://www.wikidata.org/wiki/Q781
+    revision: null
+  - entity_id: "036"
+    qid: Q408
+    driving_side: left
+    official_languages:
+      - qid: Q44679
+        name: Australian English
+        code: null
+      - qid: Q29525
+        name: Auslan
+        code: asf
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q259502
+        name: Australian dollar
+        code: AUD
+    source: https://www.wikidata.org/wiki/Q408
+    revision: null
+  - entity_id: "040"
+    qid: Q40
+    driving_side: right
+    official_languages:
+      - qid: Q188
+        name: German
+        code: deu
+      - qid: Q36668
+        name: Austrian Sign Language
+        code: asq
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q40
+    revision: null
+  - entity_id: "031"
+    qid: Q227
+    driving_side: right
+    official_languages:
+      - qid: Q55698568
+        name: Azerbaijani Sign Language
+        code: null
+    currencies:
+      - qid: Q483725
+        name: Azerbaijani manat
+        code: AZN
+    source: https://www.wikidata.org/wiki/Q227
+    revision: null
+  - entity_id: "108"
+    qid: Q967
+    driving_side: right
+    official_languages:
+      - qid: Q33583
+        name: Kirundi
+        code: run
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q238007
+        name: Burundian franc
+        code: BIF
+    source: https://www.wikidata.org/wiki/Q967
+    revision: null
+  - entity_id: "056"
+    qid: Q31
+    driving_side: right
+    official_languages: []
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q31
+    revision: null
+  - entity_id: "204"
+    qid: Q962
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q861690
+        name: West African CFA franc
+        code: XOF
+    source: https://www.wikidata.org/wiki/Q962
+    revision: null
+  - entity_id: "854"
+    qid: Q965
+    driving_side: right
+    official_languages:
+      - qid: Q36096
+        name: Mooré
+        code: mos
+      - qid: Q32934
+        name: Bissa
+        code: bib
+      - qid: Q32706
+        name: Dioula
+        code: dyu
+    currencies:
+      - qid: Q861690
+        name: West African CFA franc
+        code: XOF
+    source: https://www.wikidata.org/wiki/Q965
+    revision: null
+  - entity_id: "050"
+    qid: Q902
+    driving_side: left
+    official_languages:
+      - qid: Q9610
+        name: Bangla
+        code: ben
+    currencies:
+      - qid: Q194453
+        name: Bangladeshi taka
+        code: BDT
+    source: https://www.wikidata.org/wiki/Q902
+    revision: null
+  - entity_id: "100"
+    qid: Q219
+    driving_side: right
+    official_languages:
+      - qid: Q7918
+        name: Bulgarian
+        code: bul
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q219
+    revision: null
+  - entity_id: "048"
+    qid: Q398
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q201871
+        name: Bahraini dinar
+        code: BHD
+    source: https://www.wikidata.org/wiki/Q398
+    revision: null
+  - entity_id: "044"
+    qid: Q778
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q194339
+        name: Bahamian dollar
+        code: BSD
+    source: https://www.wikidata.org/wiki/Q778
+    revision: null
+  - entity_id: "070"
+    qid: Q225
+    driving_side: right
+    official_languages:
+      - qid: Q9303
+        name: Bosnian
+        code: bos
+      - qid: Q6654
+        name: Croatian
+        code: hrv
+      - qid: Q9299
+        name: Serbian
+        code: srp
+    currencies:
+      - qid: Q179620
+        name: convertible mark
+        code: BAM
+    source: https://www.wikidata.org/wiki/Q225
+    revision: null
+  - entity_id: "652"
+    qid: Q25362
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q25362
+    revision: null
+  - entity_id: "654"
+    qid: Q192184
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q374453
+        name: Saint Helena pound
+        code: SHP
+      - qid: Q25224
+        name: pound sterling
+        code: GBP
+    source: https://www.wikidata.org/wiki/Q192184
+    revision: null
+  - entity_id: "112"
+    qid: Q184
+    driving_side: right
+    official_languages:
+      - qid: Q9091
+        name: Belarusian
+        code: bel
+      - qid: Q7737
+        name: Russian
+        code: rus
+    currencies:
+      - qid: Q21531507
+        name: Belarusian ruble
+        code: BYN
+    source: https://www.wikidata.org/wiki/Q184
+    revision: null
+  - entity_id: "084"
+    qid: Q242
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q275112
+        name: Belize dollar
+        code: BZD
+    source: https://www.wikidata.org/wiki/Q242
+    revision: null
+  - entity_id: "060"
+    qid: Q23635
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q210478
+        name: Bermudian dollar
+        code: BMD
+    source: https://www.wikidata.org/wiki/Q23635
+    revision: null
+  - entity_id: "068"
+    qid: Q750
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+      - qid: Q4627
+        name: Aymara
+        code: aym
+      - qid: Q5218
+        name: Quechua
+        code: que
+      - qid: Q35876
+        name: Guarani
+        code: grn
+    currencies:
+      - qid: Q200737
+        name: boliviano
+        code: BOB
+    source: https://www.wikidata.org/wiki/Q750
+    revision: null
+  - entity_id: "076"
+    qid: Q155
+    driving_side: right
+    official_languages:
+      - qid: Q3436689
+        name: Brazilian Sign Language
+        code: bzs
+      - qid: Q5146
+        name: Portuguese
+        code: por
+    currencies:
+      - qid: Q173117
+        name: Brazilian real
+        code: BRL
+    source: https://www.wikidata.org/wiki/Q155
+    revision: null
+  - entity_id: "052"
+    qid: Q244
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q2524014
+        name: Bajan Creole
+        code: bjs
+    currencies:
+      - qid: Q194351
+        name: Barbadian dollar
+        code: BBD
+    source: https://www.wikidata.org/wiki/Q244
+    revision: null
+  - entity_id: "096"
+    qid: Q921
+    driving_side: left
+    official_languages:
+      - qid: Q9237
+        name: Malay
+        code: msa
+      - qid: Q7979
+        name: British English
+        code: null
+    currencies:
+      - qid: Q206319
+        name: Brunei dollar
+        code: BND
+    source: https://www.wikidata.org/wiki/Q921
+    revision: null
+  - entity_id: "064"
+    qid: Q917
+    driving_side: left
+    official_languages:
+      - qid: Q33081
+        name: Dzongkha
+        code: dzo
+    currencies:
+      - qid: Q201799
+        name: ngultrum
+        code: BTN
+    source: https://www.wikidata.org/wiki/Q917
+    revision: null
+  - entity_id: "072"
+    qid: Q963
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q186794
+        name: Botswana pula
+        code: BWP
+    source: https://www.wikidata.org/wiki/Q963
+    revision: null
+  - entity_id: "140"
+    qid: Q929
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q33954
+        name: Sango
+        code: sag
+    currencies:
+      - qid: Q847739
+        name: Central African CFA franc
+        code: XAF
+    source: https://www.wikidata.org/wiki/Q929
+    revision: null
+  - entity_id: "124"
+    qid: Q16
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q1104069
+        name: Canadian dollar
+        code: CAD
+    source: https://www.wikidata.org/wiki/Q16
+    revision: null
+  - entity_id: "756"
+    qid: Q39
+    driving_side: right
+    official_languages:
+      - qid: Q188
+        name: German
+        code: deu
+      - qid: Q652
+        name: Italian
+        code: ita
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q13199
+        name: Romansh
+        code: roh
+    currencies:
+      - qid: Q25344
+        name: Swiss franc
+        code: CHF
+    source: https://www.wikidata.org/wiki/Q39
+    revision: null
+  - entity_id: "152"
+    qid: Q298
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q200050
+        name: Chilean peso
+        code: CLP
+      - qid: Q1573250
+        name: Unidad de Fomento
+        code: CLF
+    source: https://www.wikidata.org/wiki/Q298
+    revision: null
+  - entity_id: "156"
+    qid: Q148
+    driving_side: right
+    official_languages:
+      - qid: Q727694
+        name: Standard Chinese
+        code: cmn
+      - qid: Q7850
+        name: Chinese
+        code: zho
+      - qid: Q24841726
+        name: Putonghua
+        code: cmn
+    currencies:
+      - qid: Q39099
+        name: renminbi
+        code: CNY
+    source: https://www.wikidata.org/wiki/Q148
+    revision: null
+  - entity_id: "384"
+    qid: Q1008
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q861690
+        name: West African CFA franc
+        code: XOF
+    source: https://www.wikidata.org/wiki/Q1008
+    revision: null
+  - entity_id: "120"
+    qid: Q1009
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q847739
+        name: Central African CFA franc
+        code: XAF
+    source: https://www.wikidata.org/wiki/Q1009
+    revision: null
+  - entity_id: "180"
+    qid: Q974
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q4734
+        name: Congolese franc
+        code: CDF
+    source: https://www.wikidata.org/wiki/Q974
+    revision: null
+  - entity_id: "178"
+    qid: Q971
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q847739
+        name: Central African CFA franc
+        code: XAF
+    source: https://www.wikidata.org/wiki/Q971
+    revision: null
+  - entity_id: "184"
+    qid: Q26988
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q36745
+        name: Cook Islands Maori
+        code: rar
+    currencies:
+      - qid: Q1472704
+        name: New Zealand dollar
+        code: NZD
+      - qid: Q507737
+        name: Cook Islands dollar
+        code: null
+      - qid: Q1887019
+        name: New Zealand pound
+        code: null
+    source: https://www.wikidata.org/wiki/Q26988
+    revision: null
+  - entity_id: "170"
+    qid: Q739
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q244819
+        name: Colombian peso
+        code: COP
+    source: https://www.wikidata.org/wiki/Q739
+    revision: null
+  - entity_id: "174"
+    qid: Q970
+    driving_side: right
+    official_languages:
+      - qid: Q33077
+        name: Comorian
+        code: null
+      - qid: Q13955
+        name: Arabic
+        code: ara
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q267264
+        name: Comorian franc
+        code: KMF
+    source: https://www.wikidata.org/wiki/Q970
+    revision: null
+  - entity_id: "132"
+    qid: Q1011
+    driving_side: right
+    official_languages:
+      - qid: Q5146
+        name: Portuguese
+        code: por
+      - qid: Q35963
+        name: Cape Verdean Creole
+        code: kea
+    currencies:
+      - qid: Q4591
+        name: Cape Verdean escudo
+        code: CVE
+    source: https://www.wikidata.org/wiki/Q1011
+    revision: null
+  - entity_id: "188"
+    qid: Q800
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q242915
+        name: Costa Rican colón
+        code: CRC
+    source: https://www.wikidata.org/wiki/Q800
+    revision: null
+  - entity_id: "192"
+    qid: Q241
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q201505
+        name: Cuban peso
+        code: CUP
+    source: https://www.wikidata.org/wiki/Q241
+    revision: null
+  - entity_id: "531"
+    qid: Q25279
+    driving_side: right
+    official_languages:
+      - qid: Q7411
+        name: Dutch
+        code: nld
+      - qid: Q33856
+        name: Papiamento
+        code: pap
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q737779
+        name: Caribbean guilder
+        code: XCG
+    source: https://www.wikidata.org/wiki/Q25279
+    revision: null
+  - entity_id: "136"
+    qid: Q5785
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q319885
+        name: Cayman Islands dollar
+        code: KYD
+    source: https://www.wikidata.org/wiki/Q5785
+    revision: null
+  - entity_id: "196"
+    qid: Q229
+    driving_side: left
+    official_languages:
+      - qid: Q36510
+        name: Modern Greek
+        code: ell
+      - qid: Q256
+        name: Turkish
+        code: tur
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+      - qid: Q6442872
+        name: All-Russian Classifier of Currencies
+        code: null
+    source: https://www.wikidata.org/wiki/Q229
+    revision: null
+  - entity_id: "203"
+    qid: Q213
+    driving_side: right
+    official_languages:
+      - qid: Q9056
+        name: Czech
+        code: ces
+    currencies:
+      - qid: Q131016
+        name: Czech koruna
+        code: CZK
+    source: https://www.wikidata.org/wiki/Q213
+    revision: null
+  - entity_id: "276"
+    qid: Q183
+    driving_side: right
+    official_languages:
+      - qid: Q188
+        name: German
+        code: deu
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q183
+    revision: null
+  - entity_id: "262"
+    qid: Q977
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q4594
+        name: Djiboutian franc
+        code: DJF
+    source: https://www.wikidata.org/wiki/Q977
+    revision: null
+  - entity_id: "212"
+    qid: Q784
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q26365
+        name: Eastern Caribbean dollar
+        code: XCD
+    source: https://www.wikidata.org/wiki/Q784
+    revision: null
+  - entity_id: "208"
+    qid: Q35
+    driving_side: right
+    official_languages:
+      - qid: Q9035
+        name: Danish
+        code: dan
+    currencies:
+      - qid: Q25417
+        name: Danish krone
+        code: DKK
+    source: https://www.wikidata.org/wiki/Q35
+    revision: null
+  - entity_id: "214"
+    qid: Q786
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q242922
+        name: Dominican peso
+        code: DOP
+    source: https://www.wikidata.org/wiki/Q786
+    revision: null
+  - entity_id: "012"
+    qid: Q262
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+      - qid: Q61053330
+        name: Standard Algerian Berber
+        code: null
+    currencies:
+      - qid: Q199674
+        name: Algerian dinar
+        code: DZD
+    source: https://www.wikidata.org/wiki/Q262
+    revision: null
+  - entity_id: "218"
+    qid: Q736
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+      - qid: Q1740805
+        name: Northern Quichua
+        code: null
+      - qid: Q617291
+        name: Shuar
+        code: jiv
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q736
+    revision: null
+  - entity_id: "818"
+    qid: Q79
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q199462
+        name: Egyptian pound
+        code: EGP
+    source: https://www.wikidata.org/wiki/Q79
+    revision: null
+  - entity_id: "232"
+    qid: Q986
+    driving_side: right
+    official_languages:
+      - qid: Q34124
+        name: Tigrinya
+        code: tir
+      - qid: Q13955
+        name: Arabic
+        code: ara
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q171503
+        name: nakfa
+        code: ERN
+    source: https://www.wikidata.org/wiki/Q986
+    revision: null
+  - entity_id: "732"
+    qid: Q6250
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q200192
+        name: Moroccan dirham
+        code: MAD
+      - qid: Q2094914
+        name: الدراهم المغربي
+        code: null
+    source: https://www.wikidata.org/wiki/Q6250
+    revision: null
+  - entity_id: "724"
+    qid: Q29
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q29
+    revision: null
+  - entity_id: "233"
+    qid: Q191
+    driving_side: right
+    official_languages:
+      - qid: Q9072
+        name: Estonian
+        code: est
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q191
+    revision: null
+  - entity_id: "231"
+    qid: Q115
+    driving_side: right
+    official_languages:
+      - qid: Q28244
+        name: Amharic
+        code: amh
+    currencies:
+      - qid: Q206243
+        name: bir
+        code: ETB
+    source: https://www.wikidata.org/wiki/Q115
+    revision: null
+  - entity_id: "246"
+    qid: Q33
+    driving_side: right
+    official_languages:
+      - qid: Q1412
+        name: Finnish
+        code: fin
+      - qid: Q9027
+        name: Swedish
+        code: swe
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q33
+    revision: null
+  - entity_id: "242"
+    qid: Q712
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q33295
+        name: Fijian
+        code: fij
+      - qid: Q46728
+        name: Fiji Hindi
+        code: hif
+    currencies:
+      - qid: Q4592
+        name: Fijian dollar
+        code: FJD
+    source: https://www.wikidata.org/wiki/Q712
+    revision: null
+  - entity_id: "238"
+    qid: Q9648
+    driving_side: left
+    official_languages:
+      - qid: Q7979
+        name: British English
+        code: null
+    currencies:
+      - qid: Q330044
+        name: Falkland Islands pound
+        code: FKP
+    source: https://www.wikidata.org/wiki/Q9648
+    revision: null
+  - entity_id: "250"
+    qid: Q142
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+      - qid: Q214393
+        name: CFP Franc
+        code: XPF
+    source: https://www.wikidata.org/wiki/Q142
+    revision: null
+  - entity_id: "234"
+    qid: Q4628
+    driving_side: right
+    official_languages:
+      - qid: Q25258
+        name: Faroese
+        code: fao
+      - qid: Q9035
+        name: Danish
+        code: dan
+    currencies:
+      - qid: Q191068
+        name: Faroese króna
+        code: null
+    source: https://www.wikidata.org/wiki/Q4628
+    revision: null
+  - entity_id: "583"
+    qid: Q702
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q702
+    revision: null
+  - entity_id: "266"
+    qid: Q1000
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q847739
+        name: Central African CFA franc
+        code: XAF
+    source: https://www.wikidata.org/wiki/Q1000
+    revision: null
+  - entity_id: "826"
+    qid: Q145
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q9314
+        name: Scottish Gaelic
+        code: gla
+      - qid: Q14549
+        name: Scots
+        code: sco
+      - qid: Q25289
+        name: Cornish
+        code: cor
+      - qid: Q9142
+        name: Irish
+        code: gle
+      - qid: Q201966
+        name: Ulster Scots
+        code: null
+      - qid: Q33000
+        name: British Sign Language
+        code: bfi
+    currencies:
+      - qid: Q25224
+        name: pound sterling
+        code: GBP
+    source: https://www.wikidata.org/wiki/Q145
+    revision: null
+  - entity_id: "268"
+    qid: Q230
+    driving_side: right
+    official_languages:
+      - qid: Q8108
+        name: Georgian
+        code: kat
+    currencies:
+      - qid: Q4608
+        name: Georgian lari
+        code: GEL
+    source: https://www.wikidata.org/wiki/Q230
+    revision: null
+  - entity_id: "831"
+    qid: Q25230
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q25224
+        name: pound sterling
+        code: GBP
+      - qid: Q255792
+        name: Guernsey pound
+        code: null
+    source: https://www.wikidata.org/wiki/Q25230
+    revision: null
+  - entity_id: "288"
+    qid: Q117
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q183530
+        name: Ghana cedi
+        code: GHS
+      - qid: Q134397947
+        name: Ghana Pesewa
+        code: null
+    source: https://www.wikidata.org/wiki/Q117
+    revision: null
+  - entity_id: "324"
+    qid: Q1006
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q1339026
+        name: languages of Guinea
+        code: null
+    currencies:
+      - qid: Q213311
+        name: Guinean franc
+        code: GNF
+    source: https://www.wikidata.org/wiki/Q1006
+    revision: null
+  - entity_id: "270"
+    qid: Q1005
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q202885
+        name: dalasi
+        code: GMD
+    source: https://www.wikidata.org/wiki/Q1005
+    revision: null
+  - entity_id: "624"
+    qid: Q1007
+    driving_side: right
+    official_languages:
+      - qid: Q5146
+        name: Portuguese
+        code: por
+    currencies:
+      - qid: Q861690
+        name: West African CFA franc
+        code: XOF
+    source: https://www.wikidata.org/wiki/Q1007
+    revision: null
+  - entity_id: "226"
+    qid: Q983
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q5146
+        name: Portuguese
+        code: por
+    currencies:
+      - qid: Q847739
+        name: Central African CFA franc
+        code: XAF
+    source: https://www.wikidata.org/wiki/Q983
+    revision: null
+  - entity_id: "300"
+    qid: Q41
+    driving_side: right
+    official_languages:
+      - qid: Q9129
+        name: Greek
+        code: null
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q41
+    revision: null
+  - entity_id: "308"
+    qid: Q769
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q4252500
+        name: Grenadian Creole English
+        code: gcl
+    currencies:
+      - qid: Q26365
+        name: Eastern Caribbean dollar
+        code: XCD
+    source: https://www.wikidata.org/wiki/Q769
+    revision: null
+  - entity_id: "304"
+    qid: Q223
+    driving_side: right
+    official_languages:
+      - qid: Q25355
+        name: Greenlandic
+        code: kal
+    currencies:
+      - qid: Q25417
+        name: Danish krone
+        code: DKK
+    source: https://www.wikidata.org/wiki/Q223
+    revision: null
+  - entity_id: "320"
+    qid: Q774
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q207396
+        name: quetzal
+        code: GTQ
+    source: https://www.wikidata.org/wiki/Q774
+    revision: null
+  - entity_id: "316"
+    qid: Q16635
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q33262
+        name: Chamorro
+        code: cha
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q16635
+    revision: null
+  - entity_id: "328"
+    qid: Q734
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q213005
+        name: Guyanese dollar
+        code: GYD
+    source: https://www.wikidata.org/wiki/Q734
+    revision: null
+  - entity_id: "344"
+    qid: Q8646
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q727694
+        name: Standard Chinese
+        code: cmn
+      - qid: Q7850
+        name: Chinese
+        code: zho
+    currencies:
+      - qid: Q31015
+        name: Hong Kong dollar
+        code: HKD
+    source: https://www.wikidata.org/wiki/Q8646
+    revision: null
+  - entity_id: "340"
+    qid: Q783
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q4719
+        name: Honduran lempira
+        code: HNL
+    source: https://www.wikidata.org/wiki/Q783
+    revision: null
+  - entity_id: "191"
+    qid: Q224
+    driving_side: right
+    official_languages:
+      - qid: Q6654
+        name: Croatian
+        code: hrv
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q224
+    revision: null
+  - entity_id: "332"
+    qid: Q790
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q33491
+        name: Haitian Creole
+        code: hat
+    currencies:
+      - qid: Q203955
+        name: gourde
+        code: HTG
+    source: https://www.wikidata.org/wiki/Q790
+    revision: null
+  - entity_id: "348"
+    qid: Q28
+    driving_side: right
+    official_languages:
+      - qid: Q9067
+        name: Hungarian
+        code: hun
+    currencies:
+      - qid: Q47190
+        name: forint
+        code: HUF
+    source: https://www.wikidata.org/wiki/Q28
+    revision: null
+  - entity_id: "360"
+    qid: Q252
+    driving_side: left
+    official_languages:
+      - qid: Q9240
+        name: Indonesian
+        code: ind
+    currencies:
+      - qid: Q41588
+        name: rupiah
+        code: IDR
+    source: https://www.wikidata.org/wiki/Q252
+    revision: null
+  - entity_id: "833"
+    qid: Q9676
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q12175
+        name: Manx
+        code: glv
+    currencies:
+      - qid: Q25224
+        name: pound sterling
+        code: GBP
+      - qid: Q27614
+        name: Manx pound
+        code: null
+    source: https://www.wikidata.org/wiki/Q9676
+    revision: null
+  - entity_id: "356"
+    qid: Q668
+    driving_side: left
+    official_languages:
+      - qid: Q1568
+        name: Hindi
+        code: hin
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q80524
+        name: Indian rupee
+        code: INR
+    source: https://www.wikidata.org/wiki/Q668
+    revision: null
+  - entity_id: "086"
+    qid: Q43448
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+      - qid: Q25224
+        name: pound sterling
+        code: GBP
+    source: https://www.wikidata.org/wiki/Q43448
+    revision: null
+  - entity_id: "372"
+    qid: Q27
+    driving_side: left
+    official_languages:
+      - qid: Q9142
+        name: Irish
+        code: gle
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+      - qid: Q274474
+        name: Irish euro coin
+        code: null
+    source: https://www.wikidata.org/wiki/Q27
+    revision: null
+  - entity_id: "364"
+    qid: Q794
+    driving_side: right
+    official_languages:
+      - qid: Q9168
+        name: Persian
+        code: fas
+    currencies:
+      - qid: Q188608
+        name: Iranian rial
+        code: IRR
+    source: https://www.wikidata.org/wiki/Q794
+    revision: null
+  - entity_id: "368"
+    qid: Q796
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+      - qid: Q36368
+        name: Kurdish language
+        code: kur
+    currencies:
+      - qid: Q193094
+        name: Iraqi dinar
+        code: IQD
+    source: https://www.wikidata.org/wiki/Q796
+    revision: null
+  - entity_id: "352"
+    qid: Q189
+    driving_side: right
+    official_languages:
+      - qid: Q294
+        name: Icelandic
+        code: isl
+    currencies:
+      - qid: Q131473
+        name: Icelandic króna
+        code: ISK
+    source: https://www.wikidata.org/wiki/Q189
+    revision: null
+  - entity_id: "376"
+    qid: Q801
+    driving_side: right
+    official_languages:
+      - qid: Q9288
+        name: Hebrew
+        code: heb
+    currencies:
+      - qid: Q131309
+        name: new shekel
+        code: ILS
+    source: https://www.wikidata.org/wiki/Q801
+    revision: null
+  - entity_id: "380"
+    qid: Q38
+    driving_side: right
+    official_languages:
+      - qid: Q652
+        name: Italian
+        code: ita
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q38
+    revision: null
+  - entity_id: "388"
+    qid: Q766
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q35939
+        name: Jamaican Patois
+        code: jam
+    currencies:
+      - qid: Q209792
+        name: Jamaican dollar
+        code: JMD
+    source: https://www.wikidata.org/wiki/Q766
+    revision: null
+  - entity_id: "832"
+    qid: Q785
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q2047043
+        name: Jersey Legal French
+        code: null
+      - qid: Q56430
+        name: Jèrriais
+        code: null
+    currencies:
+      - qid: Q270744
+        name: Jersey pound
+        code: null
+      - qid: Q25224
+        name: pound sterling
+        code: GBP
+    source: https://www.wikidata.org/wiki/Q785
+    revision: null
+  - entity_id: "400"
+    qid: Q810
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q203722
+        name: Jordanian dinar
+        code: JOD
+    source: https://www.wikidata.org/wiki/Q810
+    revision: null
+  - entity_id: "392"
+    qid: Q17
+    driving_side: left
+    official_languages:
+      - qid: Q5287
+        name: Japanese
+        code: jpn
+    currencies:
+      - qid: Q8146
+        name: yen
+        code: JPY
+    source: https://www.wikidata.org/wiki/Q17
+    revision: null
+  - entity_id: "398"
+    qid: Q232
+    driving_side: right
+    official_languages:
+      - qid: Q9252
+        name: Kazakh
+        code: kaz
+      - qid: Q7737
+        name: Russian
+        code: rus
+    currencies:
+      - qid: Q173751
+        name: Kazakhstani tenge
+        code: KZT
+    source: https://www.wikidata.org/wiki/Q232
+    revision: null
+  - entity_id: "404"
+    qid: Q114
+    driving_side: left
+    official_languages:
+      - qid: Q7838
+        name: Swahili
+        code: swa
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q202882
+        name: Kenyan shilling
+        code: KES
+    source: https://www.wikidata.org/wiki/Q114
+    revision: null
+  - entity_id: "417"
+    qid: Q813
+    driving_side: right
+    official_languages:
+      - qid: Q7737
+        name: Russian
+        code: rus
+      - qid: Q9255
+        name: Kyrgyz
+        code: kir
+    currencies:
+      - qid: Q35881
+        name: Kyrgyz som
+        code: KGS
+    source: https://www.wikidata.org/wiki/Q813
+    revision: null
+  - entity_id: "116"
+    qid: Q424
+    driving_side: right
+    official_languages:
+      - qid: Q9205
+        name: Khmer
+        code: khm
+    currencies:
+      - qid: Q204737
+        name: riel
+        code: KHR
+    source: https://www.wikidata.org/wiki/Q424
+    revision: null
+  - entity_id: "296"
+    qid: Q710
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q30898
+        name: Gilbertese
+        code: gil
+    currencies:
+      - qid: Q1049963
+        name: Kiribati dollar
+        code: null
+      - qid: Q259502
+        name: Australian dollar
+        code: AUD
+    source: https://www.wikidata.org/wiki/Q710
+    revision: null
+  - entity_id: "659"
+    qid: Q763
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q26365
+        name: Eastern Caribbean dollar
+        code: XCD
+    source: https://www.wikidata.org/wiki/Q763
+    revision: null
+  - entity_id: "410"
+    qid: Q884
+    driving_side: right
+    official_languages:
+      - qid: Q9176
+        name: Korean
+        code: kor
+      - qid: Q3073428
+        name: Korean Sign Language
+        code: kvk
+    currencies:
+      - qid: Q202040
+        name: won
+        code: KRW
+    source: https://www.wikidata.org/wiki/Q884
+    revision: null
+  - entity_id: "414"
+    qid: Q817
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q193098
+        name: Kuwaiti dinar
+        code: KWD
+    source: https://www.wikidata.org/wiki/Q817
+    revision: null
+  - entity_id: "418"
+    qid: Q819
+    driving_side: right
+    official_languages:
+      - qid: Q9211
+        name: Lao
+        code: lao
+    currencies:
+      - qid: Q200055
+        name: Lao kip
+        code: LAK
+    source: https://www.wikidata.org/wiki/Q819
+    revision: null
+  - entity_id: "422"
+    qid: Q822
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q201880
+        name: Lebanese pound
+        code: LBP
+    source: https://www.wikidata.org/wiki/Q822
+    revision: null
+  - entity_id: "430"
+    qid: Q1014
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q242988
+        name: Liberian dollar
+        code: LRD
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q1014
+    revision: null
+  - entity_id: "434"
+    qid: Q1016
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+      - qid: Q56467
+        name: Modern Standard Arabic
+        code: null
+    currencies:
+      - qid: Q190699
+        name: Libyan dinar
+        code: LYD
+    source: https://www.wikidata.org/wiki/Q1016
+    revision: null
+  - entity_id: "662"
+    qid: Q760
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q26365
+        name: Eastern Caribbean dollar
+        code: XCD
+    source: https://www.wikidata.org/wiki/Q760
+    revision: null
+  - entity_id: "438"
+    qid: Q347
+    driving_side: right
+    official_languages:
+      - qid: Q188
+        name: German
+        code: deu
+    currencies:
+      - qid: Q25344
+        name: Swiss franc
+        code: CHF
+    source: https://www.wikidata.org/wiki/Q347
+    revision: null
+  - entity_id: "144"
+    qid: Q854
+    driving_side: left
+    official_languages:
+      - qid: Q13267
+        name: Sinhala
+        code: sin
+      - qid: Q5885
+        name: Tamil
+        code: tam
+    currencies:
+      - qid: Q4596
+        name: Sri Lankan rupee
+        code: LKR
+    source: https://www.wikidata.org/wiki/Q854
+    revision: null
+  - entity_id: "426"
+    qid: Q1013
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q34340
+        name: Sesotho
+        code: sot
+    currencies:
+      - qid: Q208039
+        name: loti
+        code: LSL
+      - qid: Q181907
+        name: rand
+        code: ZAR
+    source: https://www.wikidata.org/wiki/Q1013
+    revision: null
+  - entity_id: "440"
+    qid: Q37
+    driving_side: right
+    official_languages:
+      - qid: Q9083
+        name: Lithuanian
+        code: lit
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+      - qid: Q1130620
+        name: Lithuanian talonas
+        code: null
+    source: https://www.wikidata.org/wiki/Q37
+    revision: null
+  - entity_id: "442"
+    qid: Q32
+    driving_side: right
+    official_languages:
+      - qid: Q9051
+        name: Luxembourgish
+        code: ltz
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q188
+        name: German
+        code: deu
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q32
+    revision: null
+  - entity_id: "428"
+    qid: Q211
+    driving_side: right
+    official_languages:
+      - qid: Q9078
+        name: Latvian
+        code: lav
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q211
+    revision: null
+  - entity_id: "663"
+    qid: Q126125
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q126125
+    revision: null
+  - entity_id: "504"
+    qid: Q1028
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+      - qid: Q7598268
+        name: Standard Moroccan Tamazight
+        code: zgh
+    currencies:
+      - qid: Q200192
+        name: Moroccan dirham
+        code: MAD
+    source: https://www.wikidata.org/wiki/Q1028
+    revision: null
+  - entity_id: "492"
+    qid: Q235
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q235
+    revision: null
+  - entity_id: "498"
+    qid: Q217
+    driving_side: right
+    official_languages:
+      - qid: Q7913
+        name: Romanian
+        code: ron
+    currencies:
+      - qid: Q181129
+        name: Moldovan leu
+        code: MDL
+    source: https://www.wikidata.org/wiki/Q217
+    revision: null
+  - entity_id: "450"
+    qid: Q1019
+    driving_side: right
+    official_languages:
+      - qid: Q7930
+        name: Malagasy
+        code: mlg
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q4584
+        name: ariary
+        code: MGA
+    source: https://www.wikidata.org/wiki/Q1019
+    revision: null
+  - entity_id: "462"
+    qid: Q826
+    driving_side: left
+    official_languages:
+      - qid: Q32656
+        name: Maldivian
+        code: div
+    currencies:
+      - qid: Q206600
+        name: Maldivian rufiyaa
+        code: MVR
+    source: https://www.wikidata.org/wiki/Q826
+    revision: null
+  - entity_id: "484"
+    qid: Q96
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+      - qid: Q13300
+        name: Nahuatl
+        code: null
+      - qid: Q13354
+        name: Yucatec Maya
+        code: yua
+    currencies:
+      - qid: Q4730
+        name: peso
+        code: MXN
+    source: https://www.wikidata.org/wiki/Q96
+    revision: null
+  - entity_id: "584"
+    qid: Q709
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q36280
+        name: Marshallese
+        code: mah
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+      - qid: Q96051466
+        name: SOV
+        code: null
+    source: https://www.wikidata.org/wiki/Q709
+    revision: null
+  - entity_id: "807"
+    qid: Q221
+    driving_side: right
+    official_languages:
+      - qid: Q9296
+        name: Macedonian
+        code: mkd
+      - qid: Q8748
+        name: Albanian
+        code: sqi
+    currencies:
+      - qid: Q177875
+        name: Macedonian denar
+        code: MKD
+    source: https://www.wikidata.org/wiki/Q221
+    revision: null
+  - entity_id: "466"
+    qid: Q912
+    driving_side: right
+    official_languages:
+      - qid: Q33243
+        name: Bambara
+        code: bam
+      - qid: Q12628055
+        name: Bobo
+        code: null
+      - qid: Q35021
+        name: Bozo
+        code: null
+      - qid: Q1234776
+        name: Dogon
+        code: null
+      - qid: Q33454
+        name: Fula
+        code: ful
+      - qid: Q56231
+        name: Hassaniya Arabic
+        code: mey
+      - qid: Q36905
+        name: Kassonke
+        code: kao
+      - qid: Q36186
+        name: Maninka
+        code: null
+      - qid: Q36187
+        name: Minyanka
+        code: myk
+      - qid: Q33795
+        name: Senufo
+        code: null
+      - qid: Q505198
+        name: Songhay
+        code: null
+      - qid: Q36660
+        name: Soninke
+        code: snk
+      - qid: Q4670066
+        name: Tamasheq
+        code: taq
+    currencies:
+      - qid: Q861690
+        name: West African CFA franc
+        code: XOF
+    source: https://www.wikidata.org/wiki/Q912
+    revision: null
+  - entity_id: "470"
+    qid: Q233
+    driving_side: left
+    official_languages:
+      - qid: Q9166
+        name: Maltese
+        code: mlt
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q233
+    revision: null
+  - entity_id: "104"
+    qid: Q836
+    driving_side: right
+    official_languages:
+      - qid: Q9228
+        name: Burmese
+        code: mya
+    currencies:
+      - qid: Q201875
+        name: kyat
+        code: MMK
+    source: https://www.wikidata.org/wiki/Q836
+    revision: null
+  - entity_id: "499"
+    qid: Q236
+    driving_side: right
+    official_languages:
+      - qid: Q8821
+        name: Montenegrin
+        code: cnr
+      - qid: Q9299
+        name: Serbian
+        code: srp
+      - qid: Q6654
+        name: Croatian
+        code: hrv
+      - qid: Q9303
+        name: Bosnian
+        code: bos
+      - qid: Q8748
+        name: Albanian
+        code: sqi
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q236
+    revision: null
+  - entity_id: "496"
+    qid: Q711
+    driving_side: right
+    official_languages:
+      - qid: Q9246
+        name: Mongolian
+        code: mon
+    currencies:
+      - qid: Q183435
+        name: Mongolian tögrög
+        code: MNT
+    source: https://www.wikidata.org/wiki/Q711
+    revision: null
+  - entity_id: "580"
+    qid: Q16644
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q33262
+        name: Chamorro
+        code: cha
+      - qid: Q28427
+        name: Carolinian
+        code: cal
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q16644
+    revision: null
+  - entity_id: "508"
+    qid: Q1029
+    driving_side: left
+    official_languages:
+      - qid: Q5146
+        name: Portuguese
+        code: por
+    currencies:
+      - qid: Q200753
+        name: Mozambican metical
+        code: MZN
+    source: https://www.wikidata.org/wiki/Q1029
+    revision: null
+  - entity_id: "478"
+    qid: Q1025
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q207024
+        name: Mauritanian ouguiya
+        code: MRU
+    source: https://www.wikidata.org/wiki/Q1025
+    revision: null
+  - entity_id: "500"
+    qid: Q13353
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q26365
+        name: Eastern Caribbean dollar
+        code: XCD
+    source: https://www.wikidata.org/wiki/Q13353
+    revision: null
+  - entity_id: "480"
+    qid: Q1027
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q212967
+        name: Mauritian rupee
+        code: MUR
+    source: https://www.wikidata.org/wiki/Q1027
+    revision: null
+  - entity_id: "454"
+    qid: Q1020
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q33273
+        name: Chewa
+        code: nya
+      - qid: Q34138
+        name: Tumbuka
+        code: tum
+    currencies:
+      - qid: Q211694
+        name: Malawian kwacha
+        code: MWK
+    source: https://www.wikidata.org/wiki/Q1020
+    revision: null
+  - entity_id: "458"
+    qid: Q833
+    driving_side: left
+    official_languages:
+      - qid: Q9237
+        name: Malay
+        code: msa
+    currencies:
+      - qid: Q163712
+        name: Malaysian ringgit
+        code: MYR
+    source: https://www.wikidata.org/wiki/Q833
+    revision: null
+  - entity_id: "516"
+    qid: Q1030
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q202462
+        name: Namibian dollar
+        code: NAD
+      - qid: Q181907
+        name: rand
+        code: ZAR
+    source: https://www.wikidata.org/wiki/Q1030
+    revision: null
+  - entity_id: "540"
+    qid: Q33788
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q214393
+        name: CFP Franc
+        code: XPF
+    source: https://www.wikidata.org/wiki/Q33788
+    revision: null
+  - entity_id: "562"
+    qid: Q1032
+    driving_side: right
+    official_languages:
+      - qid: Q56475
+        name: Hausa
+        code: hau
+    currencies:
+      - qid: Q861690
+        name: West African CFA franc
+        code: XOF
+    source: https://www.wikidata.org/wiki/Q1032
+    revision: null
+  - entity_id: "574"
+    qid: Q31057
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q33797
+        name: Norfuk
+        code: null
+    currencies:
+      - qid: Q259502
+        name: Australian dollar
+        code: AUD
+    source: https://www.wikidata.org/wiki/Q31057
+    revision: null
+  - entity_id: "566"
+    qid: Q1033
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q203567
+        name: naira
+        code: NGN
+    source: https://www.wikidata.org/wiki/Q1033
+    revision: null
+  - entity_id: "558"
+    qid: Q811
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q207312
+        name: Nicaraguan córdoba
+        code: NIO
+    source: https://www.wikidata.org/wiki/Q811
+    revision: null
+  - entity_id: "570"
+    qid: Q34020
+    driving_side: left
+    official_languages:
+      - qid: Q33790
+        name: Niuean
+        code: niu
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q1472704
+        name: New Zealand dollar
+        code: NZD
+      - qid: Q4165057
+        name: Niue dollar
+        code: null
+    source: https://www.wikidata.org/wiki/Q34020
+    revision: null
+  - entity_id: "528"
+    qid: Q29999
+    driving_side: right
+    official_languages:
+      - qid: Q7411
+        name: Dutch
+        code: nld
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+      - qid: Q232270
+        name: Aruban florin
+        code: AWG
+      - qid: Q737779
+        name: Caribbean guilder
+        code: XCG
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q29999
+    revision: null
+  - entity_id: "578"
+    qid: Q20
+    driving_side: right
+    official_languages:
+      - qid: Q25167
+        name: Bokmål
+        code: nob
+      - qid: Q56463
+        name: Sámi
+        code: null
+      - qid: Q25164
+        name: Nynorsk
+        code: nno
+      - qid: Q9043
+        name: Norwegian
+        code: nor
+    currencies:
+      - qid: Q132643
+        name: Norwegian krone
+        code: NOK
+    source: https://www.wikidata.org/wiki/Q20
+    revision: null
+  - entity_id: "524"
+    qid: Q837
+    driving_side: left
+    official_languages:
+      - qid: Q33823
+        name: Nepali
+        code: nep
+    currencies:
+      - qid: Q202895
+        name: Nepalese rupee
+        code: NPR
+    source: https://www.wikidata.org/wiki/Q837
+    revision: null
+  - entity_id: "520"
+    qid: Q697
+    driving_side: left
+    official_languages:
+      - qid: Q13307
+        name: Nauruan
+        code: nau
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q259502
+        name: Australian dollar
+        code: AUD
+    source: https://www.wikidata.org/wiki/Q697
+    revision: null
+  - entity_id: "554"
+    qid: Q664
+    driving_side: left
+    official_languages:
+      - qid: Q36451
+        name: Māori
+        code: mri
+      - qid: Q36239
+        name: New Zealand Sign Language
+        code: nzs
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q1472704
+        name: New Zealand dollar
+        code: NZD
+    source: https://www.wikidata.org/wiki/Q664
+    revision: null
+  - entity_id: "512"
+    qid: Q842
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q272290
+        name: Omani rial
+        code: OMR
+    source: https://www.wikidata.org/wiki/Q842
+    revision: null
+  - entity_id: "586"
+    qid: Q843
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q1617
+        name: Urdu
+        code: urd
+    currencies:
+      - qid: Q188289
+        name: Pakistani rupee
+        code: PKR
+    source: https://www.wikidata.org/wiki/Q843
+    revision: null
+  - entity_id: "591"
+    qid: Q804
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q210472
+        name: Panamanian balboa
+        code: PAB
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q804
+    revision: null
+  - entity_id: "612"
+    qid: Q35672
+    driving_side: left
+    official_languages:
+      - qid: Q36554
+        name: Pitkern
+        code: pih
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q1472704
+        name: New Zealand dollar
+        code: NZD
+      - qid: Q4165058
+        name: Pitcairn Islands dollar
+        code: null
+    source: https://www.wikidata.org/wiki/Q35672
+    revision: null
+  - entity_id: "604"
+    qid: Q419
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+      - qid: Q4627
+        name: Aymara
+        code: aym
+      - qid: Q5218
+        name: Quechua
+        code: que
+    currencies:
+      - qid: Q204656
+        name: Nuevo sol
+        code: PEN
+    source: https://www.wikidata.org/wiki/Q419
+    revision: null
+  - entity_id: "608"
+    qid: Q928
+    driving_side: right
+    official_languages:
+      - qid: Q33298
+        name: Filipino
+        code: fil
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q2530387
+        name: Taglish
+        code: null
+    currencies:
+      - qid: Q17193
+        name: Philippine peso
+        code: PHP
+    source: https://www.wikidata.org/wiki/Q928
+    revision: null
+  - entity_id: "585"
+    qid: Q695
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q33776
+        name: Palauan
+        code: pau
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q695
+    revision: null
+  - entity_id: "598"
+    qid: Q691
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q34159
+        name: Tok Pisin
+        code: tpi
+      - qid: Q33617
+        name: Hiri Motu
+        code: hmo
+      - qid: Q25044405
+        name: Papua New Guinean Sign Language
+        code: pgz
+    currencies:
+      - qid: Q200759
+        name: kina
+        code: PGK
+    source: https://www.wikidata.org/wiki/Q691
+    revision: null
+  - entity_id: "616"
+    qid: Q36
+    driving_side: right
+    official_languages:
+      - qid: Q809
+        name: Polish
+        code: pol
+      - qid: Q9091
+        name: Belarusian
+        code: bel
+      - qid: Q30319
+        name: Silesian
+        code: szl
+      - qid: Q33690
+        name: Kashubian
+        code: csb
+    currencies:
+      - qid: Q123213
+        name: złoty
+        code: PLN
+    source: https://www.wikidata.org/wiki/Q36
+    revision: null
+  - entity_id: "630"
+    qid: Q1183
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q1183
+    revision: null
+  - entity_id: "408"
+    qid: Q423
+    driving_side: right
+    official_languages:
+      - qid: Q18784
+        name: North Korean standard language
+        code: null
+      - qid: Q9176
+        name: Korean
+        code: kor
+    currencies:
+      - qid: Q106720
+        name: North Korean won
+        code: KPW
+    source: https://www.wikidata.org/wiki/Q423
+    revision: null
+  - entity_id: "620"
+    qid: Q45
+    driving_side: right
+    official_languages:
+      - qid: Q5146
+        name: Portuguese
+        code: por
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q45
+    revision: null
+  - entity_id: "600"
+    qid: Q733
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+      - qid: Q35876
+        name: Guarani
+        code: grn
+    currencies:
+      - qid: Q207514
+        name: Paraguayan guaraní
+        code: PYG
+    source: https://www.wikidata.org/wiki/Q733
+    revision: null
+  - entity_id: "275"
+    qid: Q219060
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q203722
+        name: Jordanian dinar
+        code: JOD
+      - qid: Q131309
+        name: new shekel
+        code: ILS
+      - qid: Q199462
+        name: Egyptian pound
+        code: EGP
+    source: https://www.wikidata.org/wiki/Q219060
+    revision: null
+  - entity_id: "258"
+    qid: Q30971
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q214393
+        name: CFP Franc
+        code: XPF
+    source: https://www.wikidata.org/wiki/Q30971
+    revision: null
+  - entity_id: "634"
+    qid: Q846
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q206386
+        name: Qatari riyal
+        code: QAR
+    source: https://www.wikidata.org/wiki/Q846
+    revision: null
+  - entity_id: "642"
+    qid: Q218
+    driving_side: right
+    official_languages:
+      - qid: Q7913
+        name: Romanian
+        code: ron
+    currencies:
+      - qid: Q131645
+        name: Romanian leu
+        code: RON
+    source: https://www.wikidata.org/wiki/Q218
+    revision: null
+  - entity_id: "643"
+    qid: Q159
+    driving_side: right
+    official_languages:
+      - qid: Q7737
+        name: Russian
+        code: rus
+    currencies:
+      - qid: Q41044
+        name: Russian ruble
+        code: RUB
+    source: https://www.wikidata.org/wiki/Q159
+    revision: null
+  - entity_id: "646"
+    qid: Q1037
+    driving_side: right
+    official_languages:
+      - qid: Q33573
+        name: Kinyarwanda
+        code: kin
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q7838
+        name: Swahili
+        code: swa
+    currencies:
+      - qid: Q4741
+        name: Rwandan franc
+        code: RWF
+    source: https://www.wikidata.org/wiki/Q1037
+    revision: null
+  - entity_id: "682"
+    qid: Q851
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q199857
+        name: Saudi riyal
+        code: SAR
+    source: https://www.wikidata.org/wiki/Q851
+    revision: null
+  - entity_id: "729"
+    qid: Q1049
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q271206
+        name: Sudanese pound
+        code: SDG
+    source: https://www.wikidata.org/wiki/Q1049
+    revision: null
+  - entity_id: "686"
+    qid: Q1041
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q34257
+        name: Wolof
+        code: wol
+      - qid: Q35095
+        name: Badyara
+        code: pbp
+      - qid: Q35006
+        name: Balanta
+        code: null
+    currencies:
+      - qid: Q861690
+        name: West African CFA franc
+        code: XOF
+    source: https://www.wikidata.org/wiki/Q1041
+    revision: null
+  - entity_id: "702"
+    qid: Q334
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q9237
+        name: Malay
+        code: msa
+      - qid: Q727694
+        name: Standard Chinese
+        code: cmn
+      - qid: Q5885
+        name: Tamil
+        code: tam
+    currencies:
+      - qid: Q190951
+        name: Singapore dollar
+        code: SGD
+    source: https://www.wikidata.org/wiki/Q334
+    revision: null
+  - entity_id: "090"
+    qid: Q685
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4597
+        name: Solomon Islands dollar
+        code: SBD
+    source: https://www.wikidata.org/wiki/Q685
+    revision: null
+  - entity_id: "694"
+    qid: Q1044
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q35744
+        name: Krio
+        code: kri
+    currencies:
+      - qid: Q4587
+        name: leone
+        code: SLE
+    source: https://www.wikidata.org/wiki/Q1044
+    revision: null
+  - entity_id: "222"
+    qid: Q792
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+      - qid: Q131723
+        name: Bitcoin
+        code: null
+    source: https://www.wikidata.org/wiki/Q792
+    revision: null
+  - entity_id: "674"
+    qid: Q238
+    driving_side: right
+    official_languages:
+      - qid: Q652
+        name: Italian
+        code: ita
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q238
+    revision: null
+  - entity_id: "706"
+    qid: Q1045
+    driving_side: right
+    official_languages:
+      - qid: Q13275
+        name: Somali
+        code: som
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q4603
+        name: Somali shilling
+        code: SOS
+    source: https://www.wikidata.org/wiki/Q1045
+    revision: null
+  - entity_id: "666"
+    qid: Q34617
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q34617
+    revision: null
+  - entity_id: "688"
+    qid: Q403
+    driving_side: right
+    official_languages:
+      - qid: Q9299
+        name: Serbian
+        code: srp
+    currencies:
+      - qid: Q172524
+        name: Serbian dinar
+        code: RSD
+    source: https://www.wikidata.org/wiki/Q403
+    revision: null
+  - entity_id: "728"
+    qid: Q958
+    driving_side: right
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q244366
+        name: South Sudanese pound
+        code: SSP
+    source: https://www.wikidata.org/wiki/Q958
+    revision: null
+  - entity_id: "678"
+    qid: Q1039
+    driving_side: right
+    official_languages:
+      - qid: Q5146
+        name: Portuguese
+        code: por
+    currencies:
+      - qid: Q193712
+        name: São Tomé and Príncipe dobra
+        code: STN
+    source: https://www.wikidata.org/wiki/Q1039
+    revision: null
+  - entity_id: "740"
+    qid: Q730
+    driving_side: left
+    official_languages:
+      - qid: Q7411
+        name: Dutch
+        code: nld
+    currencies:
+      - qid: Q202036
+        name: Surinamese dollar
+        code: SRD
+    source: https://www.wikidata.org/wiki/Q730
+    revision: null
+  - entity_id: "703"
+    qid: Q214
+    driving_side: right
+    official_languages:
+      - qid: Q9058
+        name: Slovak
+        code: slk
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q214
+    revision: null
+  - entity_id: "705"
+    qid: Q215
+    driving_side: right
+    official_languages:
+      - qid: Q9063
+        name: Slovene
+        code: slv
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q215
+    revision: null
+  - entity_id: "752"
+    qid: Q34
+    driving_side: right
+    official_languages:
+      - qid: Q9027
+        name: Swedish
+        code: swe
+      - qid: Q56463
+        name: Sámi
+        code: null
+      - qid: Q1412
+        name: Finnish
+        code: fin
+      - qid: Q13357
+        name: Meänkieli
+        code: fit
+      - qid: Q13201
+        name: Romani
+        code: rom
+      - qid: Q8641
+        name: Yiddish
+        code: yid
+    currencies:
+      - qid: Q122922
+        name: Swedish krona
+        code: SEK
+    source: https://www.wikidata.org/wiki/Q34
+    revision: null
+  - entity_id: "748"
+    qid: Q1050
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q34014
+        name: Swazi
+        code: ssw
+    currencies:
+      - qid: Q4823
+        name: lilangeni
+        code: SZL
+    source: https://www.wikidata.org/wiki/Q1050
+    revision: null
+  - entity_id: "534"
+    qid: Q26273
+    driving_side: right
+    official_languages:
+      - qid: Q7411
+        name: Dutch
+        code: nld
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q737779
+        name: Caribbean guilder
+        code: XCG
+    source: https://www.wikidata.org/wiki/Q26273
+    revision: null
+  - entity_id: "690"
+    qid: Q1042
+    driving_side: left
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q34015
+        name: Seychellois Creole
+        code: crs
+    currencies:
+      - qid: Q4595
+        name: Seychellois rupee
+        code: SCR
+    source: https://www.wikidata.org/wiki/Q1042
+    revision: null
+  - entity_id: "760"
+    qid: Q858
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q240468
+        name: Syrian pound
+        code: SYP
+    source: https://www.wikidata.org/wiki/Q858
+    revision: null
+  - entity_id: "796"
+    qid: Q18221
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q18221
+    revision: null
+  - entity_id: "148"
+    qid: Q657
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q847739
+        name: Central African CFA franc
+        code: XAF
+    source: https://www.wikidata.org/wiki/Q657
+    revision: null
+  - entity_id: "768"
+    qid: Q945
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+    currencies:
+      - qid: Q861690
+        name: West African CFA franc
+        code: XOF
+    source: https://www.wikidata.org/wiki/Q945
+    revision: null
+  - entity_id: "764"
+    qid: Q869
+    driving_side: left
+    official_languages:
+      - qid: Q9217
+        name: Thai
+        code: tha
+    currencies:
+      - qid: Q177882
+        name: baht
+        code: THB
+    source: https://www.wikidata.org/wiki/Q869
+    revision: null
+  - entity_id: "762"
+    qid: Q863
+    driving_side: right
+    official_languages:
+      - qid: Q9260
+        name: Tajik
+        code: tgk
+      - qid: Q7737
+        name: Russian
+        code: rus
+    currencies:
+      - qid: Q199886
+        name: Tajikistani somoni
+        code: TJS
+    source: https://www.wikidata.org/wiki/Q863
+    revision: null
+  - entity_id: "795"
+    qid: Q874
+    driving_side: right
+    official_languages:
+      - qid: Q9267
+        name: Turkmen
+        code: tuk
+    currencies:
+      - qid: Q486637
+        name: Turkmenistan new manat
+        code: TMT
+    source: https://www.wikidata.org/wiki/Q874
+    revision: null
+  - entity_id: "626"
+    qid: Q574
+    driving_side: left
+    official_languages:
+      - qid: Q5146
+        name: Portuguese
+        code: por
+      - qid: Q34125
+        name: Tetum
+        code: tet
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+      - qid: Q572213
+        name: East Timor centavo coins
+        code: null
+    source: https://www.wikidata.org/wiki/Q574
+    revision: null
+  - entity_id: "776"
+    qid: Q678
+    driving_side: left
+    official_languages:
+      - qid: Q34094
+        name: Tongan
+        code: ton
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4613
+        name: Tongan paʻanga
+        code: TOP
+    source: https://www.wikidata.org/wiki/Q678
+    revision: null
+  - entity_id: "780"
+    qid: Q754
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q242890
+        name: Trinidad and Tobago dollar
+        code: TTD
+    source: https://www.wikidata.org/wiki/Q754
+    revision: null
+  - entity_id: "788"
+    qid: Q948
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q4602
+        name: Tunisian dinar
+        code: TND
+    source: https://www.wikidata.org/wiki/Q948
+    revision: null
+  - entity_id: "792"
+    qid: Q43
+    driving_side: right
+    official_languages:
+      - qid: Q256
+        name: Turkish
+        code: tur
+    currencies:
+      - qid: Q172872
+        name: Turkish lira
+        code: TRY
+    source: https://www.wikidata.org/wiki/Q43
+    revision: null
+  - entity_id: "158"
+    qid: Q865
+    driving_side: right
+    official_languages:
+      - qid: Q262828
+        name: Standard Taiwanese Mandarin
+        code: null
+      - qid: Q2391532
+        name: Taiwanese Hakka
+        code: null
+      - qid: Q36778
+        name: Taiwanese Hokkien
+        code: null
+      - qid: Q35132
+        name: Amis
+        code: ami
+      - qid: Q715755
+        name: Paiwan
+        code: pwn
+      - qid: Q56278342
+        name: Kinmen dialect
+        code: null
+      - qid: Q61055662
+        name: Wuqiu dialect
+        code: null
+      - qid: Q19599280
+        name: Matsu dialect
+        code: null
+      - qid: Q34019
+        name: Taiwanese Sign Language
+        code: tss
+      - qid: Q716695
+        name: Saisiyat
+        code: xsy
+      - qid: Q716690
+        name: Puyuma
+        code: pyu
+      - qid: Q715766
+        name: Atayal
+        code: tay
+      - qid: Q716681
+        name: Tsou
+        code: tsu
+      - qid: Q56505
+        name: Bunun
+        code: bnn
+      - qid: Q49232
+        name: Rukai
+        code: dru
+      - qid: Q11071864
+        name: Truku
+        code: null
+      - qid: Q716686
+        name: Seediq
+        code: trv
+      - qid: Q718269
+        name: Sakizaya
+        code: szy
+      - qid: Q715760
+        name: Yami
+        code: tao
+      - qid: Q716627
+        name: Kavalan
+        code: ckv
+      - qid: Q172244
+        name: Kanakanavu
+        code: xnb
+      - qid: Q716599
+        name: Saaroa
+        code: sxr
+    currencies:
+      - qid: Q208526
+        name: New Taiwan dollar
+        code: TWD
+    source: https://www.wikidata.org/wiki/Q865
+    revision: null
+  - entity_id: "834"
+    qid: Q924
+    driving_side: left
+    official_languages:
+      - qid: Q7838
+        name: Swahili
+        code: swa
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4589
+        name: Tanzanian shilling
+        code: TZS
+    source: https://www.wikidata.org/wiki/Q924
+    revision: null
+  - entity_id: "800"
+    qid: Q1036
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q7838
+        name: Swahili
+        code: swa
+    currencies:
+      - qid: Q4598
+        name: Ugandan shilling
+        code: UGX
+    source: https://www.wikidata.org/wiki/Q1036
+    revision: null
+  - entity_id: "804"
+    qid: Q212
+    driving_side: right
+    official_languages:
+      - qid: Q8798
+        name: Ukrainian
+        code: ukr
+    currencies:
+      - qid: Q81893
+        name: hryvnia
+        code: UAH
+    source: https://www.wikidata.org/wiki/Q212
+    revision: null
+  - entity_id: "858"
+    qid: Q77
+    driving_side: right
+    official_languages: []
+    currencies:
+      - qid: Q209272
+        name: Uruguayan peso
+        code: UYU
+    source: https://www.wikidata.org/wiki/Q77
+    revision: null
+  - entity_id: "840"
+    qid: Q30
+    driving_side: right
+    official_languages: []
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q30
+    revision: null
+  - entity_id: "860"
+    qid: Q265
+    driving_side: right
+    official_languages:
+      - qid: Q9264
+        name: Uzbek
+        code: uzb
+    currencies:
+      - qid: Q487888
+        name: Uzbek som
+        code: UZS
+    source: https://www.wikidata.org/wiki/Q265
+    revision: null
+  - entity_id: "336"
+    qid: Q237
+    driving_side: right
+    official_languages:
+      - qid: Q652
+        name: Italian
+        code: ita
+      - qid: Q397
+        name: Latin
+        code: lat
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q237
+    revision: null
+  - entity_id: "670"
+    qid: Q757
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q26365
+        name: Eastern Caribbean dollar
+        code: XCD
+    source: https://www.wikidata.org/wiki/Q757
+    revision: null
+  - entity_id: "862"
+    qid: Q717
+    driving_side: right
+    official_languages:
+      - qid: Q1321
+        name: Spanish
+        code: spa
+      - qid: Q3322064
+        name: Venezuelan Sign Language
+        code: vsl
+    currencies:
+      - qid: Q56349362
+        name: sovereign bolivar
+        code: VES
+    source: https://www.wikidata.org/wiki/Q717
+    revision: null
+  - entity_id: "092"
+    qid: Q25305
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q25305
+    revision: null
+  - entity_id: "850"
+    qid: Q11703
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+    source: https://www.wikidata.org/wiki/Q11703
+    revision: null
+  - entity_id: "704"
+    qid: Q881
+    driving_side: right
+    official_languages:
+      - qid: Q9199
+        name: Vietnamese
+        code: vie
+    currencies:
+      - qid: Q192090
+        name: Vietnamese đồng
+        code: VND
+    source: https://www.wikidata.org/wiki/Q881
+    revision: null
+  - entity_id: "548"
+    qid: Q686
+    driving_side: right
+    official_languages:
+      - qid: Q35452
+        name: Bislama
+        code: bis
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q207523
+        name: Vanuatu vatus
+        code: VUV
+    source: https://www.wikidata.org/wiki/Q686
+    revision: null
+  - entity_id: "876"
+    qid: Q35555
+    driving_side: right
+    official_languages:
+      - qid: Q150
+        name: French
+        code: fra
+      - qid: Q35334
+        name: Futunan
+        code: fud
+      - qid: Q36979
+        name: Wallisian
+        code: wls
+    currencies:
+      - qid: Q214393
+        name: CFP Franc
+        code: XPF
+    source: https://www.wikidata.org/wiki/Q35555
+    revision: null
+  - entity_id: "882"
+    qid: Q683
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q34011
+        name: Samoan
+        code: smo
+    currencies:
+      - qid: Q4588
+        name: Samoan tālā
+        code: WST
+    source: https://www.wikidata.org/wiki/Q683
+    revision: null
+  - entity_id: "887"
+    qid: Q805
+    driving_side: right
+    official_languages:
+      - qid: Q13955
+        name: Arabic
+        code: ara
+    currencies:
+      - qid: Q240512
+        name: Yemeni rial
+        code: YER
+    source: https://www.wikidata.org/wiki/Q805
+    revision: null
+  - entity_id: "710"
+    qid: Q258
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q14196
+        name: Afrikaans
+        code: afr
+      - qid: Q36785
+        name: Southern Ndebele
+        code: nbl
+      - qid: Q33890
+        name: Northern Sotho
+        code: nso
+      - qid: Q34340
+        name: Sesotho
+        code: sot
+      - qid: Q34014
+        name: Swazi
+        code: ssw
+      - qid: Q34327
+        name: Tsonga
+        code: tso
+      - qid: Q34137
+        name: Tswana
+        code: tsn
+      - qid: Q32704
+        name: Venda
+        code: ven
+      - qid: Q13218
+        name: Xhosa
+        code: xho
+      - qid: Q10179
+        name: Zulu
+        code: zul
+      - qid: Q3322093
+        name: South African Sign Language
+        code: sfs
+    currencies:
+      - qid: Q181907
+        name: rand
+        code: ZAR
+    source: https://www.wikidata.org/wiki/Q258
+    revision: null
+  - entity_id: "894"
+    qid: Q953
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q73408
+        name: Zambian Kwacha
+        code: ZMW
+    source: https://www.wikidata.org/wiki/Q953
+    revision: null
+  - entity_id: "716"
+    qid: Q954
+    driving_side: left
+    official_languages:
+      - qid: Q1860
+        name: English
+        code: eng
+      - qid: Q34004
+        name: Shona
+        code: sna
+      - qid: Q35613
+        name: Northern Ndebele
+        code: nde
+      - qid: Q33273
+        name: Chewa
+        code: nya
+      - qid: Q8826802
+        name: Barwe
+        code: bwg
+      - qid: Q33672
+        name: Kalanga
+        code: kck
+      - qid: Q33614
+        name: Khoisan
+        code: null
+      - qid: Q13311
+        name: Ndau
+        code: ndc
+      - qid: Q34327
+        name: Tsonga
+        code: tso
+      - qid: Q8072097
+        name: Zimbabwe Sign Language
+        code: zib
+      - qid: Q34340
+        name: Sesotho
+        code: sot
+      - qid: Q34101
+        name: Tonga
+        code: toi
+      - qid: Q34137
+        name: Tswana
+        code: tsn
+      - qid: Q32704
+        name: Venda
+        code: ven
+      - qid: Q13218
+        name: Xhosa
+        code: xho
+      - qid: Q3553981
+        name: Nambya
+        code: nmq
+    currencies:
+      - qid: Q4917
+        name: United States dollar
+        code: USD
+      - qid: Q125352135
+        name: Zimbabwe ZiG
+        code: ZWG
+      - qid: Q25224
+        name: pound sterling
+        code: GBP
+      - qid: Q259502
+        name: Australian dollar
+        code: AUD
+      - qid: Q4916
+        name: euro
+        code: EUR
+      - qid: Q181907
+        name: rand
+        code: ZAR
+      - qid: Q8146
+        name: yen
+        code: JPY
+      - qid: Q39099
+        name: renminbi
+        code: CNY
+      - qid: Q80524
+        name: Indian rupee
+        code: INR
+      - qid: Q182803
+        name: Zimbabwean dollar
+        code: null
+    source: https://www.wikidata.org/wiki/Q954
+    revision: null
+  - entity_id: "383"
+    qid: Q1246
+    driving_side: right
+    official_languages:
+      - qid: Q8748
+        name: Albanian
+        code: sqi
+      - qid: Q9299
+        name: Serbian
+        code: srp
+    currencies:
+      - qid: Q4916
+        name: euro
+        code: EUR
+    source: https://www.wikidata.org/wiki/Q1246
+    revision: null
+  - entity_id: "798"
+    qid: Q672
+    driving_side: left
+    official_languages:
+      - qid: Q34055
+        name: Tuvaluan
+        code: tvl
+      - qid: Q1860
+        name: English
+        code: eng
+    currencies:
+      - qid: Q4406
+        name: Tuvaluan dollar
+        code: null
+      - qid: Q259502
+        name: Australian dollar
+        code: AUD
+    source: https://www.wikidata.org/wiki/Q672
+    revision: null

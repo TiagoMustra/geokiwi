@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "mledoze": {
+    "file": "mledoze-countries.json",
+    "url": "https://raw.githubusercontent.com/mledoze/countries/5d15c0ff8c87ef2f1f8e944093522d4b2de2dd5b/countries.json",
+    "commit": "5d15c0ff8c87ef2f1f8e944093522d4b2de2dd5b",
+    "sha256": "c48c0d479fc71799c8f5b1b1a6eee4a4a6a86f626c29b9db62b542bf1b8d8741",
+    "retrieved_at": "2026-11-18T12:53:28.693Z",
+    "license": "ODbL-1.0"
+  },
+  "driving": {
+    "file": "wikidata-driving.json",
+    "url": "https://query.wikidata.org/sparql",
+    "query": "SELECT ?item ?iso2 ?side ?statement WHERE {\n  { ?item wdt:P297 ?iso2. } UNION { BIND(wd:Q1246 AS ?item) BIND(\"XK\" AS ?iso2) }\n  ?item p:P1622 ?statement.\n  ?statement ps:P1622 ?side; wikibase:rank ?rank.\n  VALUES ?side { wd:Q13196750 wd:Q14565199 }\n  FILTER(?rank != wikibase:DeprecatedRank)\n  FILTER NOT EXISTS { ?statement pq:P582 ?end. FILTER(?end <= NOW()) }\n  FILTER NOT EXISTS { ?statement pq:P580 ?start. FILTER(?start > NOW()) }\n}",
+    "sha256": "a637548553d2d35eae363d847c0d08af1aee1665b01a920e7ff8ecd0d5091ae0",
+    "retrieved_at": "2026-11-18T12:53:28.693Z",
+    "property": "P1622",
+    "license": "CC0-1.0",
+    "curated": false
+  }
+}

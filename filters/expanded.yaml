@@ -1,0 +1,878 @@
+schema_version: 1
+themes:
+  organisations:
+    min_answers: 15
+  colonial-history:
+    min_answers: 15
+  driving:
+    min_answers: 15
+  languages:
+    min_answers: 15
+  currencies:
+    min_answers: 15
+  renamed:
+    min_answers: 15
+  enclave:
+    min_answers: 15
+  exclave:
+    min_answers: 15
+  microstates:
+    min_answers: 15
+  hemispheres-lines:
+    min_answers: 15
+  capitals:
+    min_answers: 15
+  city-population:
+    min_answers: 15
+  city-altitude:
+    min_answers: 15
+  city-coast:
+    min_answers: 15
+  city-largest:
+    min_answers: 15
+  territories:
+    min_answers: 15
+filters:
+  - id: member-cplp
+    theme_id: organisations
+    family: politics
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: organisations
+      value: cplp
+  - id: member-commonwealth
+    theme_id: organisations
+    family: politics
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: organisations
+      value: commonwealth
+  - id: member-nato
+    theme_id: organisations
+    family: politics
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: organisations
+      value: nato
+  - id: member-eu
+    theme_id: organisations
+    family: politics
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: organisations
+      value: eu
+  - id: member-schengen
+    theme_id: organisations
+    family: politics
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: organisations
+      value: schengen
+  - id: member-g20
+    theme_id: organisations
+    family: politics
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: organisations
+      value: g20
+  - id: member-opec
+    theme_id: organisations
+    family: politics
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: organisations
+      value: opec
+  - id: member-brics
+    theme_id: organisations
+    family: politics
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: organisations
+      value: brics
+  - id: member-arab-league
+    theme_id: organisations
+    family: politics
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: organisations
+      value: arab-league
+  - id: member-antarctic-treaty
+    theme_id: organisations
+    family: politics
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: organisations
+      value: antarctic-treaty
+  - id: member-former-ussr
+    theme_id: organisations
+    family: politics
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: organisations
+      value: former-ussr
+  - id: former-colony-prt
+    theme_id: colonial-history
+    family: history
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: former_colonies
+      key: PRT
+      value: true
+  - id: former-colony-esp
+    theme_id: colonial-history
+    family: history
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: former_colonies
+      key: ESP
+      value: true
+  - id: former-colony-gbr
+    theme_id: colonial-history
+    family: history
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: former_colonies
+      key: GBR
+      value: true
+  - id: former-colony-fra
+    theme_id: colonial-history
+    family: history
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: former_colonies
+      key: FRA
+      value: true
+  - id: driving-left
+    theme_id: driving
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: driving_side
+      value: left
+  - id: driving-right
+    theme_id: driving
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: driving_side
+      value: right
+  - id: official-language-q1860
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q1860
+  - id: official-language-q150
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q150
+  - id: official-language-q13955
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q13955
+  - id: official-language-q1321
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q1321
+  - id: official-language-q5146
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q5146
+  - id: official-language-q188
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q188
+  - id: official-language-q7737
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q7737
+  - id: official-language-q8748
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q8748
+  - id: official-language-q9299
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q9299
+  - id: official-language-q652
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q652
+  - id: official-language-q7838
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q7838
+  - id: official-language-q6654
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q6654
+  - id: official-language-q9237
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q9237
+  - id: official-language-q34340
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q34340
+  - id: official-language-q9267
+    theme_id: languages
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: official_languages
+      value: Q9267
+  - id: currency-q4916
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q4916
+  - id: currency-q4917
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q4917
+  - id: currency-q861690
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q861690
+  - id: currency-q26365
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q26365
+  - id: currency-q847739
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q847739
+  - id: currency-q259502
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q259502
+  - id: currency-q181907
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q181907
+  - id: currency-q25344
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q25344
+  - id: currency-q39099
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q39099
+  - id: currency-q199462
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q199462
+  - id: currency-q25224
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q25224
+  - id: currency-q80524
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q80524
+  - id: currency-q131309
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q131309
+  - id: currency-q203722
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q203722
+  - id: currency-q8146
+    theme_id: currencies
+    family: society
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: currency_qids
+      value: Q8146
+  - id: country-renamed
+    theme_id: renamed
+    family: history
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: renamed
+      value: true
+  - id: country-enclave
+    theme_id: enclave
+    family: history
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: enclave
+      value: true
+  - id: country-exclave
+    theme_id: exclave
+    family: history
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: exclave
+      value: true
+  - id: microstate-area-1000
+    theme_id: microstates
+    family: geography
+    answer_kind: country
+    enabled: false
+    definition:
+      type: area_km2
+      max: 1000
+      max_inclusive: false
+  - id: geo-north
+    theme_id: hemispheres-lines
+    family: geography
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      key: north
+      value: true
+  - id: geo-south
+    theme_id: hemispheres-lines
+    family: geography
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      key: south
+      value: true
+  - id: geo-east
+    theme_id: hemispheres-lines
+    family: geography
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      key: east
+      value: true
+  - id: geo-west
+    theme_id: hemispheres-lines
+    family: geography
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      key: west
+      value: true
+  - id: geo-equator
+    theme_id: hemispheres-lines
+    family: geography
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      key: equator
+      value: true
+  - id: geo-tropic-cancer
+    theme_id: hemispheres-lines
+    family: geography
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      key: tropic_cancer
+      value: true
+  - id: geo-tropic-capricorn
+    theme_id: hemispheres-lines
+    family: geography
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      key: tropic_capricorn
+      value: true
+  - id: geo-prime-meridian
+    theme_id: hemispheres-lines
+    family: geography
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: geography
+      key: prime_meridian
+      value: true
+  - id: city-capital-africa
+    theme_id: capitals
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_nonempty
+      attribute: capital_of
+      scope: &a1
+        region: africa
+  - id: city-million-africa
+    theme_id: city-population
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a1
+  - id: city-altitude-1000-africa
+    theme_id: city-altitude
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 1000
+      scope: *a1
+  - id: city-coast-20km-africa
+    theme_id: city-coast
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: coastal
+      value: true
+      scope: *a1
+  - id: city-largest-africa
+    theme_id: city-largest
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: largest_city
+      value: true
+      scope: *a1
+  - id: territory-driving-left-africa
+    theme_id: territories
+    family: geography
+    answer_kind: territory
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: driving_side
+      value: left
+      scope: *a1
+  - id: city-capital-asia
+    theme_id: capitals
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_nonempty
+      attribute: capital_of
+      scope: &a2
+        region: asia
+  - id: city-million-asia
+    theme_id: city-population
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a2
+  - id: city-altitude-1000-asia
+    theme_id: city-altitude
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 1000
+      scope: *a2
+  - id: city-coast-20km-asia
+    theme_id: city-coast
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: coastal
+      value: true
+      scope: *a2
+  - id: city-largest-asia
+    theme_id: city-largest
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: largest_city
+      value: true
+      scope: *a2
+  - id: territory-driving-left-asia
+    theme_id: territories
+    family: geography
+    answer_kind: territory
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: driving_side
+      value: left
+      scope: *a2
+  - id: city-capital-europa
+    theme_id: capitals
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_nonempty
+      attribute: capital_of
+      scope: &a3
+        region: europa
+  - id: city-million-europa
+    theme_id: city-population
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a3
+  - id: city-altitude-1000-europa
+    theme_id: city-altitude
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 1000
+      scope: *a3
+  - id: city-coast-20km-europa
+    theme_id: city-coast
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: coastal
+      value: true
+      scope: *a3
+  - id: city-largest-europa
+    theme_id: city-largest
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: largest_city
+      value: true
+      scope: *a3
+  - id: territory-driving-left-europa
+    theme_id: territories
+    family: geography
+    answer_kind: territory
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: driving_side
+      value: left
+      scope: *a3
+  - id: city-capital-americas
+    theme_id: capitals
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_nonempty
+      attribute: capital_of
+      scope: &a4
+        region: americas
+  - id: city-million-americas
+    theme_id: city-population
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a4
+  - id: city-altitude-1000-americas
+    theme_id: city-altitude
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 1000
+      scope: *a4
+  - id: city-coast-20km-americas
+    theme_id: city-coast
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: coastal
+      value: true
+      scope: *a4
+  - id: city-largest-americas
+    theme_id: city-largest
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: largest_city
+      value: true
+      scope: *a4
+  - id: territory-driving-left-americas
+    theme_id: territories
+    family: geography
+    answer_kind: territory
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: driving_side
+      value: left
+      scope: *a4
+  - id: city-capital-oceania
+    theme_id: capitals
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_nonempty
+      attribute: capital_of
+      scope: &a5
+        region: oceania
+  - id: city-million-oceania
+    theme_id: city-population
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: population
+      min: 1000000
+      scope: *a5
+  - id: city-altitude-1000-oceania
+    theme_id: city-altitude
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: altitude_m
+      min: 1000
+      scope: *a5
+  - id: city-coast-20km-oceania
+    theme_id: city-coast
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: coastal
+      value: true
+      scope: *a5
+  - id: city-largest-oceania
+    theme_id: city-largest
+    family: geography
+    answer_kind: city
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: largest_city
+      value: true
+      scope: *a5
+  - id: territory-driving-left-oceania
+    theme_id: territories
+    family: geography
+    answer_kind: territory
+    enabled: false
+    definition:
+      type: attribute_contains
+      attribute: driving_side
+      value: left
+      scope: *a5

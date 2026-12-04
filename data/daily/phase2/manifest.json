@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-18",
+  "sources": {
+    "ne_10m_populated_places_simple.geojson": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places_simple.geojson",
+      "retrieved_at": "2026-11-18T13:38:25.041Z",
+      "sha256": "4dda8e1c378cbcf4d48c9b11369261c07a36ab7d5df002c62176a2b4e579b6ef"
+    },
+    "ne_10m_populated_places.geojson": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places.geojson",
+      "retrieved_at": "2026-11-18T13:38:25.204Z",
+      "sha256": "d1c65f5ba30e6cf955386722572c975d1ac36321fad36527c2b3b4f92d9d8a52"
+    },
+    "ne_10m_admin_0_countries.geojson": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+      "retrieved_at": "2026-11-18T13:38:25.301Z",
+      "sha256": "d94311206c7786eee036d587d57d1648cde2f2faba8803a70fa45efc6b2d5527"
+    },
+    "ne_10m_coastline.geojson": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_coastline.geojson",
+      "retrieved_at": "2026-11-18T13:38:25.357Z",
+      "sha256": "d214c59efed272ca8449d252a5cf7219a928f0268e6a97f83b041ff3da6bc9fc"
+    },
+    "identities.json": {
+      "url": "https://query.wikidata.org/sparql",
+      "retrieved_at": "2026-11-18T13:38:25.364Z",
+      "sha256": "5a2d3b9fcea12ef0538dd380a8cd9cd667d97f1ceb17d3433949efd797be7e2a"
+    },
+    "country-wikidata.json": {
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities",
+      "retrieved_at": "2026-11-18T13:38:25.800Z",
+      "sha256": "086a550288e2c2e65767f2448ee05566dcc7950501bd6ac45615d4a3b136f1a8"
+    },
+    "city-wikidata.json": {
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities",
+      "retrieved_at": "2026-11-18T13:38:26.191Z",
+      "sha256": "7383036f876f7d55bd22bb03eff272d2322e9d82998571b865e57de0cf937dfe"
+    },
+    "dictionaries.json": {
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities",
+      "retrieved_at": "2026-11-18T14:02:20.394Z",
+      "sha256": "3b93c9b7d0f87d303d13f87661c1fbbffc069a7f386d6d94d2c62219eb7babcb"
+    }
+  }
+}

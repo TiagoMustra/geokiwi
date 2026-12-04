@@ -32,7 +32,7 @@ export default function ProximityMap({region='mundo',disabled=false,onPointClick
       map=new m.Map({container:host.current,style:'/maps/proximity-style.json',center:[0,20],zoom:1.5,minZoom:0,maxZoom:17,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,maxPitch:0,renderWorldCopies:true,clickTolerance:6,canvasContextAttributes:{antialias:true}});
       mapRef.current=map;map.touchZoomRotate.disableRotation();map.doubleClickZoom.disable();
       map.addControl(new m.AttributionControl({compact:true}),'bottom-right');
-      map.getCanvas().setAttribute('aria-label',en?'Physical map. Drag or use arrow keys to move; scroll to zoom. Enter places a pin at the centre.':'Mapa físico. Arrasta ou usa as setas para mover; scroll para ampliar. Enter coloca o pin no centro.');
+      map.getCanvas().setAttribute('aria-label',en?'Physical map. Drag or use arrow keys to move; scroll to zoom. Click to answer immediately; Enter answers at the centre.':'Mapa físico. Arrasta ou usa as setas para mover; scroll para ampliar. Clica para responder imediatamente; Enter responde no centro.');
       const submit=point=>{const current=propsRef.current;if(current.disabled)return;const coords=[wrapLongitude(point.lng),point.lat];current.onPointClick?.(coords,countryAtPoint(coords,selectableLand));};
       map.on('click',event=>{if(!event.originalEvent?.defaultPrevented)submit(event.lngLat);});
       map.getCanvas().addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();submit(map.getCenter());}});
@@ -55,7 +55,7 @@ export default function ProximityMap({region='mundo',disabled=false,onPointClick
   useEffect(()=>{if(ready)reset();},[region,ready,initialBounds]);
   useEffect(()=>{
     const map=mapRef.current;if(!map||!ready)return;
-    map.getCanvas().setAttribute('aria-label',en?'Physical map. Drag or use arrow keys to move; scroll to zoom. Enter places a pin at the centre.':'Mapa físico. Arrasta ou usa as setas para mover; scroll para ampliar. Enter coloca o pin no centro.');
+    map.getCanvas().setAttribute('aria-label',en?'Physical map. Drag or use arrow keys to move; scroll to zoom. Click to answer immediately; Enter answers at the centre.':'Mapa físico. Arrasta ou usa as setas para mover; scroll para ampliar. Clica para responder imediatamente; Enter responde no centro.');
     markers.current.forEach(marker=>marker.remove());markers.current=[];
     const m=library.current;
     for(const point of reviewPoints||[]){

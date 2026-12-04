@@ -1,0 +1,17 @@
+ImageGen
+
+explorer.png
+Use case: stylized-concept. Original 16-bit pixel art for the background image of a geography game card. Crisp square pixels, limited colors and subtle dithering. A compact landscape vignette for an exploration game. A narrow, winding river between pine forests leads towards layered rocky mountain peaks. Moonlit teal water, muted indigo ridges, a tiny warm highlight on the riverbank. Wide silhouette with organically stepped edges. No cabin or characters. Soft contained light, pronounced shadows, restrained colors. Center the subject with minimal padding on true transparency. No text, logo, UI, scanlines or watermark.
+
+stadiums.png
+Use case: stylized-concept. Original 16-bit pixel art for the background image of a geography game card. Crisp square pixels, limited colors and subtle dithering. One oval football stadium at night, seen from above in a three-quarter view. Tiered seating in slate blue, a dark green pitch with pale field markings and restrained teal and amber lighting around the entrance and four corners. Clearly recognisable at a small size, entire stadium in frame, wide oval silhouette. Soft contained light, pronounced shadows, restrained colors. Center the subject with minimal padding on true transparency. No text, logo, UI, scanlines or watermark.
+
+atlas.png
+Use case: stylized-concept.
+A single open antique geography atlas for the background of a nocturnal retro game card.
+Original 16-bit pixel art with crisp square pixels, limited colors and subtle dithering.
+Seen from above at a slight diagonal, two folded ivory pages with fine unlabeled coastline engravings, a small printed compass rose and a plum bookmark.
+Desaturated parchment and deep violet binding, with a little amber light on the page edges and cool slate shadows.
+Compose a wide, compact silhouette with all edges visible and minimal padding.
+Isolated on true transparency.
+Only the book, no lettering, UI, scanlines, props or watermark.

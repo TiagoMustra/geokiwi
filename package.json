@@ -15,17 +15,38 @@
     "cloudflare:deploy": "npm run build && npx --yes wrangler@4.156.0 pages deploy dist --project-name geokiwi --branch main",
     "cloudflare:package": "npm run build && node scripts/package-cloudflare.mjs",
     "quiz:export": "node scripts/export-quiz.mjs",
-    "prebuild": "node scripts/check-account-config.mjs"
+    "prebuild": "node scripts/check-account-config.mjs",
+    "daily:test:local": "node scripts/daily/test-local.mjs",
+    "daily:report": "node scripts/daily/import-entities.mjs",
+    "daily:import:entities": "node scripts/daily/import-entities.mjs",
+    "daily:import:filters": "node scripts/daily/import-filters.mjs",
+    "daily:matches": "node scripts/daily/compute-matches.mjs",
+    "daily:snapshot": "node scripts/daily/fetch-snapshots.mjs",
+    "daily:test:enrichment": "node scripts/daily/test-enrichment-local.mjs",
+    "daily:fetch:enrichment": "node scripts/daily/fetch-phase2.mjs && node scripts/daily/fetch-dictionaries.mjs",
+    "daily:build:enrichment": "node scripts/daily/build-phase2.mjs && node scripts/daily/build-flags.mjs",
+    "daily:report:enrichment": "node scripts/daily/report-phase2.mjs",
+    "daily:fame": "node scripts/daily/compute-fame.mjs",
+    "daily:associations": "node scripts/daily/compute-associations.mjs",
+    "daily:review": "node scripts/daily/review-associations.mjs",
+    "daily:export:sql": "node scripts/daily/export-sql.mjs && node scripts/daily/export-enrichment-sql.mjs",
+    "daily:summary": "node scripts/daily/summarize.mjs",
+    "daily:generate": "node scripts/daily/generate-challenges.mjs",
+    "daily:test:generator": "node --test tests/daily-generator.test.js",
+    "daily:filter": "node scripts/daily/filter-review.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.119.0",
     "d3": "7.9.0",
     "maplibre-gl": "6.16.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "topojson-client": "3.1.0",
-    "@supabase/supabase-js": "2.119.0"
+    "topojson-client": "3.1.0"
   },
   "devDependencies": {
-    "vite": "7.1.12"
+    "@resvg/resvg-js": "2.6.2",
+    "supabase": "3.2.0",
+    "vite": "7.1.12",
+    "yaml": "2.9.1"
   }
 }

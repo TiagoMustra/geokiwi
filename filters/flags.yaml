@@ -1,0 +1,92 @@
+schema_version: 1
+themes:
+  flag-colors:
+    min_answers: 15
+  flag-symbols:
+    min_answers: 15
+filters:
+  - id: flag-color-red-area-001
+    theme_id: flag-colors
+    family: flags
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: flag_colors
+      key: red
+      min: 0.001
+      description: Countries whose supplied national flag SVG has red covering at
+        least 0.1% of the flag area, including symbols.
+  - id: flag-color-white-area-001
+    theme_id: flag-colors
+    family: flags
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: flag_colors
+      key: white
+      min: 0.001
+      description: Countries whose supplied national flag SVG has white covering at
+        least 0.1% of the flag area, including symbols.
+  - id: flag-color-blue-area-001
+    theme_id: flag-colors
+    family: flags
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: flag_colors
+      key: blue
+      min: 0.001
+      description: Countries whose supplied national flag SVG has blue covering at
+        least 0.1% of the flag area, including symbols.
+  - id: flag-color-green-area-001
+    theme_id: flag-colors
+    family: flags
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: flag_colors
+      key: green
+      min: 0.001
+      description: Countries whose supplied national flag SVG has green covering at
+        least 0.1% of the flag area, including symbols.
+  - id: flag-color-yellow-area-001
+    theme_id: flag-colors
+    family: flags
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: flag_colors
+      key: yellow
+      min: 0.001
+      description: Countries whose supplied national flag SVG has yellow covering at
+        least 0.1% of the flag area, including symbols.
+  - id: flag-color-black-area-001
+    theme_id: flag-colors
+    family: flags
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_number
+      attribute: flag_colors
+      key: black
+      min: 0.001
+      description: Countries whose supplied national flag SVG has black covering at
+        least 0.1% of the flag area, including symbols.
+  - id: flag-star-reviewed-masks
+    theme_id: flag-symbols
+    family: flags
+    answer_kind: country
+    enabled: false
+    definition:
+      type: attribute_boolean
+      attribute: flag_symbols
+      key: star
+      value: true
+      description: Countries with a star, including in coats of arms; positive
+        coverage only for explicitly annotated SVG masks, other countries
+        unknown.

@@ -14,7 +14,7 @@ export function LocalizedElement({elementType,elementProps}) {
   return (Array.isArray(props.children)?originalJsxs:originalJsx)(elementType,props);
 }
 // A conditional preview must not change a form's React type and replace its inputs.
-export const needsLocalization=(type,props)=>typeof type==='string'&&props&&(type==='form'||hasText(props.children)||labelProps.some(name=>typeof props[name]==='string'));
+export const needsLocalization=(type,props)=>typeof type==='string'&&props&&props.translate!=='no'&&(type==='form'||hasText(props.children)||labelProps.some(name=>typeof props[name]==='string'));
 function render(factory,type,props,key) {
   if(needsLocalization(type,props))
     return originalJsx(LocalizedElement,{elementType:type,elementProps:props},key);

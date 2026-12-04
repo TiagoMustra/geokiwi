@@ -82,3 +82,51 @@ test('each mainland district selects all and only its own municipalities',()=>{
  }
  assert.notEqual(extraScope('municipios','mundo',false,'11'),extraScope('municipios','mundo',false,'13'));
 });
+
+test('district combinations use their union and can resume in either selection order', () => {
+  const features = JSON.parse(readFileSync(new URL('../public/maps/municipios.json', import.meta.url))).features;
+  const selection = ['13', '11'];
+  const expected = features.filter(feature => selection.includes(feature.id.slice(0, 2))).map(feature => feature.id);
+  assert.deepEqual(extraQueueIds('municipios', features, selection), expected);
+  const scope = extraScope('municipios', 'mundo', false, selection);
+  const reordered = extraScope('municipios', 'mundo', false, ['11', '13', '13']);
+  const oneDistrict = extraScope('municipios', 'mundo', false, ['11']);
+  assert.equal(scope, reordered);
+  assert.equal(oneDistrict, 'mundo:distrito:11');
+  assert.notEqual(scope, oneDistrict);
+
+  const memory = storage();
+  const save = { queue: expected, answers: [] };
+  writeExtra('municipios', scope, save, memory);
+  assert.deepEqual(readExtra('municipios', reordered, memory), save);
+  assert.equal(readExtra('municipios', oneDistrict, memory), null);
+});
+
+test('selecting all mainland districts excludes the islands from the district run', () => {
+  const features = JSON.parse(readFileSync(new URL('../public/maps/municipios.json', import.meta.url))).features;
+  const selection = Array.from({ length: 18 }, (_, index) => String(index + 1).padStart(2, '0'));
+  const mainland = features.filter(feature => feature.properties.group === 'continente').map(feature => feature.id);
+  assert.deepEqual(extraQueueIds('municipios', features, selection), mainland);
+  assert.equal(extraQueueIds('municipios', features).length, 308);
+  assert.notEqual(extraScope('municipios', 'mundo', false, selection), 'mundo');
+});
+
+test('the Azores and Madeira use the same municipality selection on the menu and in the game', () => {
+  const features = JSON.parse(readFileSync(new URL('../public/maps/municipios.json', import.meta.url))).features;
+  const index = JSON.parse(readFileSync(new URL('../src/data/municipios-index.json', import.meta.url)));
+  const azores = features.filter(feature => feature.properties.group === 'acores').map(feature => feature.id);
+  const madeira = features.filter(feature => feature.properties.group === 'madeira').map(feature => feature.id);
+  assert.equal(azores.length, 19);
+  assert.equal(madeira.length, 11);
+  assert.deepEqual(extraQueueIds('municipios', features, ['acores']), azores);
+  assert.deepEqual(extraQueueIds('municipios', features, ['madeira']), madeira);
+  assert.ok(madeira.some(id => id.startsWith('32')));
+
+  const selection = ['08', 'acores', 'madeira'];
+  const expected = [...features.filter(feature => feature.id.startsWith('08')).map(feature => feature.id), ...azores, ...madeira].sort();
+  assert.deepEqual(extraQueueIds('municipios', features, selection).sort(), expected);
+  assert.deepEqual(extraQueueIds('municipios', index, selection).sort(), expected);
+  assert.equal(extraScope('municipios', 'mundo', false, selection),
+    extraScope('municipios', 'mundo', false, [...selection].reverse()));
+  assert.equal(extraScope('municipios', 'mundo', false, ['08']), 'mundo:distrito:08');
+});

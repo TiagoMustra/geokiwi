@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
 import { readTheme, saveTheme, readMapView, saveMapView, readKeepCorrect, saveKeepCorrect } from '../src/lib/game.js';
 
 function memoryStorage() {
@@ -34,13 +33,11 @@ test('blocked or malformed preferences safely retain the default dark theme', ()
   assert.doesNotThrow(() => saveTheme('light', blocked));
 });
 
-test('saved light mode is applied before app startup, including safe fallbacks', () => {
-  const script = readFileSync(new URL('../public/theme-init.js', import.meta.url), 'utf8');
-  for (const [raw, expected] of [['{"theme":"light"}', 'light'], ['{"theme":"dark"}', 'dark'], ['null', 'dark'], ['{bad', 'dark']]) {
-    const document = { documentElement: { dataset: {} } };
-    runInNewContext(script, { document, localStorage: { getItem: () => raw } });
-    assert.equal(document.documentElement.dataset.theme, expected);
-  }
+test('GeoKiwi starts in dark mode before React, without loading the old palette', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<html\b[^>]*\bdata-theme="dark"/);
+  assert.match(html, /<meta name="color-scheme" content="dark"/);
+  assert.doesNotMatch(html, /theme-init\.js|kiwi-islands(-mobile)?-v2\.png/);
 });
 
 test('land has substantially different luminance from every ocean-gradient stop in both palettes', () => {

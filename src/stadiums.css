@@ -1,6 +1,6 @@
 .stadium-play .stadium-question{width:min(420px,calc(100% - 540px));min-width:270px;padding:14px 18px;text-align:left}
 .stadium-question h1{font:600 24px/1.25 Space,sans-serif;white-space:normal;overflow-wrap:anywhere;margin:0}
-.stadium-submit{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.stadium-submit{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:12px}
 .stadium-confirm,.stadium-next{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--tint);color:var(--progress-ink);border:1px solid var(--line);padding:10px 12px;font:500 12px Space,sans-serif;min-height:40px}
 .stadium-confirm:hover:enabled,.stadium-next:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--progress-panel))}
 .stadium-skip{display:flex;align-items:center;gap:7px;background:none;color:var(--progress-soft);font:12px Space,sans-serif;padding:9px 0}

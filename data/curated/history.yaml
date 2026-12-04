@@ -1,0 +1,54 @@
+schema_version: 1
+checked_at: 2026-11-18
+sources:
+  - https://www.un.org/dppa/decolonization/en/history/former-trust-and-nsgts
+  - https://www.wikidata.org/wiki/Property:P1365
+  - https://ahm-exercito.defesa.gov.pt/report/?ID=96726&Locale=pt
+  - https://www.gov.uk/government/publications/country-names/timeline-of-country-name-changes-in-hmg-use-1919-to-present
+  - https://history.state.gov/countries/haiti
+colonial_definition: >-
+  Modern overseas colonial administration of the principal predecessor territory
+  of a present country, including protectorates, mandates, trust territories and
+  dominions, after 1500. Excludes mere trading posts, military wartime occupation,
+  small concessions/enclaves in otherwise independent states, and present dependencies.
+  A country can have more than one former administrator. This is not a claim that
+  every part of its modern borders belonged to that empire. Predecessor Wikidata
+  links are candidate evidence, not an automatic proof of colonial status.
+colonial_review: >-
+  Conservative positive core lists. Absence from a list is UNKNOWN, not evidence
+  that the country was never colonised by that power. Borderline cases are listed
+  explicitly. Lists are not enlarged to reach the minimum number of answers.
+former_colonies:
+  PRT: [AGO, BRA, CPV, GNB, MOZ, STP, TLS]
+  ESP: [ARG, BOL, CHL, COL, CRI, CUB, DOM, ECU, SLV, GTM, HND, MEX, NIC, PAN, PRY, PER, PHL, URY, VEN, GNQ]
+  GBR: [ATG, AUS, BHS, BHR, BGD, BRB, BLZ, BWA, BRN, CAN, CYP, DMA, EGY, SWZ, FJI, GMB, GHA, GRD, GUY, IND, IRQ, ISR, JAM, JOR, KEN, KIR, KWT, LSO, MWI, MYS, MDV, MLT, MUS, MMR, NRU, NZL, NGA, PAK, QAT, KNA, LCA, VCT, SYC, SLE, SGP, SLB, ZAF, LKA, SDN, TZA, TON, TTO, TUV, UGA, ARE, USA, VUT, ZMB, ZWE]
+  FRA: [DZA, BEN, BFA, KHM, CMR, CAF, TCD, COM, COG, DJI, GAB, GIN, HTI, CIV, LAO, LBN, MDG, MLI, MRT, MUS, MAR, NER, SEN, SYC, SYR, TGO, TUN, VUT, VNM]
+colonial_unknown:
+  PRT: [GNQ, IND, CHN, LKA, MYS, IDN, OMN, IRN, KEN, TZA, GHA, SEN, MAR, URY]
+  GBR: [IRL, PSE, SOM, YEM, SSD]
+  FRA: [DMA, LCA, GRD]
+notes:
+  - Partial-territory Portuguese possessions are excluded by the principal-predecessor rule and retained here for review.
+  - Palestine and mixed successor cases are not silently marked false.
+  - No other colonial power with 15 sufficiently clear cases was added under this conservative definition.
+renaming_definition: >-
+  Official short-name or accepted international spelling changes of a continuing
+  modern state; excludes simply creating a new state by dissolution. Source is the
+  government timeline, not alternate names guessed from country aliases.
+renamed_countries:
+  SWZ: { former: Swaziland, year: 2018 }
+  MKD: { former: Macedonia, year: 2019 }
+  CZE: { former: Czech Republic, year: 2016 }
+  TUR: { former: Turkey, year: 2022 }
+  CPV: { former: Cape Verde, year: 2013 }
+  COD: { former: Zaire, year: 1997 }
+  BFA: { former: Upper Volta, year: 1984 }
+  BEN: { former: Dahomey, year: 1975 }
+  LKA: { former: Ceylon, year: 1972 }
+  ZWE: { former: Rhodesia, year: 1980 }
+  MMR: { former: Burma, year: 1989 }
+  IRN: { former: Persia, year: 1935 }
+  THA: { former: Siam, year: 1939 }
+  KHM: { former: Kampuchea, year: 1989 }
+  WSM: { former: Western Samoa, year: 1997 }
+  KAZ: { former: Kazakstan, year: 1997 }

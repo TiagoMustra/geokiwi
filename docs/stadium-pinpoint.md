@@ -636,7 +636,7 @@ Coordenadas: -0.5307, 47.46051
 
 ## Implementação
 
-10 estádios únicos por partida, ordem aleatória, pin provisório com confirmação explícita. Pontos: a mesma curva de aproximação das capitais, 0–100; fora do país, máximo 25. No marcador de acertos, considera-se um pin até 1 km do recinto. O total máximo é 1000. Não são usados logótipos de clubes nem fotografias.
+10 estádios únicos por partida, ordem aleatória, resposta imediata ao clicar no mapa. Pontos: a mesma curva de aproximação das capitais, 0–100; fora do país, máximo 25. No marcador de acertos, considera-se um pin até 1 km do recinto. O total máximo é 1000. Não são usados logótipos de clubes nem fotografias.
 
 Saves/recordes locais independentes em geokiwi.stadium.run.v1 e geokiwi.stadium.record.v1. A retoma recalcula os pontos pelas coordenadas. Sem servidor ou contas novas. A solução aguarda Próxima ronda; fontes e clube/cidade/país não aparecem antes da confirmação.
 

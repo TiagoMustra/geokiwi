@@ -5,6 +5,7 @@ import { readQuizSave, readQuizRecord } from '../quiz/storage.js';
 import { DIFFICULTIES } from '../quiz/engine.js';
 import { difficultyLabel } from '../quiz/presentation.js';
 import { getQuizPool } from '../quiz/questions.js';
+import GameCardActions from './GameCardActions.jsx';
 import GameCardHeading from './GameCardHeading.jsx';
 import { Icon } from './Icon.jsx';
 import '../challenges.css';
@@ -33,7 +34,6 @@ export function ChallengeCard({kind,onStart,color}){
     {!explorer&&<a className="quiz-bank-link" href="/downloads/conhecimento-geral.md" download>{en?'All questions (MD)':'Todas as perguntas (MD)'}<Icon name="northeast" size={11}/></a>}
     {!explorer&&<div className="challenge-difficulty"><div className="region-heading">{en?'DIFFICULTY':'DIFICULDADE'}</div><div className="challenge-rounds" role="group" aria-label={en?'Quiz difficulty':'Dificuldade do quiz'}>{DIFFICULTIES.map(level=><button type="button" key={level} className={difficulty===level?'selected':''} aria-pressed={difficulty===level} onClick={()=>setDifficulty(level)}>{difficultyLabel(level,locale)}</button>)}</div><p aria-live="polite">{listHint} {en?'Partial answers also earn points.':'Acertos parciais também dão pontos.'}</p></div>}
     <div className="card-score"><span><Icon name="trophy" size={14}/>{en?'BEST':'RECORDE'} · {rounds} {en?'ROUNDS':'RONDAS'}</span><strong>{String(record||0).padStart(4,'0')}</strong></div>
-    {saved&&<div className="saved-run compact-saved-run"><span><Icon name="save" size={14}/>{saved.answers.length}/{saved.queue.length} {en?'SAVED':'GUARDADAS'}</span><button type="button" className="start-button" onClick={()=>onStart(kind,rounds,true,difficulty)}>{en?'RESUME GAME':'RETOMAR PARTIDA'}<Icon name="play" size={16}/></button></div>}
-    <button type="button" className={saved?'new-run-button':'start-button'} onClick={()=>onStart(kind,rounds,false,difficulty)}>{saved?(en?'START NEW GAME':'COMEÇAR NOVO JOGO'):(en?'PLAY':'JOGAR')}<Icon name="arrow" size={17}/></button>
+    <GameCardActions saved={saved} onResume={()=>onStart(kind,rounds,true,difficulty)} onStart={()=>onStart(kind,rounds,false,difficulty)}/>
   </article>;
 }

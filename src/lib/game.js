@@ -1,4 +1,5 @@
 import { getGameStorage } from '../auth/game-storage.js';
+import { capitalName } from '../i18n/locale.js';
 import { validRegion } from './regions.js';
 /** Rules shared by all four game modes. No UI or network dependencies. */
 export const POINTS = 100;
@@ -10,7 +11,9 @@ export function normalizeAnswer(value = '') {
 export function matchesAnswer(country, mode, value) {
   const normalized = normalizeAnswer(value);
   if (!normalized) return false;
-  const accepted = mode === 4 ? country.capitais_aceitas : country.aliases;
+  const accepted = mode === 4
+    ? [...country.capitais_aceitas, capitalName(country, 'pt'), capitalName(country, 'en')]
+    : country.aliases;
   return accepted.some(answer => normalizeAnswer(answer) === normalized);
 }
 
@@ -27,6 +30,16 @@ export function makeQueue(pool, mode, random = Math.random) {
 export function createGame({ mode, region, difficulty, keepCorrect, pool, random, includeTerritories, practice = false }) {
   const remember = keepCorrect ?? difficulty !== 'dificil';
   return { id: globalThis.crypto?.randomUUID?.() || `run-${Date.now()}-${Math.random().toString(36).slice(2)}`, startedAt: Date.now(), mode, region, ...(practice ? { practice: true } : {}), ...(typeof includeTerritories === 'boolean' ? { includeTerritories } : {}), keepCorrect: remember, usedMapHints: remember, difficulty: remember ? 'normal' : 'dificil', queue: makeQueue(pool, mode, random), index: 0, answers: [], score: 0, streak: 0, bestStreak: 0, finished: false };
+}
+
+export function longestCorrectStreak(answers) {
+  let longest = 0;
+  let streak = 0;
+  for (const answer of answers) {
+    streak = answer.correct && !answer.skipped ? streak + 1 : 0;
+    longest = Math.max(longest, streak);
+  }
+  return longest;
 }
 
 export function gameReducer(state, action) {

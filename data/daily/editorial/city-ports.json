@@ -1,0 +1,439 @@
+{
+  "source": "https://unlocode.unece.org/downloads/unlocode-skos-latest.zip",
+  "checked_at": "2026-11-19",
+  "sha256": "587a171840ffc2af7563b406426a59b15f1be881f9d4f5cf30386fd2a9371d61",
+  "function_code": "1",
+  "definition": "Maritime port function, matching country ISO2 and normalised city name or alias, corroborated within 25 km.",
+  "cities": {
+    "344": {
+      "locode": "HKHKG",
+      "name": "Hong Kong",
+      "distance_km": 4.3
+    },
+    "702": {
+      "locode": "SGSIN",
+      "name": "Singapore",
+      "distance_km": 5.9
+    },
+    "city-q1519": {
+      "locode": "AEAUH",
+      "name": "Abu Dhabi",
+      "distance_km": 3.5
+    },
+    "city-q51678": {
+      "locode": "ASPPG",
+      "name": "Pago Pago",
+      "distance_km": 1.4
+    },
+    "city-q36262": {
+      "locode": "AGSJO",
+      "name": "Saint John's",
+      "distance_km": 0.7
+    },
+    "city-q3799": {
+      "locode": "BJPTN",
+      "name": "Porto-Novo",
+      "distance_km": 0
+    },
+    "city-q2467": {
+      "locode": "BSNAS",
+      "name": "Nassau",
+      "distance_km": 1.3
+    },
+    "city-q9279": {
+      "locode": "BNBWN",
+      "name": "Bandar Seri Begawan",
+      "distance_km": 4.1
+    },
+    "city-q3070": {
+      "locode": "CRSJO",
+      "name": "San José",
+      "distance_km": 0.4
+    },
+    "city-q132679": {
+      "locode": "CWWIL",
+      "name": "Willemstad",
+      "distance_km": 2.2
+    },
+    "city-q3856": {
+      "locode": "CYNIC",
+      "name": "Nicosia",
+      "distance_km": 0.7
+    },
+    "city-q64": {
+      "locode": "DEBER",
+      "name": "Berlin",
+      "distance_km": 0
+    },
+    "city-q3604": {
+      "locode": "DJPOD",
+      "name": "Djibouti",
+      "distance_km": 2.1
+    },
+    "city-q1748": {
+      "locode": "DKCPH",
+      "name": "København",
+      "distance_km": 1.4
+    },
+    "city-q34820": {
+      "locode": "DOSDQ",
+      "name": "Santo Domingo",
+      "distance_km": 3.8
+    },
+    "city-q1770": {
+      "locode": "EETLL",
+      "name": "Tallinn",
+      "distance_km": 0.8
+    },
+    "city-q1757": {
+      "locode": "FIHEL",
+      "name": "Helsinki",
+      "distance_km": 0.5
+    },
+    "city-q38807": {
+      "locode": "FJSUV",
+      "name": "Suva",
+      "distance_km": 1.3
+    },
+    "city-q90": {
+      "locode": "FRPAR",
+      "name": "Paris",
+      "distance_km": 0.8
+    },
+    "city-q174262": {
+      "locode": "GGSPT",
+      "name": "Saint Peter Port",
+      "distance_km": 1.1
+    },
+    "city-q3739": {
+      "locode": "GWOXB",
+      "name": "Bissau",
+      "distance_km": 1.1
+    },
+    "city-q1781": {
+      "locode": "HUBUD",
+      "name": "Budapest",
+      "distance_km": 3.2
+    },
+    "city-q18569": {
+      "locode": "IMDGS",
+      "name": "Douglas",
+      "distance_km": 1.9
+    },
+    "city-q987": {
+      "locode": "INICD",
+      "name": "New Delhi",
+      "distance_km": 1.8
+    },
+    "city-q1530": {
+      "locode": "IQBGW",
+      "name": "Baghdåd",
+      "distance_km": 2.6
+    },
+    "city-q1764": {
+      "locode": "ISREY",
+      "name": "Reykjavík",
+      "distance_km": 0.8
+    },
+    "city-q147738": {
+      "locode": "JESTH",
+      "name": "Saint Hélier",
+      "distance_km": 0.8
+    },
+    "city-q1490": {
+      "locode": "JPTYO",
+      "name": "Tokyo",
+      "distance_km": 5.3
+    },
+    "city-q8684": {
+      "locode": "KRSEL",
+      "name": "Seoul",
+      "distance_km": 6.9
+    },
+    "city-q3820": {
+      "locode": "LBBEY",
+      "name": "Beirut",
+      "distance_km": 6.6
+    },
+    "city-q3748": {
+      "locode": "LRMLW",
+      "name": "Monrovia",
+      "distance_km": 1.3
+    },
+    "city-q41699": {
+      "locode": "LCCAS",
+      "name": "Castries",
+      "distance_km": 2.5
+    },
+    "city-q35381": {
+      "locode": "LKCMB",
+      "name": "Colombo",
+      "distance_km": 1.6
+    },
+    "city-q200605": {
+      "locode": "MFMAR",
+      "name": "Marigot",
+      "distance_km": 0.1
+    },
+    "city-q9347": {
+      "locode": "MVMLE",
+      "name": "Male",
+      "distance_km": 1.3
+    },
+    "city-q12919": {
+      "locode": "MHMAJ",
+      "name": "Majuro",
+      "distance_km": 1
+    },
+    "city-q23800": {
+      "locode": "MTMLA",
+      "name": "Valletta",
+      "distance_km": 2
+    },
+    "city-q9733": {
+      "locode": "NCNOU",
+      "name": "Nouméa",
+      "distance_km": 0
+    },
+    "city-q30966": {
+      "locode": "NUALO",
+      "name": "Alofi",
+      "distance_km": 0.8
+    },
+    "city-q727": {
+      "locode": "NLAMS",
+      "name": "Amsterdam",
+      "distance_km": 5.8
+    },
+    "city-q585": {
+      "locode": "NOOSL",
+      "name": "Oslo",
+      "distance_km": 1.5
+    },
+    "city-q23661": {
+      "locode": "NZWLG",
+      "name": "Wellington",
+      "distance_km": 2.5
+    },
+    "city-q3826": {
+      "locode": "OMMCT",
+      "name": "Muscat",
+      "distance_km": 1.8
+    },
+    "city-q2868": {
+      "locode": "PELIM",
+      "name": "Lima",
+      "distance_km": 1.8
+    },
+    "city-q41211": {
+      "locode": "PRSJU",
+      "name": "San Juan",
+      "distance_km": 3.9
+    },
+    "city-q597": {
+      "locode": "PTLIS",
+      "name": "Lisboa",
+      "distance_km": 1.1
+    },
+    "city-q2933": {
+      "locode": "PYASU",
+      "name": "Asunción",
+      "distance_km": 3.6
+    },
+    "city-q130800": {
+      "locode": "PFPPT",
+      "name": "Papeete",
+      "distance_km": 0.7
+    },
+    "city-q185678": {
+      "locode": "PMFSP",
+      "name": "Saint-Pierre",
+      "distance_km": 1.5
+    },
+    "city-q1754": {
+      "locode": "SESTO",
+      "name": "Stockholm",
+      "distance_km": 1.1
+    },
+    "city-q30958": {
+      "locode": "SXPHI",
+      "name": "Philipsburg",
+      "distance_km": 1.3
+    },
+    "city-q3940": {
+      "locode": "SCVIC",
+      "name": "Victoria",
+      "distance_km": 0.9
+    },
+    "city-q1861": {
+      "locode": "THBKK",
+      "name": "Bangkok",
+      "distance_km": 0
+    },
+    "city-q9310": {
+      "locode": "TLDIL",
+      "name": "Dili",
+      "distance_km": 1.3
+    },
+    "city-q38834": {
+      "locode": "TOTBU",
+      "name": "Nuku'alofa",
+      "distance_km": 0.2
+    },
+    "city-q39178": {
+      "locode": "TTPOS",
+      "name": "Port-of-Spain",
+      "distance_km": 1.9
+    },
+    "city-q1867": {
+      "locode": "TWTPE",
+      "name": "Taipei",
+      "distance_km": 4.6
+    },
+    "city-q41474": {
+      "locode": "VCKTN",
+      "name": "Kingstown",
+      "distance_km": 2.7
+    },
+    "city-q1858": {
+      "locode": "VNHAN",
+      "name": "Hanoi",
+      "distance_km": 1.3
+    },
+    "city-q31002": {
+      "locode": "WFMAU",
+      "name": "Matâ'utu",
+      "distance_km": 1
+    },
+    "city-q5465": {
+      "locode": "ZACPT",
+      "name": "Cape Town",
+      "distance_km": 1.2
+    },
+    "city-q60": {
+      "locode": "USNYC",
+      "name": "New York",
+      "distance_km": 1.5
+    },
+    "city-q8686": {
+      "locode": "CNSGH",
+      "name": "Shanghai",
+      "distance_km": 1.4
+    },
+    "city-q65": {
+      "locode": "USLAX",
+      "name": "Los Angeles",
+      "distance_km": 0.6
+    },
+    "city-q8678": {
+      "locode": "BRRIO",
+      "name": "Rio de Janeiro",
+      "distance_km": 5.1
+    },
+    "city-q35765": {
+      "locode": "JPOSA",
+      "name": "Osaka",
+      "distance_km": 3
+    },
+    "city-q406": {
+      "locode": "TRIST",
+      "name": "Istanbul",
+      "distance_km": 0.9
+    },
+    "city-q16572": {
+      "locode": "CNGGZ",
+      "name": "Guangzhou",
+      "distance_km": 2.8
+    },
+    "city-q15174": {
+      "locode": "CNSNZ",
+      "name": "Shenzhen",
+      "distance_km": 6.4
+    },
+    "city-q11746": {
+      "locode": "CNNHN",
+      "name": "Wuhan",
+      "distance_km": 1.9
+    },
+    "city-q11736": {
+      "locode": "CNTNJ",
+      "name": "Tianjin",
+      "distance_km": 12.6
+    },
+    "city-q11725": {
+      "locode": "CNCQI",
+      "name": "Chongqing",
+      "distance_km": 5.6
+    },
+    "city-q1854": {
+      "locode": "VNSGN",
+      "name": "Ho Chi Minh City",
+      "distance_km": 4
+    },
+    "city-q3130": {
+      "locode": "AUSYD",
+      "name": "Sydney",
+      "distance_km": 2.2
+    },
+    "city-q376749": {
+      "locode": "BDCGP",
+      "name": "Chattogram",
+      "distance_km": 0.2
+    },
+    "city-q59218": {
+      "locode": "CNDGG",
+      "name": "Dongguan",
+      "distance_km": 1.6
+    },
+    "city-q16555": {
+      "locode": "USHOU",
+      "name": "Houston",
+      "distance_km": 3.5
+    },
+    "city-q3141": {
+      "locode": "AUMEL",
+      "name": "Melbourne",
+      "distance_km": 0.4
+    },
+    "city-q12439": {
+      "locode": "USDET",
+      "name": "Detroit",
+      "distance_km": 2
+    },
+    "city-q5826": {
+      "locode": "CNXIA",
+      "name": "Xian",
+      "distance_km": 2.6
+    },
+    "city-q40269": {
+      "locode": "BRPOA",
+      "name": "Porto Alegre",
+      "distance_km": 2.2
+    },
+    "city-q4629": {
+      "locode": "INSTV",
+      "name": "Surat",
+      "distance_km": 4.3
+    },
+    "city-q1515": {
+      "locode": "CIABJ",
+      "name": "Abidjan",
+      "distance_km": 1.2
+    },
+    "city-q38283": {
+      "locode": "JPYOK",
+      "name": "Yokohama",
+      "distance_km": 1.4
+    },
+    "city-q16666": {
+      "locode": "CNNJI",
+      "name": "Nanjing",
+      "distance_km": 1.7
+    },
+    "city-q48344": {
+      "locode": "BRREC",
+      "name": "Recife",
+      "distance_km": 0.5
+    }
+  }
+}

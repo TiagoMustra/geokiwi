@@ -1,0 +1,323 @@
+# Phase 1: reviewed before activation. A changed meaning requires a new ID.
+# Name criteria use the stated language; accents, spaces and hyphens are excluded
+# from letter counts. Multiple words means whitespace-separated words.
+schema_version: 1
+themes:
+  country-names: { min_answers: 15 }
+  landlocked: { min_answers: 15 }
+  continent: { min_answers: 15 }
+  borders: { min_answers: 15 }
+  area: { min_answers: 15 }
+filters:
+  - id: name-en-length-4
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"en","value":4}
+  - id: name-en-length-5
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"en","value":5}
+  - id: name-en-length-6
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"en","value":6}
+  - id: name-en-length-7
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"en","value":7}
+  - id: name-en-length-8
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"en","value":8}
+  - id: name-en-length-9
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"en","value":9}
+  - id: name-en-length-10
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"en","value":10}
+  - id: name-en-starts-with-a
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_starts_with","language":"en","value":"a"}
+  - id: name-en-starts-with-b
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_starts_with","language":"en","value":"b"}
+  - id: name-en-starts-with-c
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_starts_with","language":"en","value":"c"}
+  - id: name-en-starts-with-m
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_starts_with","language":"en","value":"m"}
+  - id: name-en-starts-with-s
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_starts_with","language":"en","value":"s"}
+  - id: name-en-ends-with-a
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_ends_with","language":"en","value":"a"}
+  - id: name-en-ends-with-n
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_ends_with","language":"en","value":"n"}
+  - id: name-en-ends-with-s
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_ends_with","language":"en","value":"s"}
+  - id: name-en-contains-a
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_contains","language":"en","value":"a"}
+  - id: name-en-contains-e
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_contains","language":"en","value":"e"}
+  - id: name-en-contains-o
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_contains","language":"en","value":"o"}
+  - id: name-en-multiple-words
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_multiple_words","language":"en"}
+  - id: name-pt-length-4
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"pt","value":4}
+  - id: name-pt-length-5
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"pt","value":5}
+  - id: name-pt-length-6
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"pt","value":6}
+  - id: name-pt-length-7
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"pt","value":7}
+  - id: name-pt-length-8
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"pt","value":8}
+  - id: name-pt-length-9
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"pt","value":9}
+  - id: name-pt-length-10
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_length","language":"pt","value":10}
+  - id: name-pt-starts-with-a
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_starts_with","language":"pt","value":"a"}
+  - id: name-pt-starts-with-b
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_starts_with","language":"pt","value":"b"}
+  - id: name-pt-starts-with-c
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_starts_with","language":"pt","value":"c"}
+  - id: name-pt-starts-with-m
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_starts_with","language":"pt","value":"m"}
+  - id: name-pt-starts-with-s
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_starts_with","language":"pt","value":"s"}
+  - id: name-pt-ends-with-a
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_ends_with","language":"pt","value":"a"}
+  - id: name-pt-ends-with-n
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_ends_with","language":"pt","value":"n"}
+  - id: name-pt-ends-with-s
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_ends_with","language":"pt","value":"s"}
+  - id: name-pt-contains-a
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_contains","language":"pt","value":"a"}
+  - id: name-pt-contains-e
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_contains","language":"pt","value":"e"}
+  - id: name-pt-contains-o
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_contains","language":"pt","value":"o"}
+  - id: name-pt-multiple-words
+    theme_id: country-names
+    family: name
+    answer_kind: country
+    enabled: false
+    definition: {"type":"name_multiple_words","language":"pt"}
+  - id: landlocked
+    theme_id: landlocked
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"landlocked","value":true}
+  - id: continent-africa
+    theme_id: continent
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"continent","value":"africa"}
+  - id: continent-asia
+    theme_id: continent
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"continent","value":"asia"}
+  - id: continent-europa
+    theme_id: continent
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"continent","value":"europa"}
+  - id: continent-americas
+    theme_id: continent
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"continent","value":"americas"}
+  - id: continent-oceania
+    theme_id: continent
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"continent","value":"oceania"}
+  - id: country-borders-zero
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"border_count","min":0,"max":0}
+  - id: country-borders-one
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"border_count","min":1,"max":1}
+  - id: country-borders-two-three
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"border_count","min":2,"max":3}
+  - id: country-borders-five-plus
+    theme_id: borders
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"border_count","min":5}
+  - id: area-km2-under-1000
+    theme_id: area
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"area_km2","max":1000,"max_inclusive":false}
+  - id: area-km2-under-100000
+    theme_id: area
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"area_km2","max":100000,"max_inclusive":false}
+  - id: area-km2-100000-to-1000000
+    theme_id: area
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"area_km2","min":100000,"max":1000000,"max_inclusive":false}
+  - id: area-km2-million-plus
+    theme_id: area
+    family: physical-geography
+    answer_kind: country
+    enabled: false
+    definition: {"type":"area_km2","min":1000000}

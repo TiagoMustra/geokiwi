@@ -1,0 +1,2830 @@
+{
+  "entity_kinds": {
+    "country": 197,
+    "territory": 35,
+    "city": 296
+  },
+  "city_roles": 300,
+  "coverage": {
+    "official_languages": {
+      "present": 229,
+      "unknown": [
+        "056",
+        "858",
+        "840"
+      ]
+    },
+    "currency_qids": {
+      "present": 232,
+      "unknown": []
+    },
+    "driving_side": {
+      "present": 232,
+      "unknown": []
+    },
+    "population": {
+      "present": 520,
+      "unknown": [
+        "city-q34112",
+        "city-q174262",
+        "city-q184851",
+        "city-q30990",
+        "city-q31006",
+        "city-q30963",
+        "city-q131546626",
+        "city-q515229"
+      ]
+    },
+    "altitude_m": {
+      "present": 280,
+      "unknown": [
+        "492",
+        "702",
+        "336",
+        "city-q3882",
+        "city-q34112",
+        "city-q30970",
+        "city-q147738",
+        "city-q3748",
+        "city-q200605",
+        "city-q49755159",
+        "city-q30990",
+        "city-q182378",
+        "city-q131546626",
+        "city-q515229",
+        "city-q185678",
+        "city-q1754",
+        "city-q3940",
+        "city-q34126",
+        "city-q19881964",
+        "city-q244898"
+      ]
+    },
+    "coastal": {
+      "present": 222,
+      "unknown": [
+        "city-q5838",
+        "city-q1953",
+        "city-q1741",
+        "city-q167551",
+        "city-q3777",
+        "city-q1354",
+        "city-q2280",
+        "city-q2907",
+        "city-q1491",
+        "city-q2844",
+        "city-q9270",
+        "city-q3919",
+        "city-q3832",
+        "city-q70",
+        "city-q3838",
+        "city-q3844",
+        "city-q2841",
+        "city-q1085",
+        "city-q2807",
+        "city-q3624",
+        "city-q1781",
+        "city-q987",
+        "city-q1530",
+        "city-q1520",
+        "city-q3870",
+        "city-q9361",
+        "city-q9326",
+        "city-q1844",
+        "city-q3909",
+        "city-q216",
+        "city-q1842",
+        "city-q3703",
+        "city-q23430",
+        "city-q3876",
+        "city-q3935",
+        "city-q3674",
+        "city-q3787",
+        "city-q3037",
+        "city-q1362",
+        "city-q270",
+        "city-q2933",
+        "city-q649",
+        "city-q3859",
+        "city-q3692",
+        "city-q1963",
+        "city-q1848",
+        "city-q3711",
+        "city-q1947",
+        "city-q1780",
+        "city-q3659",
+        "city-q9365",
+        "city-q23438",
+        "city-q3640",
+        "city-q3866",
+        "city-q3894",
+        "city-q1899",
+        "city-q269",
+        "city-q3926",
+        "city-q37701",
+        "city-q3881",
+        "city-q3921",
+        "city-q1353",
+        "city-q65",
+        "city-q1297",
+        "city-q11746",
+        "city-q11739",
+        "city-q11725",
+        "city-q1361",
+        "city-q42800",
+        "city-q172",
+        "city-q16557",
+        "city-q23556",
+        "city-q30002",
+        "city-q12439",
+        "city-q5826",
+        "city-q572089",
+        "city-q81033",
+        "city-q192271"
+      ]
+    },
+    "largest_city": {
+      "present": 280,
+      "unknown": [
+        "city-q30994",
+        "city-q48329",
+        "city-q34112",
+        "city-q30970",
+        "city-q174262",
+        "city-q184851",
+        "city-q147738",
+        "city-q200605",
+        "city-q30990",
+        "city-q31006",
+        "city-q30963",
+        "city-q31026",
+        "city-q48273",
+        "city-q212938",
+        "city-q158119",
+        "city-q185678",
+        "city-q30958",
+        "city-q179431",
+        "city-q31002",
+        "city-q25270"
+      ]
+    },
+    "capital_of": {
+      "present": 300,
+      "unknown": []
+    },
+    "geography": {
+      "present": 232,
+      "unknown": []
+    },
+    "exclave": {
+      "present": 5,
+      "unknown": [
+        "533",
+        "004",
+        "024",
+        "660",
+        "248",
+        "008",
+        "020",
+        "784",
+        "032",
+        "051",
+        "016",
+        "028",
+        "036",
+        "040",
+        "031",
+        "108",
+        "204",
+        "854",
+        "050",
+        "100",
+        "048",
+        "044",
+        "070",
+        "652",
+        "654",
+        "112",
+        "084",
+        "060",
+        "068",
+        "076",
+        "052",
+        "096",
+        "064",
+        "072",
+        "140",
+        "124",
+        "756",
+        "152",
+        "156",
+        "384",
+        "120",
+        "180",
+        "178",
+        "184",
+        "170",
+        "174",
+        "132",
+        "188",
+        "192",
+        "531",
+        "136",
+        "196",
+        "203",
+        "262",
+        "212",
+        "208",
+        "214",
+        "012",
+        "218",
+        "818",
+        "232",
+        "732",
+        "724",
+        "233",
+        "231",
+        "246",
+        "242",
+        "238",
+        "250",
+        "234",
+        "583",
+        "266",
+        "826",
+        "268",
+        "831",
+        "288",
+        "324",
+        "270",
+        "624",
+        "226",
+        "300",
+        "308",
+        "304",
+        "320",
+        "316",
+        "328",
+        "344",
+        "340",
+        "191",
+        "332",
+        "348",
+        "360",
+        "833",
+        "356",
+        "086",
+        "372",
+        "364",
+        "368",
+        "352",
+        "376",
+        "388",
+        "832",
+        "400",
+        "392",
+        "398",
+        "404",
+        "417",
+        "116",
+        "296",
+        "659",
+        "410",
+        "414",
+        "418",
+        "422",
+        "430",
+        "434",
+        "662",
+        "438",
+        "144",
+        "426",
+        "440",
+        "442",
+        "428",
+        "663",
+        "504",
+        "492",
+        "498",
+        "450",
+        "462",
+        "484",
+        "584",
+        "807",
+        "466",
+        "470",
+        "104",
+        "499",
+        "496",
+        "580",
+        "508",
+        "478",
+        "500",
+        "480",
+        "454",
+        "458",
+        "516",
+        "540",
+        "562",
+        "574",
+        "566",
+        "558",
+        "570",
+        "578",
+        "524",
+        "520",
+        "554",
+        "586",
+        "591",
+        "612",
+        "604",
+        "608",
+        "585",
+        "598",
+        "616",
+        "630",
+        "408",
+        "620",
+        "600",
+        "275",
+        "258",
+        "634",
+        "642",
+        "643",
+        "646",
+        "682",
+        "729",
+        "686",
+        "702",
+        "090",
+        "694",
+        "222",
+        "674",
+        "706",
+        "666",
+        "688",
+        "728",
+        "678",
+        "740",
+        "703",
+        "705",
+        "752",
+        "748",
+        "534",
+        "690",
+        "760",
+        "796",
+        "148",
+        "768",
+        "764",
+        "762",
+        "795",
+        "626",
+        "776",
+        "780",
+        "788",
+        "792",
+        "158",
+        "834",
+        "800",
+        "804",
+        "858",
+        "840",
+        "860",
+        "336",
+        "670",
+        "862",
+        "092",
+        "850",
+        "704",
+        "548",
+        "876",
+        "882",
+        "887",
+        "710",
+        "894",
+        "716",
+        "383",
+        "798"
+      ]
+    }
+  },
+  "filters": [
+    {
+      "id": "name-en-length-4",
+      "kind": "country",
+      "valid": 10,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "name-en-length-5",
+      "kind": "country",
+      "valid": 25,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-length-6",
+      "kind": "country",
+      "valid": 31,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-length-7",
+      "kind": "country",
+      "valid": 44,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-length-8",
+      "kind": "country",
+      "valid": 25,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-length-9",
+      "kind": "country",
+      "valid": 13,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "name-en-length-10",
+      "kind": "country",
+      "valid": 21,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-starts-with-a",
+      "kind": "country",
+      "valid": 11,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "name-en-starts-with-b",
+      "kind": "country",
+      "valid": 17,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-starts-with-c",
+      "kind": "country",
+      "valid": 16,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-starts-with-m",
+      "kind": "country",
+      "valid": 18,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-starts-with-s",
+      "kind": "country",
+      "valid": 26,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-ends-with-a",
+      "kind": "country",
+      "valid": 74,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-ends-with-n",
+      "kind": "country",
+      "valid": 25,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-ends-with-s",
+      "kind": "country",
+      "valid": 18,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-contains-a",
+      "kind": "country",
+      "valid": 166,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-contains-e",
+      "kind": "country",
+      "valid": 85,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-contains-o",
+      "kind": "country",
+      "valid": 66,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-en-multiple-words",
+      "kind": "country",
+      "valid": 33,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-length-4",
+      "kind": "country",
+      "valid": 8,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "name-pt-length-5",
+      "kind": "country",
+      "valid": 25,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-length-6",
+      "kind": "country",
+      "valid": 29,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-length-7",
+      "kind": "country",
+      "valid": 39,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-length-8",
+      "kind": "country",
+      "valid": 26,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-length-9",
+      "kind": "country",
+      "valid": 20,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-length-10",
+      "kind": "country",
+      "valid": 14,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "name-pt-starts-with-a",
+      "kind": "country",
+      "valid": 14,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "name-pt-starts-with-b",
+      "kind": "country",
+      "valid": 17,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-starts-with-c",
+      "kind": "country",
+      "valid": 21,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-starts-with-m",
+      "kind": "country",
+      "valid": 18,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-starts-with-s",
+      "kind": "country",
+      "valid": 19,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-ends-with-a",
+      "kind": "country",
+      "valid": 95,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-ends-with-n",
+      "kind": "country",
+      "valid": 4,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "name-pt-ends-with-s",
+      "kind": "country",
+      "valid": 15,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-contains-a",
+      "kind": "country",
+      "valid": 172,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-contains-e",
+      "kind": "country",
+      "valid": 88,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-contains-o",
+      "kind": "country",
+      "valid": 92,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "name-pt-multiple-words",
+      "kind": "country",
+      "valid": 35,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "landlocked",
+      "kind": "country",
+      "valid": 45,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "continent-africa",
+      "kind": "country",
+      "valid": 54,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "continent-asia",
+      "kind": "country",
+      "valid": 48,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "continent-europa",
+      "kind": "country",
+      "valid": 46,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "continent-americas",
+      "kind": "country",
+      "valid": 35,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "continent-oceania",
+      "kind": "country",
+      "valid": 14,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "country-borders-zero",
+      "kind": "country",
+      "valid": 39,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "country-borders-one",
+      "kind": "country",
+      "valid": 18,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "country-borders-two-three",
+      "kind": "country",
+      "valid": 56,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "country-borders-five-plus",
+      "kind": "country",
+      "valid": 59,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "area-km2-under-1000",
+      "kind": "country",
+      "valid": 25,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "area-km2-under-100000",
+      "kind": "country",
+      "valid": 90,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "area-km2-100000-to-1000000",
+      "kind": "country",
+      "valid": 78,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "area-km2-million-plus",
+      "kind": "country",
+      "valid": 29,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "member-cplp",
+      "kind": "country",
+      "valid": 9,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "member-commonwealth",
+      "kind": "country",
+      "valid": 56,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "member-nato",
+      "kind": "country",
+      "valid": 32,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "member-eu",
+      "kind": "country",
+      "valid": 27,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "member-schengen",
+      "kind": "country",
+      "valid": 29,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "member-g20",
+      "kind": "country",
+      "valid": 19,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "member-opec",
+      "kind": "country",
+      "valid": 12,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "member-brics",
+      "kind": "country",
+      "valid": 11,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "member-arab-league",
+      "kind": "country",
+      "valid": 22,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "member-antarctic-treaty",
+      "kind": "country",
+      "valid": 58,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "member-former-ussr",
+      "kind": "country",
+      "valid": 15,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "former-colony-prt",
+      "kind": "country",
+      "valid": 7,
+      "known": 7,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "former-colony-esp",
+      "kind": "country",
+      "valid": 20,
+      "known": 20,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "former-colony-gbr",
+      "kind": "country",
+      "valid": 59,
+      "known": 59,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "former-colony-fra",
+      "kind": "country",
+      "valid": 29,
+      "known": 29,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "driving-left",
+      "kind": "country",
+      "valid": 54,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "driving-right",
+      "kind": "country",
+      "valid": 143,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "official-language-q1860",
+      "kind": "country",
+      "valid": 58,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "official-language-q150",
+      "kind": "country",
+      "valid": 28,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "official-language-q13955",
+      "kind": "country",
+      "valid": 24,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "official-language-q1321",
+      "kind": "country",
+      "valid": 20,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "official-language-q5146",
+      "kind": "country",
+      "valid": 9,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "official-language-q188",
+      "kind": "country",
+      "valid": 5,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "official-language-q7737",
+      "kind": "country",
+      "valid": 5,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "official-language-q8748",
+      "kind": "country",
+      "valid": 4,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "official-language-q9299",
+      "kind": "country",
+      "valid": 4,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "official-language-q652",
+      "kind": "country",
+      "valid": 4,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "official-language-q7838",
+      "kind": "country",
+      "valid": 4,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "official-language-q6654",
+      "kind": "country",
+      "valid": 3,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "official-language-q9237",
+      "kind": "country",
+      "valid": 3,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "official-language-q34340",
+      "kind": "country",
+      "valid": 3,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "official-language-q9267",
+      "kind": "country",
+      "valid": 2,
+      "known": 194,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q4916",
+      "kind": "country",
+      "valid": 28,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "currency-q4917",
+      "kind": "country",
+      "valid": 11,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q861690",
+      "kind": "country",
+      "valid": 8,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q26365",
+      "kind": "country",
+      "valid": 6,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q847739",
+      "kind": "country",
+      "valid": 6,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q259502",
+      "kind": "country",
+      "valid": 5,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q181907",
+      "kind": "country",
+      "valid": 4,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q25344",
+      "kind": "country",
+      "valid": 2,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q39099",
+      "kind": "country",
+      "valid": 2,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q199462",
+      "kind": "country",
+      "valid": 2,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q25224",
+      "kind": "country",
+      "valid": 2,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q80524",
+      "kind": "country",
+      "valid": 2,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q131309",
+      "kind": "country",
+      "valid": 2,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q203722",
+      "kind": "country",
+      "valid": 2,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "currency-q8146",
+      "kind": "country",
+      "valid": 2,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "country-renamed",
+      "kind": "country",
+      "valid": 16,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "country-enclave",
+      "kind": "country",
+      "valid": 3,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "country-exclave",
+      "kind": "country",
+      "valid": 5,
+      "known": 5,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "microstate-area-1000",
+      "kind": "country",
+      "valid": 25,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "geo-north",
+      "kind": "country",
+      "valid": 163,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "geo-south",
+      "kind": "country",
+      "valid": 49,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "geo-east",
+      "kind": "country",
+      "valid": 148,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "geo-west",
+      "kind": "country",
+      "valid": 64,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "geo-equator",
+      "kind": "country",
+      "valid": 10,
+      "known": 196,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "geo-tropic-cancer",
+      "kind": "country",
+      "valid": 18,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "geo-tropic-capricorn",
+      "kind": "country",
+      "valid": 10,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "geo-prime-meridian",
+      "kind": "country",
+      "valid": 8,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "city-capital-africa",
+      "kind": "city",
+      "valid": 60,
+      "known": 63,
+      "scope": {
+        "region": "africa"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-million-africa",
+      "kind": "city",
+      "valid": 33,
+      "known": 62,
+      "scope": {
+        "region": "africa"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-altitude-1000-africa",
+      "kind": "city",
+      "valid": 17,
+      "known": 60,
+      "scope": {
+        "region": "africa"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-coast-20km-africa",
+      "kind": "city",
+      "valid": 31,
+      "known": 39,
+      "scope": {
+        "region": "africa"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-largest-africa",
+      "kind": "city",
+      "valid": 45,
+      "known": 61,
+      "scope": {
+        "region": "africa"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "territory-driving-left-africa",
+      "kind": "territory",
+      "valid": 1,
+      "known": 3,
+      "scope": {
+        "region": "africa"
+      },
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "city-capital-asia",
+      "kind": "city",
+      "valid": 52,
+      "known": 86,
+      "scope": {
+        "region": "asia"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-million-asia",
+      "kind": "city",
+      "valid": 73,
+      "known": 86,
+      "scope": {
+        "region": "asia"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-altitude-1000-asia",
+      "kind": "city",
+      "valid": 7,
+      "known": 81,
+      "scope": {
+        "region": "asia"
+      },
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "city-coast-20km-asia",
+      "kind": "city",
+      "valid": 35,
+      "known": 60,
+      "scope": {
+        "region": "asia"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-largest-asia",
+      "kind": "city",
+      "valid": 42,
+      "known": 84,
+      "scope": {
+        "region": "asia"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "territory-driving-left-asia",
+      "kind": "territory",
+      "valid": 1,
+      "known": 1,
+      "scope": {
+        "region": "asia"
+      },
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "city-capital-europa",
+      "kind": "city",
+      "valid": 51,
+      "known": 53,
+      "scope": {
+        "region": "europa"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-million-europa",
+      "kind": "city",
+      "valid": 17,
+      "known": 52,
+      "scope": {
+        "region": "europa"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-altitude-1000-europa",
+      "kind": "city",
+      "valid": 1,
+      "known": 49,
+      "scope": {
+        "region": "europa"
+      },
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "city-coast-20km-europa",
+      "kind": "city",
+      "valid": 20,
+      "known": 38,
+      "scope": {
+        "region": "europa"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-largest-europa",
+      "kind": "city",
+      "valid": 44,
+      "known": 49,
+      "scope": {
+        "region": "europa"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "territory-driving-left-europa",
+      "kind": "territory",
+      "valid": 3,
+      "known": 5,
+      "scope": {
+        "region": "europa"
+      },
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "city-capital-americas",
+      "kind": "city",
+      "valid": 53,
+      "known": 72,
+      "scope": {
+        "region": "americas"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-million-americas",
+      "kind": "city",
+      "valid": 28,
+      "known": 68,
+      "scope": {
+        "region": "americas"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-altitude-1000-americas",
+      "kind": "city",
+      "valid": 9,
+      "known": 67,
+      "scope": {
+        "region": "americas"
+      },
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "city-coast-20km-americas",
+      "kind": "city",
+      "valid": 46,
+      "known": 59,
+      "scope": {
+        "region": "americas"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-largest-americas",
+      "kind": "city",
+      "valid": 39,
+      "known": 64,
+      "scope": {
+        "region": "americas"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "territory-driving-left-americas",
+      "kind": "territory",
+      "valid": 8,
+      "known": 16,
+      "scope": {
+        "region": "americas"
+      },
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "city-capital-oceania",
+      "kind": "city",
+      "valid": 24,
+      "known": 26,
+      "scope": {
+        "region": "oceania"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-million-oceania",
+      "kind": "city",
+      "valid": 2,
+      "known": 24,
+      "scope": {
+        "region": "oceania"
+      },
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "city-altitude-1000-oceania",
+      "kind": "city",
+      "valid": 0,
+      "known": 23,
+      "scope": {
+        "region": "oceania"
+      },
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "city-coast-20km-oceania",
+      "kind": "city",
+      "valid": 25,
+      "known": 26,
+      "scope": {
+        "region": "oceania"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "city-largest-oceania",
+      "kind": "city",
+      "valid": 17,
+      "known": 22,
+      "scope": {
+        "region": "oceania"
+      },
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "territory-driving-left-oceania",
+      "kind": "territory",
+      "valid": 4,
+      "known": 10,
+      "scope": {
+        "region": "oceania"
+      },
+      "minimum": 15,
+      "passes": false
+    },
+    {
+      "id": "flag-color-red-area-001",
+      "kind": "country",
+      "valid": 157,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "flag-color-white-area-001",
+      "kind": "country",
+      "valid": 145,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "flag-color-blue-area-001",
+      "kind": "country",
+      "valid": 105,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "flag-color-green-area-001",
+      "kind": "country",
+      "valid": 101,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "flag-color-yellow-area-001",
+      "kind": "country",
+      "valid": 95,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "flag-color-black-area-001",
+      "kind": "country",
+      "valid": 57,
+      "known": 197,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    },
+    {
+      "id": "flag-star-reviewed-masks",
+      "kind": "country",
+      "valid": 18,
+      "known": 18,
+      "scope": null,
+      "minimum": 15,
+      "passes": true
+    }
+  ],
+  "combination_summary": {
+    "total": 20859,
+    "passes": 8172,
+    "fails": 12687
+  },
+  "discrepancies": [
+    {
+      "id": "040",
+      "attribute": "languages",
+      "reason": "Source lists bar; review the national official-language definition."
+    },
+    {
+      "entity_id": "024",
+      "attribute": "organisation",
+      "organisation": "opec",
+      "official": false,
+      "wikidata": true,
+      "applicability": "current-membership"
+    },
+    {
+      "entity_id": "784",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "032",
+      "attribute": "official_languages",
+      "mledoze": [
+        "grn",
+        "spa"
+      ],
+      "wikidata": [
+        "spa"
+      ]
+    },
+    {
+      "entity_id": "051",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "040",
+      "attribute": "official_languages",
+      "mledoze": [
+        "bar"
+      ],
+      "wikidata": [
+        "deu",
+        "asq"
+      ]
+    },
+    {
+      "entity_id": "040",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "031",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "854",
+      "attribute": "official_languages",
+      "mledoze": [
+        "fra"
+      ],
+      "wikidata": [
+        "mos",
+        "bib",
+        "dyu"
+      ]
+    },
+    {
+      "entity_id": "112",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "112",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "084",
+      "attribute": "official_languages",
+      "mledoze": [
+        "bjz",
+        "eng",
+        "spa"
+      ],
+      "wikidata": [
+        "eng"
+      ]
+    },
+    {
+      "entity_id": "072",
+      "attribute": "official_languages",
+      "mledoze": [
+        "eng",
+        "tsn"
+      ],
+      "wikidata": [
+        "eng"
+      ]
+    },
+    {
+      "entity_id": "124",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "756",
+      "attribute": "official_languages",
+      "mledoze": [
+        "fra",
+        "gsw",
+        "ita",
+        "roh"
+      ],
+      "wikidata": [
+        "deu",
+        "ita",
+        "fra",
+        "roh"
+      ]
+    },
+    {
+      "entity_id": "756",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "180",
+      "attribute": "official_languages",
+      "mledoze": [
+        "fra",
+        "kon",
+        "lin",
+        "lua",
+        "swa"
+      ],
+      "wikidata": [
+        "fra"
+      ]
+    },
+    {
+      "entity_id": "178",
+      "attribute": "official_languages",
+      "mledoze": [
+        "fra",
+        "kon",
+        "lin"
+      ],
+      "wikidata": [
+        "fra"
+      ]
+    },
+    {
+      "entity_id": "170",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "174",
+      "attribute": "official_languages",
+      "mledoze": [
+        "ara",
+        "fra",
+        "zdj"
+      ],
+      "wikidata": [
+        "ara",
+        "fra"
+      ]
+    },
+    {
+      "entity_id": "188",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "192",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "203",
+      "attribute": "official_languages",
+      "mledoze": [
+        "ces",
+        "slk"
+      ],
+      "wikidata": [
+        "ces"
+      ]
+    },
+    {
+      "entity_id": "208",
+      "attribute": "organisation",
+      "organisation": "nato",
+      "official": true,
+      "wikidata": false,
+      "applicability": "current-membership"
+    },
+    {
+      "entity_id": "208",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "732",
+      "attribute": "official_languages",
+      "mledoze": [
+        "ber",
+        "mey",
+        "spa"
+      ],
+      "wikidata": [
+        "ara"
+      ]
+    },
+    {
+      "entity_id": "724",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "233",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "233",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "826",
+      "attribute": "organisation",
+      "organisation": "commonwealth",
+      "official": true,
+      "wikidata": false,
+      "applicability": "current-membership"
+    },
+    {
+      "entity_id": "826",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "268",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "831",
+      "attribute": "official_languages",
+      "mledoze": [
+        "eng",
+        "fra",
+        "nfr"
+      ],
+      "wikidata": [
+        "eng"
+      ]
+    },
+    {
+      "entity_id": "624",
+      "attribute": "official_languages",
+      "mledoze": [
+        "por",
+        "pov"
+      ],
+      "wikidata": [
+        "por"
+      ]
+    },
+    {
+      "entity_id": "300",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "320",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "316",
+      "attribute": "official_languages",
+      "mledoze": [
+        "cha",
+        "eng",
+        "spa"
+      ],
+      "wikidata": [
+        "eng",
+        "cha"
+      ]
+    },
+    {
+      "entity_id": "348",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "356",
+      "attribute": "official_languages",
+      "mledoze": [
+        "eng",
+        "hin",
+        "tam"
+      ],
+      "wikidata": [
+        "hin",
+        "eng"
+      ]
+    },
+    {
+      "entity_id": "368",
+      "attribute": "official_languages",
+      "mledoze": [
+        "ara",
+        "arc",
+        "ckb"
+      ],
+      "wikidata": [
+        "ara",
+        "kur"
+      ]
+    },
+    {
+      "entity_id": "352",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "376",
+      "attribute": "official_languages",
+      "mledoze": [
+        "ara",
+        "heb"
+      ],
+      "wikidata": [
+        "heb"
+      ]
+    },
+    {
+      "entity_id": "832",
+      "attribute": "official_languages",
+      "mledoze": [
+        "eng",
+        "fra",
+        "nrf"
+      ],
+      "wikidata": [
+        "eng"
+      ]
+    },
+    {
+      "entity_id": "398",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "398",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "417",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "440",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "428",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "504",
+      "attribute": "official_languages",
+      "mledoze": [
+        "ara",
+        "ber"
+      ],
+      "wikidata": [
+        "ara",
+        "zgh"
+      ]
+    },
+    {
+      "entity_id": "492",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "498",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "466",
+      "attribute": "official_languages",
+      "mledoze": [
+        "fra"
+      ],
+      "wikidata": [
+        "bam",
+        "ful",
+        "mey",
+        "kao",
+        "myk",
+        "snk",
+        "taq"
+      ]
+    },
+    {
+      "entity_id": "496",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "480",
+      "attribute": "official_languages",
+      "mledoze": [
+        "eng",
+        "fra",
+        "mfe"
+      ],
+      "wikidata": [
+        "eng",
+        "fra"
+      ]
+    },
+    {
+      "entity_id": "458",
+      "attribute": "official_languages",
+      "mledoze": [
+        "eng",
+        "msa"
+      ],
+      "wikidata": [
+        "msa"
+      ]
+    },
+    {
+      "entity_id": "458",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "516",
+      "attribute": "official_languages",
+      "mledoze": [
+        "afr",
+        "deu",
+        "eng",
+        "her",
+        "hgm",
+        "kwn",
+        "loz",
+        "ndo",
+        "tsn"
+      ],
+      "wikidata": [
+        "eng"
+      ]
+    },
+    {
+      "entity_id": "562",
+      "attribute": "official_languages",
+      "mledoze": [
+        "fra"
+      ],
+      "wikidata": [
+        "hau"
+      ]
+    },
+    {
+      "entity_id": "574",
+      "attribute": "official_languages",
+      "mledoze": [
+        "eng",
+        "pih"
+      ],
+      "wikidata": [
+        "eng"
+      ]
+    },
+    {
+      "entity_id": "528",
+      "attribute": "organisation",
+      "organisation": "nato",
+      "official": true,
+      "wikidata": false,
+      "applicability": "current-membership"
+    },
+    {
+      "entity_id": "528",
+      "attribute": "organisation",
+      "organisation": "eu",
+      "official": true,
+      "wikidata": false,
+      "applicability": "current-membership"
+    },
+    {
+      "entity_id": "528",
+      "attribute": "organisation",
+      "organisation": "schengen",
+      "official": true,
+      "wikidata": false,
+      "applicability": "current-membership"
+    },
+    {
+      "entity_id": "528",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "578",
+      "attribute": "official_languages",
+      "mledoze": [
+        "nno",
+        "nob",
+        "smi"
+      ],
+      "wikidata": [
+        "nob",
+        "nno",
+        "nor"
+      ]
+    },
+    {
+      "entity_id": "578",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "554",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "586",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "604",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "598",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "616",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "408",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "620",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "642",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "643",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "643",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "682",
+      "attribute": "organisation",
+      "organisation": "brics",
+      "official": true,
+      "wikidata": false,
+      "applicability": "current-membership"
+    },
+    {
+      "entity_id": "682",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "702",
+      "attribute": "official_languages",
+      "mledoze": [
+        "eng",
+        "msa",
+        "tam",
+        "zho"
+      ],
+      "wikidata": [
+        "eng",
+        "msa",
+        "cmn",
+        "tam"
+      ]
+    },
+    {
+      "entity_id": "674",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "703",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "705",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "752",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "534",
+      "attribute": "official_languages",
+      "mledoze": [
+        "eng",
+        "fra",
+        "nld"
+      ],
+      "wikidata": [
+        "nld",
+        "eng"
+      ]
+    },
+    {
+      "entity_id": "762",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "795",
+      "attribute": "official_languages",
+      "mledoze": [
+        "rus",
+        "tuk"
+      ],
+      "wikidata": [
+        "tuk"
+      ]
+    },
+    {
+      "entity_id": "795",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "792",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "158",
+      "attribute": "official_languages",
+      "mledoze": [
+        "zho"
+      ],
+      "wikidata": [
+        "ami",
+        "pwn",
+        "tss",
+        "xsy",
+        "pyu",
+        "tay",
+        "tsu",
+        "bnn",
+        "dru",
+        "trv",
+        "szy",
+        "tao",
+        "ckv",
+        "xnb",
+        "sxr"
+      ]
+    },
+    {
+      "entity_id": "804",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "804",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "858",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "840",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "860",
+      "attribute": "official_languages",
+      "mledoze": [
+        "rus",
+        "uzb"
+      ],
+      "wikidata": [
+        "uzb"
+      ]
+    },
+    {
+      "entity_id": "860",
+      "attribute": "organisation",
+      "organisation": "former-ussr",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "862",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "710",
+      "attribute": "organisation",
+      "organisation": "antarctic-treaty",
+      "official": true,
+      "wikidata": false,
+      "applicability": "limited-treaty-or-historical"
+    },
+    {
+      "entity_id": "716",
+      "attribute": "official_languages",
+      "mledoze": [
+        "bwg",
+        "eng",
+        "kck",
+        "khi",
+        "ndc",
+        "nde",
+        "nya",
+        "sna",
+        "sot",
+        "toi",
+        "tsn",
+        "tso",
+        "ven",
+        "xho",
+        "zib"
+      ],
+      "wikidata": [
+        "eng",
+        "sna",
+        "nde",
+        "nya",
+        "bwg",
+        "kck",
+        "ndc",
+        "tso",
+        "zib",
+        "sot",
+        "toi",
+        "tsn",
+        "ven",
+        "xho",
+        "nmq"
+      ]
+    }
+  ],
+  "missing_or_uncertain": [
+    {
+      "entity_id": "056",
+      "attribute": "official_languages",
+      "reason": "No unambiguous current source statement"
+    },
+    {
+      "entity_id": "678",
+      "attribute": "equator",
+      "reason": "Small-island geometry disagrees with source expectation",
+      "source": "https://turismo.gov.st/en/pourquoi-sao-tome-et-principe/nature/island-paradise"
+    },
+    {
+      "entity_id": "858",
+      "attribute": "official_languages",
+      "reason": "No unambiguous current source statement"
+    },
+    {
+      "entity_id": "840",
+      "attribute": "official_languages",
+      "reason": "No unambiguous current source statement"
+    },
+    {
+      "entity_id": "732",
+      "attribute": "capital_city",
+      "reason": "Capital-city identity needs review; original capital name/coordinates are retained"
+    },
+    {
+      "entity_id": "344",
+      "attribute": "capital_city",
+      "reason": "Capital-city identity needs review; original capital name/coordinates are retained"
+    }
+  ],
+  "unresolved_borders": [
+    {
+      "entity_id": "076",
+      "source_code": "BRA",
+      "neighbour_code": "GUF"
+    },
+    {
+      "entity_id": "156",
+      "source_code": "CHN",
+      "neighbour_code": "MAC"
+    },
+    {
+      "entity_id": "724",
+      "source_code": "ESP",
+      "neighbour_code": "GIB"
+    },
+    {
+      "entity_id": "740",
+      "source_code": "SUR",
+      "neighbour_code": "GUF"
+    }
+  ],
+  "caveats": [
+    "Colonial scope is explicitly defined; predecessor links alone are not proof.",
+    "Exclave candidate list remains pending review.",
+    "City coast means centre within 20km; population boundaries/years are preserved, not assumed comparable.",
+    "Treaty/ex-USSR P463 differences may reflect an inapplicable property, not a wrong official list.",
+    "All filters remain disabled, even when a count passes the minimum."
+  ]
+}
