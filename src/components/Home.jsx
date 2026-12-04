@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { MODES, REGIONS, getPool } from '../data/index.js';
 import { saveKey } from '../lib/activity.js';
 import { scoreKey } from '../lib/game.js';
-import { Icon } from './Icon.jsx';
+import { Icon, KiwiMark } from './Icon.jsx';
 import GameCardHeading, { CARD_TITLES } from './GameCardHeading.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
 import KiwiFacts from './KiwiFacts.jsx';
@@ -32,7 +32,11 @@ export default function Home({
   return <main className="home-shell island-home" inert={moving || undefined}>
     <section className="hero restored-hero island-hero" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <h1 id="hero-title" aria-label="O mundo é teu para explorar."><span className="hero-type-line hero-type-first" aria-hidden="true">O MUNDO É TEU</span><span className="hero-type-line hero-type-second" aria-hidden="true">PARA EXPLORAR.<i className="pixel-cursor" /></span></h1>
+        <h1 id="hero-title" className="home-wordmark" aria-label="GeoKiwi" translate="no">
+          <span className="home-wordmark-geo">GE</span>
+          <KiwiMark />
+          <span className="home-wordmark-kiwi">KIWI</span>
+        </h1>
         <button id="daily-entry" className="night-daily-entry" type="button" onClick={onDaily}>
           <Icon name="chevron" size={11} />
           {en ? 'Daily' : 'Diário'}

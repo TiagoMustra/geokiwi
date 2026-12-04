@@ -71,22 +71,24 @@
   border-bottom-color: transparent;
 }
 .retro-app.scenic-app .header-inner {
+  max-width: none;
+  --header-inset: clamp(16px, 2.2vw, 36px);
+  padding-inline: max(var(--header-inset), env(safe-area-inset-left)) max(var(--header-inset), env(safe-area-inset-right));
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
-  grid-template-areas: "logo controls";
+  grid-template-areas: "profile controls";
 }
-.retro-app .site-header .brand { grid-area: logo; justify-self: start; }
+.retro-app .site-header .profile-trigger { grid-area: profile; justify-self: start; }
 .retro-app .site-header .header-right { grid-area: controls; justify-self: end; }
 .retro-app .site-header .sound-toggle { border-left: 0; padding-inline-start: 8px; }
-.retro-app .brand > span { text-shadow: var(--night-glow); }
 
 .night-daily-entry {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 48px;
-  min-width: 154px;
+  min-height: 51px;
+  min-width: 162px;
   margin-top: 21px;
   padding: .68rem 1.14rem;
   color: var(--progress-ink);
@@ -105,23 +107,57 @@
 .night-daily-entry .pixel-icon { rotate: 90deg; color: var(--night-input-light); }
 .retro-app .night-daily-entry:is(:hover, :focus-visible) {
   border-color: #b5e7d5;
-  box-shadow: inset 0 0 12px #9bddce13, 0 0 12px #8cdac45c;
+  box-shadow: inset 0 0 12px #9bddce24, 0 0 16px #8cdac470;
 }
 .retro-app .night-daily-entry:focus-visible { outline: 2px solid #accbc5; outline-offset: 3px; }
 
 .retro-app .island-home { pointer-events: none; }
 .retro-app .island-home :is(a, button, input, select, summary) { pointer-events: auto; }
 .retro-app .island-hero.hero { min-height: clamp(245px, 42svh, 435px); padding: 46px 0 58px; }
-.retro-app .island-hero h1 {
-  font-size: clamp(1.05rem, 2.67vw, 2.42rem);
-  line-height: 1.56;
+.retro-app .island-hero.hero .home-wordmark {
+  position: relative;
+  top: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .07em;
+  margin: 0;
+  font: normal clamp(1.75rem, 5vw, 4.5rem)/1.35 Pixel, monospace;
   letter-spacing: -.075em;
-  text-shadow: 0 0 8px #afdac34d;
 }
-.retro-app .island-hero .hero-type-first { color: #f0eddd; }
-.retro-app .island-hero .hero-type-second { color: #b7dbbe; }
-.retro-app .hero-type-line { animation: none; clip-path: none; }
-.retro-app .pixel-cursor { display: none; }
+.retro-app .island-hero .home-wordmark-geo {
+  --title-ink: #fff;
+  --title-glow: #f2fff9b8;
+  --title-halo: #d9ffec60;
+}
+.retro-app .island-hero .home-wordmark-kiwi {
+  --title-ink: var(--lime);
+  --title-glow: #bcff77b8;
+  --title-halo: #a7eb6266;
+}
+.retro-app .island-hero .home-wordmark > span {
+  color: var(--title-ink);
+  text-shadow: 0 0 .11em var(--title-glow), 0 0 .36em var(--title-halo);
+}
+@supports (background-clip: text) {
+  .retro-app .island-hero .home-wordmark > span {
+    background-image: repeating-linear-gradient(
+      to bottom, var(--title-ink) 0 3px,
+      color-mix(in srgb, var(--title-ink) 90%, #101010) 3px 4px
+    );
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 .11em var(--title-glow)) drop-shadow(0 0 .36em var(--title-halo));
+  }
+}
+.home-wordmark > .kiwi-mark {
+  flex: none;
+  width: .9em;
+  height: .9em;
+  translate: 0 -.075em;
+  filter: drop-shadow(0 0 .10em #d7ff8fa0) drop-shadow(0 0 .26em #c4f46e65);
+}
 .retro-app .games-section { width: min(1120px, 100%); margin-inline: auto; padding-top: clamp(12px, 2.4svh, 24px); }
 .retro-app .island-home .section-heading { margin-bottom: 14px; }
 .retro-app .island-home .section-heading h2 {
@@ -824,12 +860,12 @@
   .retro-app.scenic-app .site-header { height: auto; min-height: 0; }
   .retro-app.scenic-app .site-header .header-inner {
     gap: 5px 8px;
-    padding: 10px 12px;
+    padding-block: 10px;
   }
   .retro-app.scenic-app .site-header .header-right { gap: 4px; }
   .retro-app .site-header .brand { min-width: 0; }
   .retro-app .island-hero.hero { min-height: clamp(194px, 32svh, 270px); padding: 27px 0 39px; }
-  .retro-app .island-hero h1 { font-size: clamp(.88rem, 4vw, 1.42rem); }
+  .retro-app .island-hero.hero .home-wordmark { font-size: clamp(1.55rem, 7.6vw, 2.85rem); }
   .retro-app .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .retro-app .island-home .category-card { gap: 7px; min-height: 91px; padding: 11px 17px 11px 10px; }
   .retro-app .island-home .category-icon { width: 27px; height: 27px; }

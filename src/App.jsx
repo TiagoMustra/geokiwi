@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MODES, REGIONS, countries, getPool } from './data/index.js';
 import { createGame, readScores, saveScore, scoreKey, readKeepCorrect, saveKeepCorrect, readMapView, saveMapView, readSuggestions, saveSuggestions, readIncludeTerritories, saveIncludeTerritories } from './lib/game.js';
-import { Icon, KiwiMark } from './components/Icon.jsx';
+import { Icon } from './components/Icon.jsx';
 import { readExtra, extraScope } from './lib/extra-game.js';
 import { readActivity, checkpoint, writeActivity, restoreGame, saveKey } from './lib/activity.js';
 import DailyRanking from './components/DailyRanking.jsx';
@@ -258,16 +258,13 @@ export default function App() {
 
   return <div className={`app scenic-app retro-app${playing ? ' is-playing' : homeMounted ? ' is-home' : ''}${pan ? ' is-camera-moving' : ''}${showingRanking ? ' is-daily-ranking' : ''}`} inert={Boolean(profileDestination) || undefined} data-profile-return={homeMounted && returningFromProfile.current || undefined} data-profile-transition={profileDestination || undefined} data-home-intro={homeIntro || undefined}>
     {siteChrome && <header className="site-header" inert={pan || undefined}><div className="header-inner">
-      <button className="brand" onClick={() => { if (!config) { home(); window.scrollTo({ top: 0, behavior: 'instant' }); } else setModal('leave'); }} aria-label="GeoKiwi início"><KiwiMark /><span>GEO<span className="brand-accent">KIWI</span></span></button>
-      <div className="header-right">
-        {preferences}
-        {!playing && <button className="account-trigger profile-trigger" type="button" onClick={page === 'profile' ? home : openProfile}
-          aria-expanded={page === 'profile'} aria-label={page === 'profile' ? (en ? 'Back to home' : 'Voltar ao início') : (en ? 'Open profile' : 'Abrir perfil')}>
-          <Avatar src={account.profile?.avatar_url} size={26} frame={frame} />
-          <span className="profile-trigger-name" translate="no">{account.profile?.display_name || (locale === 'en' ? 'Profile' : 'Perfil')}</span>
-          <Icon name="menu" size={14} />
-        </button>}
-      </div>
+      {!playing && <button className="account-trigger profile-trigger" type="button" onClick={page === 'profile' ? home : openProfile}
+        aria-expanded={page === 'profile'} aria-label={page === 'profile' ? (en ? 'Back to home' : 'Voltar ao início') : (en ? 'Open profile' : 'Abrir perfil')}>
+        <Avatar src={account.profile?.avatar_url} size={26} frame={frame} />
+        <span className="profile-trigger-name" translate="no">{account.profile?.display_name || (locale === 'en' ? 'Profile' : 'Perfil')}</span>
+        <Icon name="menu" size={14} />
+      </button>}
+      <div className="header-right">{preferences}</div>
     </div></header>}
     {dailyMounted && <header className="night-daily-controls" inert={pan || undefined}>
       <button type="button" className="night-daily-back" onClick={home}
