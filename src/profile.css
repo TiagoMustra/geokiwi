@@ -7,7 +7,11 @@
   color: var(--night-paper);
   transition: var(--night-edge-transition);
 }
-.profile-trigger .pixel-icon { flex-shrink: 0; color: var(--night-input-light); }
+.profile-trigger .pixel-icon {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  color: var(--night-input-light);
+}
 .profile-avatar.has-frame {
   outline: 1px solid var(--avatar-frame);
   outline-offset: 2px;
