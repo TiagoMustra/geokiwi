@@ -280,7 +280,7 @@ export const capitalTranslations = {
   "Saint Helier": "Saint Helier",
   "Amã": "Amman",
   "Tóquio": "Tokyo",
-  "Astana": "Nur-Sultan",
+  "Astana": "Astana",
   "Nairóbi": "Nairobi",
   "Bisqueque": "Bishkek",
   "Phnom Penh": "Phnom Penh",

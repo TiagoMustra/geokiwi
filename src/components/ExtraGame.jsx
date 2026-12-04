@@ -4,7 +4,7 @@ import municipalities from '../data/municipios-index.json';
 import { districts as districtNames, islandRegions } from '../data/districts.js';
 import { features, getPool } from '../data/index.js';
 import { makeQueue, feedbackDuration, POINTS } from '../lib/game.js';
-import { capitalDistance, scoreCapitalGuess, migrateCapitalGame, readExtra, writeExtra, removeExtra, readExtraRecord, saveExtraRecord, extraScope, extraQueueIds, loadMunicipalityFeatures } from '../lib/extra-game.js';
+import { capitalDistance, scoreCapitalGuess, migrateCapitalGame, readExtra, writeExtra, removeExtra, readExtraRecord, readCapitalRecord, saveExtraRecord, extraScope, extraQueueIds, loadMunicipalityFeatures } from '../lib/extra-game.js';
 import { Icon, KiwiMark } from './Icon.jsx';
 import KeepCorrectControl from './KeepCorrectControl.jsx';
 import Modal from './Modal.jsx';
@@ -69,11 +69,12 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
         setGame(g => ({ ...g, index: g.index + 1 }));
         return;
       }
-      const newRecord = !game.practice && game.score > readExtraRecord(kind, recordScope);
+      const previousBest = isCapital ? readCapitalRecord(saveRegion) : readExtraRecord(kind, recordScope);
+      const newRecord = !game.practice && game.score > previousBest;
       setGame(g => ({ ...g, finished: true, newRecord }));
     }, duration);
     return () => clearTimeout(timer);
-  }, [result, confirm, isCapital, game, kind, recordScope]);
+  }, [result, confirm, isCapital, game, kind, recordScope, saveRegion]);
   if (error) return <main className="results-page"><p>{error}</p><button className="secondary-button" onClick={onExit}>VOLTAR AO MENU</button></main>;
   if (!game || !target) return <main className="results-page"><p>A preparar o mapa…</p></main>;
   const answer = (value, clickedCountryId = null) => {

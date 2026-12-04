@@ -89,7 +89,7 @@ function Feedback({ feedback, locale, onAdvance, retro }) {
   </section>;
 }
 
-function Result({ state, locale, onRanking }) {
+function Result({ state, locale, onRanking, newRecord }) {
   const en = locale === 'en';
   const [shareNotice, setShareNotice] = useState('');
   const pattern = state.answers.map(answer => answer.skipped ? '⬜' : answer.correct ? '🟩' : '🟥').join('');
@@ -104,7 +104,10 @@ function Result({ state, locale, onRanking }) {
     }
   }
   return <section className="daily-question daily-result">
-    <h1>{state.total} / {5 * state.max_per_answer}</h1>
+    <div className="results-score daily-result-score">
+      <h1>{state.total} / {5 * state.max_per_answer}</h1>
+      {newRecord && <span className="results-record-stamp" translate="no">{en ? 'NEW BEST' : 'NOVO RECORDE'}</span>}
+    </div>
     <p aria-label={en ? 'Answer summary' : 'Resumo das respostas'}>{pattern}</p>
     <div className="daily-result-actions">
       <button className="primary-button" type="button" onClick={() => void share()}>{en ? 'Share' : 'Partilhar'}</button>
@@ -182,7 +185,7 @@ export default function DailyQuizView({ game, locale, retro = false, moving, day
       {done ? en ? 'See result' : 'Ver resultado' : position > 1 ? en ? 'Continue' : 'Continuar' : en ? 'Play Daily' : 'Jogar o Diário'}
     </button>}
     {status === 'ready' && playing && (feedback ? <Feedback key={feedback.position} feedback={feedback} locale={locale} onAdvance={game.advance} retro={retro} />
-      : done ? <Result state={state} locale={locale} onRanking={onRanking} />
+      : done ? <Result state={state} locale={locale} onRanking={onRanking} newRecord={game.newRecord} />
       : <AnswerForm key={state.date + ':' + position} question={state.questions[position - 1]} position={position} game={game} locale={locale} retro={retro} />)}
   </main>;
 }

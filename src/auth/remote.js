@@ -17,11 +17,12 @@ export async function loadDailyStreak(client) {
  return data?.[0]||{current_streak:0,best_streak:0,last_completed_date:null};
 }
 
-export async function loadDailyRecord(client, userId, signal) {
-  const { data, error } = await client.from('daily_results')
+export async function loadDailyRecord(client, userId, signal, beforeDate) {
+  const query = client.from('daily_results')
     .select('challenge_date,total_points')
-    .eq('user_id', userId)
-    .order('total_points', { ascending: false })
+    .eq('user_id', userId);
+  if (beforeDate) query.lt('challenge_date', beforeDate);
+  const { data, error } = await query.order('total_points', { ascending: false })
     .order('challenge_date', { ascending: false })
     .limit(1)
     .maybeSingle()

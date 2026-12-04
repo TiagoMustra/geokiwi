@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAccount } from '../auth/AccountProvider.jsx';
 import { getDailyGuestClient } from '../auth/client.js';
+import { loadDailyRecord } from '../auth/remote.js';
 import { readDailyGuest, startDailyGuest } from './guest-session.js';
 
 async function getTodayChallenge(client) {
@@ -36,6 +37,7 @@ async function readCatalogue(client) {
 export function useDailyGame() {
   const { client, user, daily, refreshProfile } = useAccount();
   const userId = user?.id;
+  const [previousBest, setPreviousBest] = useState(null);
   const [state, setState] = useState(null);
   const [catalogue, setCatalogue] = useState([]);
   const [feedback, setFeedback] = useState(null);
@@ -52,6 +54,8 @@ export function useDailyGame() {
 
   useEffect(() => {
     const ticket = ++generation.current;
+    const request = new AbortController();
+    setPreviousBest(null);
     activeClient.current = null;
     setReleasedDate(null);
     if (!client) {
@@ -67,12 +71,14 @@ export function useDailyGame() {
     const load = async () => {
       try {
         let gameClient = client;
+        let playerId = userId;
         if (!userId) {
           const guestClient = getDailyGuestClient();
           const guest = guestClient && await readDailyGuest(guestClient.auth);
           if (generation.current !== ticket) return;
           if (guest) {
             gameClient = guestClient;
+            playerId = guest.id;
           } else {
             const date = await getTodayChallenge(client);
             if (generation.current !== ticket) return;
@@ -90,6 +96,11 @@ export function useDailyGame() {
         activeClient.current = gameClient;
         setState(reply.state);
         setStatus('ready');
+        void loadDailyRecord(gameClient, playerId, request.signal, reply.state.date)
+          .then(record => {
+            if (generation.current === ticket) setPreviousBest({ date: reply.state.date, score: record?.total_points ?? 0 });
+          })
+          .catch(() => { /* An unknown record cannot be stamped. */ });
         try {
           const entities = await readCatalogue(gameClient);
           if (generation.current === ticket) setCatalogue(entities);
@@ -101,7 +112,7 @@ export function useDailyGame() {
       }
     };
     void load();
-    return () => { generation.current++; };
+    return () => { generation.current++; request.abort(); };
   }, [client, userId, reload]);
 
   async function playAsGuest() {
@@ -155,7 +166,8 @@ export function useDailyGame() {
     }
   }
 
-  return { state, catalogue, feedback, issue, busy, status, daily, submit,
+  const newRecord = state?.total != null && previousBest?.date === state.date && state.total > previousBest.score;
+  return { state, newRecord, catalogue, feedback, issue, busy, status, daily, submit,
     releasedDate, hasAccount: Boolean(userId), playAsGuest, guestBusy,
     advance: () => { setFeedback(null); setIssue(null); },
     reload: () => setReload(value => value + 1),

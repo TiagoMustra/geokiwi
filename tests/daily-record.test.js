@@ -31,3 +31,15 @@ test('Daily record distinguishes zero points from an empty history', async () =>
   assert.deepEqual(await loadDailyRecord(clientWithResponse(async () => Response.json([record])), userId, signal), record);
   assert.equal(await loadDailyRecord(clientWithResponse(async () => Response.json([])), userId, signal), null);
 });
+
+test('Daily results compare the completed date only with earlier scores', async () => {
+  const record = { challenge_date: '2026-12-01', total_points: 455 };
+  const client = clientWithResponse(async input => {
+    const url = new URL(input);
+    assert.equal(url.searchParams.get('user_id'), `eq.${userId}`);
+    assert.equal(url.searchParams.get('challenge_date'), 'lt.2026-12-04');
+    assert.equal(url.searchParams.get('limit'), '1');
+    return Response.json([record]);
+  });
+  assert.deepEqual(await loadDailyRecord(client, userId, new AbortController().signal, '2026-12-04'), record);
+});

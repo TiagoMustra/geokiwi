@@ -498,6 +498,7 @@
 }
 .retro-app .clean-results .results-metrics strong small { font-size: .58em; }
 .results-score { position: relative; }
+.daily-result-score { display: inline-block; }
 .retro-app .results-score .results-record-stamp {
   position: absolute;
   z-index: 1;
