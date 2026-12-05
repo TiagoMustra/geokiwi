@@ -1,3 +1,5 @@
+html:has(.retro-app) { scrollbar-gutter: stable; }
+
 .retro-app.scenic-app,
 .modal.account-modal {
   --night-glass: linear-gradient(140deg, #9fbfbb12, #06101a38);

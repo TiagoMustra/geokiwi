@@ -20,7 +20,8 @@ function optionsFor(catalogue, kind, locale) {
   const countries = new Map(catalogue.map(row => [row.id, label(row.names, locale)]));
   return catalogue.filter(row => row.kind === kind || row.roles?.value?.includes(kind))
     .map(row => {
-      const name = label(row.names, locale);
+      // Use the current spelling even when the server catalogue still has a localized older name.
+      const name = row.id === 'city-q23430' ? 'Ulaanbaatar' : label(row.names, locale);
       const region = kind === 'city' && countries.get(row.country_ids?.value?.[0]);
       const value = region ? name + ', ' + region : name;
       return { key: row.id, value, label: value, search: searchKey(value) };

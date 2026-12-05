@@ -4121,7 +4121,7 @@
     "iso3": "MNG",
     "nome_pt": "Mongólia",
     "nome_en": "Mongolia",
-    "capital": "Ulan Bator",
+    "capital": "Ulaanbaatar",
     "continente": "asia",
     "bandeira_url": "/flags/mn.svg",
     "coordenadas_centro": [
@@ -4134,6 +4134,7 @@
       "MN"
     ],
     "capitais_aceitas": [
+      "Ulaanbaatar",
       "Ulan Bator"
     ],
     "coordenadas_capital": [

@@ -312,7 +312,7 @@ export const capitalTranslations = {
   "Valletta": "Valletta",
   "Naypyidaw": "Naypyidaw",
   "Podgorica": "Podgorica",
-  "Ulan Bator": "Ulan Bator",
+  "Ulaanbaatar": "Ulaanbaatar",
   "Saipan": "Saipan",
   "Maputo": "Maputo",
   "Nouakchott": "Nouakchott",
