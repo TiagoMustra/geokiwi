@@ -85,7 +85,7 @@
     "TJK": "Duchambé",
     "TKM": "Asgabate",
     "UZB": "Tashkent",
-    "MNG": "Ulan Bator",
+    "MNG": "Ulaanbaatar",
     "BTN": "Timbu",
     "MDV": "Malé",
     "TLS": "Díli",
@@ -147,6 +147,7 @@
     "PYF": "Papeete"
   },
   "capitalAliases": {
+    "MNG": ["Ulan Bator"],
     "USA": [
       "Washington",
       "Washington DC",
