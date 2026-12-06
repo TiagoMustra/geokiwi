@@ -3,7 +3,7 @@ dist/
 .sites-runtime/
 .DS_Store
 *.log
-AGENTS.md/
+AGENTS.md
 .wrangler/
 releases/
 
