@@ -5,7 +5,7 @@ export const LocaleContext = createContext({locale:'en',setLocale:()=>{}});
 export function LocaleProvider({children}) {
   const [locale,updateLocale]=useState(readLocale);
   const setLocale=value=>updateLocale(value==='en'?'en':'pt');
-  useEffect(()=>{saveLocale(locale);document.documentElement.lang=locale==='en'?'en':'pt-PT';document.title=locale==='en'?'GeoKiwi — Explore geography':'GeoKiwi — O teu mundo de geografia';},[locale]);
+  useEffect(()=>{saveLocale(locale);document.documentElement.lang=locale==='en'?'en':'pt-PT';},[locale]);
   const value=useMemo(()=>({locale,setLocale}),[locale]);
   return createElement(LocaleContext.Provider,{value},children);
 }
