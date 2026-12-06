@@ -5773,7 +5773,7 @@
     "iso3": "SWZ",
     "nome_pt": "Essuatíni",
     "nome_en": "Eswatini",
-    "capital": "Lobamba",
+    "capital": "Mbabane",
     "continente": "africa",
     "bandeira_url": "/flags/sz.svg",
     "coordenadas_centro": [
@@ -5793,12 +5793,12 @@
       "Suazilândia"
     ],
     "capitais_aceitas": [
-      "Lobamba",
-      "Mbabane"
+      "Mbabane",
+      "Lobamba"
     ],
     "coordenadas_capital": [
-      31.2,
-      -26.46667
+      31.13333,
+      -26.31667
     ],
     "isCountry": true
   },
