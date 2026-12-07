@@ -13322,8 +13322,8 @@
       "inputType": "TRUE_FALSE",
       "category": "cities",
       "prompt": {
-        "pt": "Comparando os centros das cidades, Nova Iorque fica mais a sul do que Roma.",
-        "en": "Comparing the city centres, New York lies farther south than Rome."
+        "pt": "Nova Iorque fica mais a sul do que Roma.",
+        "en": "New York lies farther south than Rome."
       },
       "explanation": {
         "pt": "Nova Iorque: 40,722° N; Roma: 41,898° N. O primeiro ponto fica mais a sul.",
@@ -13352,8 +13352,8 @@
       "inputType": "TRUE_FALSE",
       "category": "cities",
       "prompt": {
-        "pt": "Comparando os centros das cidades, Londres fica mais a norte do que Vancouver.",
-        "en": "Comparing the city centres, London lies farther north than Vancouver."
+        "pt": "Londres fica mais a norte do que Vancouver.",
+        "en": "London lies farther north than Vancouver."
       },
       "explanation": {
         "pt": "Londres: 51,502° N; Vancouver: 49,275° N. O primeiro ponto fica mais a norte.",
