@@ -17,6 +17,7 @@ import ResultsScreen from './ResultsScreen.jsx';
 import LanguageControl from './LanguageControl.jsx';
 
 const noop = () => {};
+const compactPlayViewport = '(max-width: 680px)';
 
 export default function Game({ config, onExit, onFinish, onReplay, onRetry = noop, sound, highScores, onKeepCorrectChange, mapView = 'flat', onMapViewChange, initialGame, onCheckpoint = noop, storageAvailable = true, paused = false, soundEnabled = false, onSoundChange = noop, suggestionsEnabled = true, onSuggestionsChange = noop }) {
   const [game, dispatch] = useReducer(gameReducer, initialGame || config, value => value.queue ? value : createGame({ ...value, pool: getPool(value.region) }));
@@ -26,6 +27,7 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
   const [showSettings, setShowSettings] = useState(false);
   const [showRestart, setShowRestart] = useState(false);
   const inputRef = useRef(null);
+  const screenRef = useRef(null);
   const [reading, setReading] = useState(false);
   const [hidden, setHidden] = useState(false);
   const savedRef = useRef(false);
@@ -60,8 +62,33 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
   }, [game.finished, game, onFinish]);
   useEffect(() => {
     answerLock.current = false; setInput(''); setReading(false);
-    if (mode.input && !game.finished) inputRef.current?.focus({ preventScroll: true });
+    if (mode.input && !game.finished && !window.matchMedia(compactPlayViewport).matches) {
+      inputRef.current?.focus({ preventScroll: true });
+    }
   }, [game.index, game.finished, mode.input]);
+  useEffect(() => {
+    const screen = screenRef.current;
+    const viewport = window.visualViewport;
+    if (!screen || !viewport || !mode.input) return;
+
+    const compact = window.matchMedia(compactPlayViewport);
+    function positionAnswer() {
+      const covered = compact.matches && viewport.scale === 1
+        ? Math.max(0, screen.getBoundingClientRect().bottom - viewport.height - viewport.offsetTop) : 0;
+      screen.style.setProperty('--play-keyboard-inset', `${Math.round(covered)}px`);
+    }
+
+    positionAnswer();
+    viewport.addEventListener('resize', positionAnswer);
+    viewport.addEventListener('scroll', positionAnswer);
+    compact.addEventListener('change', positionAnswer);
+    return () => {
+      viewport.removeEventListener('resize', positionAnswer);
+      viewport.removeEventListener('scroll', positionAnswer);
+      compact.removeEventListener('change', positionAnswer);
+    };
+  }, [game.finished, mode.input]);
+
   useEffect(() => {
     if (!result) return;
     setFlash({ id: mode.input ? target.id : result.value, correct: result.correct });
@@ -96,7 +123,14 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
     </ResultsScreen>;
   }
 
-  return <main className={`game-screen play-screen accent-${mode.color}`}>
+  const mapViewControl = <MapViewControl compact value={mapView} onChange={onMapViewChange} />;
+  const answerOptions = <>
+    <KeepCorrectControl compact checked={game.keepCorrect} onChange={changeKeepCorrect} />
+    {mode.input && <SuggestionsControl checked={suggestionsEnabled} onChange={onSuggestionsChange} />}
+  </>;
+
+  return <main ref={screenRef} className={`game-screen play-screen world-map-play accent-${mode.color}`}
+    data-typed={mode.input || undefined} data-feedback={Boolean(result) || undefined}>
     {result && <PointsBurst points={result.correct ? POINTS : 0} placement={result.correct ? 'upper' : undefined} />}
     <div className="game-map-area"><MapComponent queue={game.queue} region={game.region} target={target} typed={mode.input} showCapitalPin={mode.id === 4} keepCorrect={game.keepCorrect} solved={correctAnswers.map(answer => answer.country.id)} flash={flash} onCountryClick={answer} disabled={Boolean(result) || paused || showExit || showSettings || showRestart} reveal={result ? { country: target, correct: result.correct, showCapital: game.mode >= 3 } : null} />
     </div>
@@ -111,10 +145,24 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
       {sharedCapital && <span className="play-capital-context">{REGIONS.find(r => r.id === target.continente)?.name}</span>}
       {mode.input && <div className="play-input-row"><form onSubmit={event => { event.preventDefault(); answer(input); }}><label className="sr-only" htmlFor="answer-input">{mode.id === 2 ? 'Nome do país' : 'Nome da capital'}</label><AnswerInput value={input} onChange={setInput} onSelect={answer} inputRef={inputRef} pool={game.queue} mode={game.mode} enabled={suggestionsEnabled} disabled={Boolean(result)} /><button aria-label="Confirmar resposta" disabled={Boolean(result) || !input.trim()} type="submit"><Icon name="enter" size={19} /></button></form><button className="play-skip" type="button" onClick={skip} disabled={Boolean(result)} title="Saltar e revelar a resposta" aria-label="Saltar pergunta e revelar a resposta">SALTAR</button></div>}
     </section>
-    <div className="play-controls"><div className="play-controls-top"><MapViewControl compact value={mapView} onChange={onMapViewChange} /><button className="play-settings-button" aria-label="Opções de jogo" title="Opções de jogo" onClick={() => setShowSettings(true)}><Icon name="settings" size={18} /></button></div><RestartButton onClick={() => setShowRestart(true)} /><KeepCorrectControl compact checked={game.keepCorrect} onChange={changeKeepCorrect} />{mode.input && <SuggestionsControl checked={suggestionsEnabled} onChange={onSuggestionsChange} />}<div className="play-scope" title={game.legacyQueue ? 'Partida antiga: inclui territórios. Para jogar apenas com países, inicia uma nova partida no menu.' : 'A lista de destinos é escolhida antes de começar a partida.'}>{game.legacyQueue ? 'PARTIDA ANTIGA · COM TERRITÓRIOS' : game.includeTerritories ? 'COM TERRITÓRIOS' : 'SÓ PAÍSES'}</div></div>
+    <div className="play-controls">
+      <div className="play-controls-top">
+        {mapViewControl}
+        <button type="button" className="play-settings-button" aria-label="Opções de jogo" title="Opções de jogo"
+          aria-haspopup="dialog" onClick={() => setShowSettings(true)}><Icon name="settings" size={18} /></button>
+      </div>
+      <RestartButton onClick={() => setShowRestart(true)} />
+      {answerOptions}
+      <div className="play-scope" title={game.legacyQueue ? 'Partida antiga: inclui territórios. Para jogar apenas com países, inicia uma nova partida no menu.' : 'A lista de destinos é escolhida antes de começar a partida.'}>{game.legacyQueue ? 'PARTIDA ANTIGA · COM TERRITÓRIOS' : game.includeTerritories ? 'COM TERRITÓRIOS' : 'SÓ PAÍSES'}</div>
+    </div>
     {!result && game.index === 0 && <p className="play-first-tip">{mode.id === 4 ? 'O pin marca a capital.' : mode.input ? 'Observa o território em destaque.' : 'Clica no mapa para responder.'}</p>}
     {result && <div className={`play-feedback ${result.correct ? 'is-correct' : 'is-wrong'}`} role="status"><Icon name={result.correct ? 'check' : 'close'} size={22} /><div><EarnedPoints points={result.correct?POINTS:0}>{result.skipped?' · SALTADA':''}</EarnedPoints><p>{game.mode >= 3 ? `${target.capital} · ${target.nome_pt}` : target.nome_pt}{!result.correct && !mode.input && byId[result.value] ? ` — escolheste ${byId[result.value].nome_pt}` : ''}</p></div><button aria-pressed={reading} aria-label={reading ? 'Continuar o jogo' : 'Pausar para ler a resposta'} onClick={() => setReading(value => !value)}><Icon name={reading ? 'play' : 'pause'} size={17} /><span>{reading ? 'CONTINUAR' : 'PAUSAR'}</span></button><div className="play-countdown" aria-label={reading ? 'Em pausa' : 'Próxima pergunta automática'}>{!reading && !paused && !showExit && !showSettings && !hidden && <i key={`${game.index}-${reading}`} style={{ animationDuration: `${feedbackDuration(result)}ms` }} />}</div><span className="sr-only">{reading ? 'EM PAUSA' : 'A PRÓXIMA PERGUNTA VEM JÁ'}</span></div>}
-    {showSettings && <Modal title="Opções de jogo" onClose={() => setShowSettings(false)}><div className="play-settings-content"><p>Jogo {mode.id} · {mode.title} · {region.name}</p><p><strong>{game.legacyQueue ? 'Partida antiga: com territórios' : game.includeTerritories ? 'Com territórios' : 'Só países'}</strong>. {game.legacyQueue ? 'Esta partida mantém a lista original. Para jogar só com países, guarda e sai e começa uma partida nova no menu.' : 'A escolha de incluir territórios aplica-se ao começar um jogo novo.'}</p><div className="play-preferences"><LanguageControl /><button className="secondary-button" aria-pressed={soundEnabled} onClick={() => onSoundChange(!soundEnabled)}><Icon name={soundEnabled ? 'volume' : 'muted'} size={18} />{soundEnabled ? 'SOM LIGADO' : 'SOM DESLIGADO'}</button></div><p role="status">{storageAvailable ? 'PROGRESSO GUARDADO AUTOMATICAMENTE neste navegador.' : 'O navegador bloqueou a gravação. O progresso fica apenas nesta sessão.'}</p><div className="modal-actions"><button className="primary-button" onClick={() => setShowSettings(false)}>CONTINUAR A JOGAR</button></div></div></Modal>}
+    {showSettings && <Modal title="Opções de jogo" onClose={() => setShowSettings(false)}><div className="play-settings-content"><p>Jogo {mode.id} · {mode.title} · {region.name}</p>
+      <div className="mobile-play-options">
+        {mapViewControl}
+        {answerOptions}
+        <RestartButton onClick={() => { setShowSettings(false); setShowRestart(true); }} />
+      </div><p><strong>{game.legacyQueue ? 'Partida antiga: com territórios' : game.includeTerritories ? 'Com territórios' : 'Só países'}</strong>. {game.legacyQueue ? 'Esta partida mantém a lista original. Para jogar só com países, guarda e sai e começa uma partida nova no menu.' : 'A escolha de incluir territórios aplica-se ao começar um jogo novo.'}</p><div className="play-preferences"><LanguageControl /><button className="secondary-button" aria-pressed={soundEnabled} onClick={() => onSoundChange(!soundEnabled)}><Icon name={soundEnabled ? 'volume' : 'muted'} size={18} />{soundEnabled ? 'SOM LIGADO' : 'SOM DESLIGADO'}</button></div><p role="status">{storageAvailable ? 'PROGRESSO GUARDADO AUTOMATICAMENTE neste navegador.' : 'O navegador bloqueou a gravação. O progresso fica apenas nesta sessão.'}</p><div className="modal-actions"><button className="primary-button" onClick={() => setShowSettings(false)}>CONTINUAR A JOGAR</button></div></div></Modal>}
     {showRestart && <Modal title="Reiniciar esta partida?" onClose={() => setShowRestart(false)}><p>O progresso desta partida será substituído por uma nova ordem. As estatísticas e recordes mantêm-se.</p><div className="modal-actions"><button className="primary-button" onClick={() => setShowRestart(false)}>CONTINUAR PARTIDA</button><button className="secondary-button" onClick={onReplay}>REINICIAR AGORA</button></div></Modal>}
     {showExit && <Modal title="Fazer uma pausa?" onClose={() => setShowExit(false)}><p>O progresso fica guardado automaticamente neste navegador, incluindo a ordem dos países, os pontos e os acertos. Podes retomar esta partida no cartão do jogo e da região.</p><div className="modal-actions"><button className="primary-button" onClick={() => setShowExit(false)}>CONTINUAR JOGANDO</button><button className="secondary-button" onClick={() => { onCheckpoint(game); onExit(); }}>GUARDAR E VOLTAR AO MENU</button></div></Modal>}
   </main>;
