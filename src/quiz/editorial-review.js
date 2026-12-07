@@ -92,8 +92,8 @@ export function curateQuizQuestions(authored){
   ];
   for(const id of Object.keys(quizRetirements))original(id);
   const promptEdits={
-    'tf-latitude-new-york-south-rome':text('Comparando os centros das cidades, Nova Iorque fica mais a sul do que Roma.','Comparing the city centres, New York lies farther south than Rome.'),
-    'tf-latitude-london-north-vancouver':text('Comparando os centros das cidades, Londres fica mais a norte do que Vancouver.','Comparing the city centres, London lies farther north than Vancouver.'),
+    'tf-latitude-new-york-south-rome':text('Nova Iorque fica mais a sul do que Roma.','New York lies farther south than Rome.'),
+    'tf-latitude-london-north-vancouver':text('Londres fica mais a norte do que Vancouver.','London lies farther north than Vancouver.'),
   };
   const active=authored.filter(q=>!Object.hasOwn(quizRetirements,q.id)).map(q=>promptEdits[q.id]?{...q,prompt:promptEdits[q.id]}:q).concat(additions);
   const activeIds=new Set(active.map(q=>q.id));

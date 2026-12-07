@@ -38,9 +38,9 @@ Cada pergunta inclui a tradução inglesa, a solução, a explicação e as font
 
 ### tf-latitude-new-york-south-rome
 
-**PT:** Comparando os centros das cidades, Nova Iorque fica mais a sul do que Roma.
+**PT:** Nova Iorque fica mais a sul do que Roma.
 
-**EN:** Comparing the city centres, New York lies farther south than Rome.
+**EN:** New York lies farther south than Rome.
 
 **Resposta:** Verdadeiro
 
@@ -56,9 +56,9 @@ Cada pergunta inclui a tradução inglesa, a solução, a explicação e as font
 
 ### tf-latitude-london-north-vancouver
 
-**PT:** Comparando os centros das cidades, Londres fica mais a norte do que Vancouver.
+**PT:** Londres fica mais a norte do que Vancouver.
 
-**EN:** Comparing the city centres, London lies farther north than Vancouver.
+**EN:** London lies farther north than Vancouver.
 
 **Resposta:** Verdadeiro
 

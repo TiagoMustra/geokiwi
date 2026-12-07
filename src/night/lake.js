@@ -10,6 +10,7 @@ const openingHold = 350;
 const openingArrival = 1550;
 const defaultPalette = [30, 100, 85, 60, 10];
 const locations = [[.24, .26], [.71, .56], [.51, .82], [.86, .19], [.075, .65]];
+const mobileLocations = [[.26, .24], [.69, .67], [.48, .20], [.92, .28], [.06, .68]];
 
 function paintPine(ctx, x, base, height, ink, rim, seed) {
   const random = randomFrom(seed);
@@ -160,14 +161,15 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
   function populate() {
     if (!width) return;
     const mobile = narrow.matches;
-    const [left, right] = mobile ? [.14, .86] : [.15, .86];
+    const [left, right] = mobile ? [.07, .93] : [.15, .86];
     bounds = { minX: width * left, maxX: width * right,
       minY: bounds?.minY ?? SCENE_HEIGHT * .43, maxY: bounds?.maxY ?? SCENE_HEIGHT * .55 };
-    const points = homePoints ?? defaultPalette.slice(0, mobile ? 3 : 5);
+    const points = homePoints ?? defaultPalette;
+    const positions = mobile ? mobileLocations : locations;
     bodies = points.flatMap((score, index) => {
       const tier = tierFor(score);
       if (!tier) return [];
-      const [rx, ry] = locations[index];
+      const [rx, ry] = positions[index];
       const x = bounds.minX + (bounds.maxX - bounds.minX) * rx;
       const y = bounds.minY + (bounds.maxY - bounds.minY) * ry;
       const radius = 4 + tier.width * .37;
