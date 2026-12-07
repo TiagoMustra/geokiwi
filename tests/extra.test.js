@@ -86,6 +86,17 @@ test('municipality typing has separate saves and records for the same district s
   assert.equal(readExtraRecord('municipios', mapScope, memory), 0);
 });
 
+test('US state typing saves and records independently of the map game', () => {
+  const mapScope = extraScope('estados');
+  const typedScope = extraScope('estados', 'mundo', false, null, true);
+  assert.notEqual(typedScope, mapScope);
+  const memory = storage();
+  writeExtra('estados', typedScope, { queue: ['02'], answers: [] }, memory);
+  saveExtraRecord('estados', typedScope, 100, memory);
+  assert.equal(readExtra('estados', mapScope, memory), null);
+  assert.equal(readExtraRecord('estados', mapScope, memory), 0);
+});
+
 test('each mainland district selects all and only its own municipalities',()=>{
  const fs=JSON.parse(readFileSync(new URL('../public/maps/municipios.json',import.meta.url))).features;
  for(let n=1;n<=18;n++){

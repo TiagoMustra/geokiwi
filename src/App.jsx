@@ -297,7 +297,7 @@ export default function App() {
         onDaily={openDaily} moving={pan} onChallengeStart={startChallenge} onExtraStart={startExtra}
         districtSelection={districtSelection} onDistrictSelectionChange={setDistrictSelection}
         typedDistrictSelection={typedDistrictSelection} onTypedDistrictSelectionChange={setTypedDistrictSelection}
-        initialCategory={districtSelection?.length || typedDistrictSelection?.length || lastExtraKind.current === 'municipios' ? 'regionais' : null}
+        initialCategory={districtSelection?.length || typedDistrictSelection?.length || ['municipios', 'estados'].includes(lastExtraKind.current) ? 'regionais' : null}
         includeTerritories={includeTerritories} setIncludeTerritories={setIncludeTerritories} saves={activity.saves}
         onResume={resume} difficulty={difficulty}
         scores={scores} onStart={start} />}

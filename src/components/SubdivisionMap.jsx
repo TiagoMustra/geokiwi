@@ -5,7 +5,7 @@ import { Icon } from './Icon.jsx';
 
 const mapWidth = 1100, mapHeight = 650;
 const mainlandExtent = [[340, 35], [840, 585]];
-const portugalExtents = { continente: mainlandExtent, acores: [[25, 430], [310, 580]], madeira: [[845, 460], [1075, 590]] };
+const portugalExtents = { continente: mainlandExtent, acores: [[110, 430], [395, 580]], madeira: [[750, 460], [980, 590]] };
 const islandExtents = { acores: [[55, 70], [660, 575]], madeira: [[710, 70], [1045, 575]] };
 const focusedExtent = [[80, 25], [1020, 625]];
 const collection = features => ({ type: 'FeatureCollection', features });
@@ -60,7 +60,7 @@ export default function SubdivisionMap({ kind, features, districts = null, onCho
     if (!target) return zoomIdentity;
     const [[left, top], [right, bottom]] = target.path.bounds(largestMunicipalityPolygons([target.feature]));
     if (![left, top, right, bottom].every(Number.isFinite)) return zoomIdentity;
-    // Keep neighboring municipalities visible, even for the smallest targets.
+    // Keep the area around the target visible, even for small subdivisions.
     const scale = Math.max(1, Math.min(7, 0.34 / Math.max((right - left) / mapWidth, (bottom - top) / mapHeight)));
     return zoomIdentity.translate(mapWidth / 2, mapHeight / 2).scale(scale)
       .translate(-(left + right) / 2, -(top + bottom) / 2);
