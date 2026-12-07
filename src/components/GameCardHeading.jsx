@@ -12,6 +12,7 @@ const artwork = {
   8: {icon:'map',badge:'pin',pt:'EXPLORAR E APROXIMAR',en:'EXPLORE AND PIN'},
   10: {icon:'stadium',badge:'pin',pt:'LOCALIZAR O ESTÁDIO',en:'PINPOINT THE STADIUM'},
   9: {icon:'book',badge:'help',pt:'QUIZ DE GEOGRAFIA',en:'GEOGRAPHY QUIZ'},
+  11: {icon:'map',badge:'keyboard',pt:'ESCREVER O CONCELHO',en:'TYPE THE MUNICIPALITY'},
 };
 export const CARD_TITLES={1:'Encontra o país',2:'Escreve o país',3:'País pela capital',4:'Escreve a capital'};
 

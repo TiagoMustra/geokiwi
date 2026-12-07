@@ -1,9 +1,9 @@
 import { PointsBurst, EarnedPoints } from './PointsFeedback.jsx';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import municipalities from '../data/municipios-index.json';
 import { districts as districtNames, islandRegions } from '../data/districts.js';
 import { features, getPool } from '../data/index.js';
-import { makeQueue, feedbackDuration, POINTS } from '../lib/game.js';
+import { makeQueue, feedbackDuration, normalizeAnswer, POINTS } from '../lib/game.js';
 import { capitalDistance, scoreCapitalGuess, migrateCapitalGame, readExtra, writeExtra, removeExtra, readExtraRecord, readCapitalRecord, saveExtraRecord, extraScope, extraQueueIds, loadMunicipalityFeatures } from '../lib/extra-game.js';
 import { Icon, KiwiMark } from './Icon.jsx';
 import KeepCorrectControl from './KeepCorrectControl.jsx';
@@ -11,6 +11,8 @@ import Modal from './Modal.jsx';
 import SubdivisionMap from './SubdivisionMap.jsx';
 import ProximityMap from './ProximityMap.jsx';
 import PlayScore from './PlayScore.jsx';
+import SuggestionInput from './SuggestionInput.jsx';
+import { getMunicipalitySuggestions } from '../lib/suggestions.js';
 import RestartButton from './RestartButton.jsx';
 import ResultsScreen from './ResultsScreen.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
@@ -23,14 +25,16 @@ function validSaved(saved, ids) {
 }
 export default function ExtraGame({ config, onExit, keepCorrectInitial = true }) {
   const {countryName,capitalName}=useLocale();
-  const { kind, region = 'mundo', includeTerritories = false, resume = false, districts: districtSelection = null } = config;
+  const { kind, region = 'mundo', includeTerritories = false, resume = false, districts: districtSelection = null, typed = false } = config;
   const [data, setData] = useState(null), [game, setGame] = useState(null), [error, setError] = useState('');
   const [districtLines, setDistrictLines] = useState(null);
   const [confirm, setConfirm] = useState(false);
+  const [input, setInput] = useState('');
+  const inputRef = useRef(null);
   const isCapital = kind === 'capitais';
   const isMunicipal = kind === 'municipios';
   const trainingDistricts = isMunicipal && Boolean(districtSelection?.length);
-  const saveRegion = extraScope(kind, region, includeTerritories, districtSelection);
+  const saveRegion = extraScope(kind, region, includeTerritories, districtSelection, typed);
   const recordScope = isCapital ? `${saveRegion}:sem-verde:v2` : `${saveRegion}:${game?.usedMapHints ? 'normal' : 'dificil'}`;
   useEffect(() => {
     let active = true;
@@ -57,13 +61,13 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
     [trainingDistricts, kind, data, districtSelection]);
   const target = game && lookup[game.queue[game.index]];
   const result = game?.answers[game.index];
-  const targetName = kind === 'municipios' && target ? municipalities.find(item => item.id === String(target.id))?.label || target.properties.name : target?.properties?.name;
+  const targetName = isMunicipal && target ? municipalities.find(item => item.id === String(target.id))?.label || target.properties.name : target?.properties?.name;
   useEffect(() => {
     if (!result || confirm || game.finished) return;
     let duration = feedbackDuration(result);
     if (isCapital && result.correct) duration = 2600;
-    // Match the two 1 s cycles of reveal-subdivision in play.css.
-    if (!isCapital && !result.correct) duration = 2000;
+    if (typed && !result.correct) duration = 1500;
+    else if (!isCapital && !result.correct) duration = 2000; // Two cycles of reveal-subdivision in play.css.
     const timer = setTimeout(() => {
       if (game.index + 1 < game.queue.length) {
         setGame(g => ({ ...g, index: g.index + 1 }));
@@ -74,11 +78,30 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
       setGame(g => ({ ...g, finished: true, newRecord }));
     }, duration);
     return () => clearTimeout(timer);
-  }, [result, confirm, isCapital, game, kind, recordScope, saveRegion]);
+  }, [result, confirm, isCapital, typed, game, kind, recordScope, saveRegion]);
+  const round = game?.index;
+  const acceptingInput = typed && Boolean(target) && !game.finished && !result && !confirm;
+  useEffect(() => { setInput(''); }, [round]);
+  useEffect(() => {
+    if (acceptingInput) inputRef.current?.focus({ preventScroll: true });
+  }, [acceptingInput, round]);
+
   if (error) return <main className="results-page"><p>{error}</p><button className="secondary-button" onClick={onExit}>VOLTAR AO MENU</button></main>;
   if (!game || !target) return <main className="results-page"><p>A preparar o mapa…</p></main>;
   const answer = (value, clickedCountryId = null) => {
     if (result || game.finished || confirm) return;
+    if (typed) {
+      const normalized = value === null ? null : normalizeAnswer(value);
+      if (normalized === '') return;
+      // The catalogue adds a region to the two Lagoas to distinguish suggestions.
+      const correct = normalized === normalizeAnswer(targetName) || normalized === normalizeAnswer(targetName.split(' (')[0]);
+      setGame(g => g.answers.length > g.index ? g : {
+        ...g,
+        score: g.score + (correct ? POINTS : 0),
+        answers: [...g.answers, { id: String(target.id), value, correct, skipped: value === null }],
+      });
+      return;
+    }
     if (!isCapital && (!lookup[String(value)] || playableIds && !playableIds.includes(String(value)))) return;
     if (isCapital) {
       const distance=capitalDistance(value,target.coordenadas_capital);
@@ -93,10 +116,10 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
   const wrong=game.answers.filter(a=>!a.correct).map(a=>String(a.id));
   const streak = game.answers.reduce((count, answer) => answer.correct ? count + 1 : 0, 0);
   const earnedPoints = isCapital ? result?.points ?? 0 : result?.correct ? POINTS : 0;
-  const flash=result && !isCapital ? {id:result.value,targetId:String(target.id),correct:result.correct} : null;
+  const flash=result && !isCapital ? {id:typed ? String(target.id) : result.value,targetId:String(target.id),correct:result.correct} : null;
   const reviewPoints=isCapital&&game.finished?game.answers.map(a=>({coordinates:lookup[a.id].coordenadas_capital,correct:a.correct,label:`${capitalName(lookup[a.id])} · ${countryName(lookup[a.id])} · ${a.points}/100`})):null;
   const map = isCapital ? <ProximityMap region={region} disabled={Boolean(result)||game.finished||confirm} onPointClick={answer} guessPoint={!game.finished ? result?.guess : null} reviewPoints={reviewPoints} reveal={result && !game.finished ? {country:target,correct:result.correct,showCapital:true} : null} />
-    : <SubdivisionMap kind={kind} features={data} districts={districtLines} playableIds={playableIds} answered={Boolean(result)||game.finished||confirm} onChoose={answer} solved={correct} wrong={game.finished?wrong:[]} flash={game.finished ? null : flash} keepCorrect={game.finished || game.keepCorrect} review={game.finished} focusIds={game.queue} />;
+    : <SubdivisionMap kind={kind} features={data} districts={districtLines} playableIds={playableIds} answered={Boolean(result)||game.finished||confirm} onChoose={answer} solved={correct} wrong={game.finished?wrong:[]} flash={game.finished ? null : flash} keepCorrect={game.finished || game.keepCorrect} review={game.finished} focusIds={game.queue} targetId={typed && !game.finished ? String(target.id) : null} />;
   const newQueue = () => extraQueueIds(kind, data, districtSelection);
   if (game.finished) {
     const areas = [...districtNames, ...islandRegions];
@@ -105,7 +128,7 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
       ? areas.find(area => area.id === districtSelection[0])?.label
       : `${districtSelection.length} ${areaLabel}`);
     const context = area ? `${area} · ${game.queue.length} concelhos` : `${game.queue.length} rondas`;
-    return <ResultsScreen answers={game.answers} title={titles[kind]} context={context} score={game.score} correct={correct.length} total={game.queue.length}
+    return <ResultsScreen answers={game.answers} title={typed ? 'Escreve o concelho' : titles[kind]} context={context} score={game.score} correct={correct.length} total={game.queue.length}
       mistakes={wrong.length} newRecord={game.newRecord} onRetry={() => setGame(initial(wrong,game.keepCorrect,true))}
       onReplay={() => setGame(initial(newQueue(),game.keepCorrect))} onExit={onExit} map={map}
       mapNote={isCapital ? 'Vermelho: fora do país ou a mais de 100 km' : 'Vermelho: erros · Verde: acertos'} />;
@@ -118,11 +141,25 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
       <PlayScore score={game.score} streak={streak} />
       <div className="play-round"><span>RONDA</span><strong>{game.index + 1}<small>/{game.queue.length}</small></strong></div>
     </div>
-    <section key={`${game.queue[game.index]}:${game.index}`} className="play-question">
-      <span className="play-instruction">{isCapital ? 'COLOCA O PIN O MAIS PERTO POSSÍVEL' : isMunicipal ? 'ENCONTRA O CONCELHO' : 'ENCONTRA O ESTADO'}</span>
-      <h1 translate={isMunicipal ? 'no' : undefined} lang={isMunicipal ? 'pt-PT' : undefined}>
+    <section key={`${game.queue[game.index]}:${game.index}`} className={`play-question${typed ? ' has-input' : ''}`}>
+      <span className="play-instruction">{isCapital ? 'COLOCA O PIN O MAIS PERTO POSSÍVEL' : typed ? 'NOME DO CONCELHO' : isMunicipal ? 'ENCONTRA O CONCELHO' : 'ENCONTRA O ESTADO'}</span>
+      {typed ? <>
+        <h1 className="sr-only">Que concelho é este?</h1>
+        <div className="play-input-row">
+          <form onSubmit={event => { event.preventDefault(); answer(input); }}>
+            <SuggestionInput inputRef={inputRef} label="Nome do concelho" placeholder="Nome do concelho…"
+              value={input} onChange={setInput} onSelect={answer} disabled={Boolean(result) || confirm}
+              items={getMunicipalitySuggestions(municipalities, input)} />
+            <button type="submit" aria-label="Confirmar resposta" disabled={Boolean(result) || !input.trim()}>
+              <Icon name="enter" size={19} />
+            </button>
+          </form>
+          <button className="play-skip" type="button" onClick={() => answer(null)} disabled={Boolean(result)}
+            aria-label="Saltar pergunta e revelar a resposta">SALTAR</button>
+        </div>
+      </> : <h1 translate={isMunicipal ? 'no' : undefined} lang={isMunicipal ? 'pt-PT' : undefined}>
         {isCapital ? `${target.capital} · ${target.nome_pt}` : targetName}
-      </h1>
+      </h1>}
     </section>
     <div className="play-controls">
       <RestartButton onClick={() => setConfirm(true)} />
@@ -138,7 +175,7 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
         {isCapital
           ? <p>{`${target.capital} · ${target.nome_pt} · ${result.inCountry ? 'No país certo' : 'Fora do país · máximo 25 pontos'}`}</p>
           : <p><span translate={isMunicipal ? 'no' : undefined} lang={isMunicipal ? 'pt-PT' : undefined}>{targetName}</span>
-            {isMunicipal && !result.correct ? ' · resposta a amarelo' : ''}</p>}
+            {isMunicipal && !typed && !result.correct ? ' · resposta a amarelo' : ''}</p>}
       </div>
     </div>}
     {confirm && <Modal title="Reiniciar esta partida?" onClose={() => setConfirm(false)}>
@@ -146,6 +183,7 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
       <div className="modal-actions">
         <button className="primary-button" onClick={() => setConfirm(false)}>CONTINUAR</button>
         <button className="secondary-button" onClick={() => {
+          setInput('');
           setGame(initial(game.practice ? game.queue : newQueue(), game.keepCorrect, game.practice));
           setConfirm(false);
         }}>REINICIAR</button>

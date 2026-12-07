@@ -73,12 +73,13 @@ function districtList(selection) {
 }
 
 /** Keep the same save key for a single district as in earlier versions. */
-export function extraScope(kind, region = 'mundo', includeTerritories = false, districtSelection = null) {
+export function extraScope(kind, region = 'mundo', includeTerritories = false, districtSelection = null, typed = false) {
   if (kind === 'capitais') return `${region}:${includeTerritories ? 'territorios' : 'paises'}`;
   if (kind === 'municipios') {
     const ids = districtList(districtSelection);
-    if (ids.length === 1) return `${region}:distrito:${ids[0]}`;
-    if (ids.length > 1) return `${region}:distritos:${ids.join('+')}`;
+    const scope = ids.length > 1 ? `${region}:distritos:${ids.join('+')}`
+      : ids.length === 1 ? `${region}:distrito:${ids[0]}` : region;
+    return typed ? `${scope}:escrever` : scope;
   }
   return region;
 }

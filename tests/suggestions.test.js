@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { getNameSuggestions, nextSuggestionIndex } from '../src/lib/suggestions.js';
+import { getMunicipalitySuggestions, getNameSuggestions, nextSuggestionIndex } from '../src/lib/suggestions.js';
 import { matchesAnswer, readSuggestions, saveSuggestions, readTheme, saveTheme, readMapView, saveMapView, readKeepCorrect, saveKeepCorrect } from '../src/lib/game.js';
 import { createFlatGraticule, createFlatProjection } from '../src/lib/map.js';
 import { geoPath } from 'd3';
@@ -57,6 +57,13 @@ test('autocomplete offers just Lisboa in Portuguese and Lisbon in English', () =
   }
   assert.deepEqual(getNameSuggestions(portugal, 4, 'lisbon', 6, 'pt'), []);
   assert.deepEqual(getNameSuggestions(portugal, 4, 'lisboa', 6, 'en'), []);
+});
+
+test('municipality suggestions keep Portuguese names and distinguish the two Lagoas', () => {
+  const municipalities = JSON.parse(readFileSync(new URL('../src/data/municipios-index.json', import.meta.url)));
+  assert.deepEqual(getMunicipalitySuggestions(municipalities, 'lisb').map(item => item.value), ['Lisboa']);
+  assert.deepEqual(getMunicipalitySuggestions(municipalities, 'alcobac').map(item => item.value), ['Alcobaça']);
+  assert.deepEqual(getMunicipalitySuggestions(municipalities, 'lagoa').map(item => item.value), ['Lagoa (Faro)', 'Lagoa (São Miguel)']);
 });
 
 test('keyboard navigation wraps through suggestions without changing the typed answer', () => {

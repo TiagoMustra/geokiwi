@@ -1,5 +1,5 @@
 import { geoArea, geoDistance, geoOrthographic, geoPath } from 'd3';
-import { COUNTRY_NAME_ZOOM_FACTOR, focusGeometry } from './map.js';
+import { COUNTRY_NAME_ZOOM_FACTOR, TYPED_ANSWER_ZOOM_FACTOR, focusGeometry } from './map.js';
 
 export const REGION_CENTERS = {
   mundo: [0, 15], africa: [20, 0], asia: [95, 25],
@@ -42,7 +42,7 @@ export function getGlobeCamera({ width, height, region = 'mundo', typed = false,
     const size = Math.max((bounds[1][0] - bounds[0][0]) / width, (bounds[1][1] - bounds[0][1]) / height);
     if (Number.isFinite(size) && size > 0) {
       const fit = Math.max(1.15, Math.min(100, 0.6 / size));
-      camera.zoom = fit * (showCapitalPin ? 1 : COUNTRY_NAME_ZOOM_FACTOR);
+      camera.zoom = Math.max(1, fit * TYPED_ANSWER_ZOOM_FACTOR * (showCapitalPin ? 1 : COUNTRY_NAME_ZOOM_FACTOR));
     }
   }
   return camera;

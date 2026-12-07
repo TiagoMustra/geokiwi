@@ -3,7 +3,7 @@ import { geoPath, select, zoom, zoomIdentity, zoomTransform, pointer } from 'd3'
 import { regionIncludes } from '../lib/regions.js';
 import { features, byId } from '../data/index.js';
 import { Icon } from './Icon.jsx';
-import { COUNTRY_NAME_ZOOM_FACTOR, focusGeometry, getRegionTransform, createFlatProjection, getWorldCopies, createFlatGraticule, flatClickCoordinate, microCountryFeatures } from '../lib/map.js';
+import { COUNTRY_NAME_ZOOM_FACTOR, TYPED_ANSWER_ZOOM_FACTOR, focusGeometry, getRegionTransform, createFlatProjection, getWorldCopies, createFlatGraticule, flatClickCoordinate, microCountryFeatures } from '../lib/map.js';
 import { mapPoliticalFeature } from '../lib/catalog.js';
 import { loadDetailedWorld } from '../lib/flat-detail.js';
 import CapitalPin from './CapitalPin.jsx';
@@ -86,7 +86,7 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
     const x0 = pin ? Math.min(left, pin[0]) : left, y0 = pin ? Math.min(top, pin[1]) : top;
     const x1 = pin ? Math.max(right, pin[0]) : right, y1 = pin ? Math.max(bottom, pin[1]) : bottom;
     const fit = Math.min(75, 0.76 / Math.max((x1 - x0) / width, (y1 - y0) / height));
-    const k = Math.max(0.8, fit * (showCapitalPin ? 1 : COUNTRY_NAME_ZOOM_FACTOR));
+    const k = Math.max(0.8, fit * TYPED_ANSWER_ZOOM_FACTOR * (showCapitalPin ? 1 : COUNTRY_NAME_ZOOM_FACTOR));
     const transform = zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     select(svgRef.current).interrupt().transition().duration(reduced ? 0 : 650).call(zoomRef.current.transform, transform);

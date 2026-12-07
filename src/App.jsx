@@ -44,6 +44,8 @@ export default function App() {
   const [storageAvailable, setStorageAvailable] = useState(true);
   const [pendingExtra, setPendingExtra] = useState(null);
   const [districtSelection, setDistrictSelection] = useState(null);
+  const [typedDistrictSelection, setTypedDistrictSelection] = useState(null);
+  const lastExtraKind = useRef(null);
   const [pendingStart, setPendingStart] = useState(null);
   const [extra, setExtra] = useState(null);
   const [config, setConfig] = useState(null);
@@ -183,10 +185,14 @@ export default function App() {
     setConfig({ mode: initialGame.mode, region: initialGame.region, difficulty: initialGame.difficulty, initialGame });
     setPage('home'); setGameId(id => id + 1); window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  function openExtra(next) { setExtra(next); setModal(null); setGameId(id => id + 1); window.scrollTo({top: 0, behavior: 'instant'}); }
-  function startExtra(kind, region, resume, districts = null) {
-    const next = {kind, region, resume, includeTerritories, districts};
-    const scope = extraScope(kind, region, includeTerritories, districts);
+  function openExtra(next) {
+    lastExtraKind.current = next.kind;
+    setExtra(next); setModal(null); setGameId(id => id + 1);
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }
+  function startExtra(kind, region, resume, districts = null, typed = false) {
+    const next = {kind, region, resume, includeTerritories, districts, typed};
+    const scope = extraScope(kind, region, includeTerritories, districts, typed);
     if (!resume && readExtra(kind, scope)) { setPendingExtra(next); setModal('extra-new'); } else openExtra(next);
   }
   function openChallenge(next) { setConfig(null); setExtra(null); setChallenge(next); setModal(null); setGameId(id => id + 1); window.scrollTo({top:0,behavior:'instant'}); }
@@ -290,7 +296,8 @@ export default function App() {
       {homeMounted && <Home
         onDaily={openDaily} moving={pan} onChallengeStart={startChallenge} onExtraStart={startExtra}
         districtSelection={districtSelection} onDistrictSelectionChange={setDistrictSelection}
-        initialCategory={districtSelection?.length ? 'regionais' : null}
+        typedDistrictSelection={typedDistrictSelection} onTypedDistrictSelectionChange={setTypedDistrictSelection}
+        initialCategory={districtSelection?.length || typedDistrictSelection?.length || lastExtraKind.current === 'municipios' ? 'regionais' : null}
         includeTerritories={includeTerritories} setIncludeTerritories={setIncludeTerritories} saves={activity.saves}
         onResume={resume} difficulty={difficulty}
         scores={scores} onStart={start} />}

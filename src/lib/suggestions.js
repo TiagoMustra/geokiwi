@@ -21,6 +21,16 @@ export function getNameSuggestions(pool, mode, query, limit = 6, locale = 'pt') 
     .slice(0, limit);
 }
 
+export function getMunicipalitySuggestions(municipalities, query, limit = 6) {
+  const prefix = normalizeAnswer(query);
+  if (!prefix) return [];
+  return municipalities
+    .filter(({ label }) => normalizeAnswer(label).startsWith(prefix))
+    .sort((a, b) => a.label.localeCompare(b.label, 'pt', { sensitivity: 'base' }))
+    .slice(0, limit)
+    .map(({ id, label }) => ({ key: id, label, value: label }));
+}
+
 export function nextSuggestionIndex(index, key, count) {
   if (!count) return -1;
   if (key === 'ArrowDown') return (index + 1) % count;
