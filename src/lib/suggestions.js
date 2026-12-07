@@ -21,12 +21,12 @@ export function getNameSuggestions(pool, mode, query, limit = 6, locale = 'pt') 
     .slice(0, limit);
 }
 
-export function getMunicipalitySuggestions(municipalities, query, limit = 6) {
+export function getSubdivisionSuggestions(subdivisions, query, locale = 'pt', limit = 6) {
   const prefix = normalizeAnswer(query);
   if (!prefix) return [];
-  return municipalities
+  return subdivisions
     .filter(({ label }) => normalizeAnswer(label).startsWith(prefix))
-    .sort((a, b) => a.label.localeCompare(b.label, 'pt', { sensitivity: 'base' }))
+    .sort((a, b) => a.label.localeCompare(b.label, locale, { sensitivity: 'base' }))
     .slice(0, limit)
     .map(({ id, label }) => ({ key: id, label, value: label }));
 }

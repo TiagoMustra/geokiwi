@@ -81,7 +81,7 @@ export function extraScope(kind, region = 'mundo', includeTerritories = false, d
       : ids.length === 1 ? `${region}:distrito:${ids[0]}` : region;
     return typed ? `${scope}:escrever` : scope;
   }
-  return region;
+  return kind === 'estados' && typed ? `${region}:escrever` : region;
 }
 
 export function extraQueueIds(kind, features, districtSelection = null) {

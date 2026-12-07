@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { getMunicipalitySuggestions, getNameSuggestions, nextSuggestionIndex } from '../src/lib/suggestions.js';
+import { getSubdivisionSuggestions, getNameSuggestions, nextSuggestionIndex } from '../src/lib/suggestions.js';
 import { matchesAnswer, readSuggestions, saveSuggestions, readTheme, saveTheme, readMapView, saveMapView, readKeepCorrect, saveKeepCorrect } from '../src/lib/game.js';
 import { createFlatGraticule, createFlatProjection } from '../src/lib/map.js';
 import { geoPath } from 'd3';
@@ -61,9 +61,18 @@ test('autocomplete offers just Lisboa in Portuguese and Lisbon in English', () =
 
 test('municipality suggestions keep Portuguese names and distinguish the two Lagoas', () => {
   const municipalities = JSON.parse(readFileSync(new URL('../src/data/municipios-index.json', import.meta.url)));
-  assert.deepEqual(getMunicipalitySuggestions(municipalities, 'lisb').map(item => item.value), ['Lisboa']);
-  assert.deepEqual(getMunicipalitySuggestions(municipalities, 'alcobac').map(item => item.value), ['Alcobaça']);
-  assert.deepEqual(getMunicipalitySuggestions(municipalities, 'lagoa').map(item => item.value), ['Lagoa (Faro)', 'Lagoa (São Miguel)']);
+  assert.deepEqual(getSubdivisionSuggestions(municipalities, 'lisb').map(item => item.value), ['Lisboa']);
+  assert.deepEqual(getSubdivisionSuggestions(municipalities, 'alcobac').map(item => item.value), ['Alcobaça']);
+  assert.deepEqual(getSubdivisionSuggestions(municipalities, 'lagoa').map(item => item.value), ['Lagoa (Faro)', 'Lagoa (São Miguel)']);
+});
+
+test('US state suggestions use state names from the map, including Alaska and Hawaii', () => {
+  const { features } = JSON.parse(readFileSync(new URL('../public/maps/estados.json', import.meta.url)));
+  const states = features.map(({ id, properties }) => ({ id, label: properties.name }));
+  assert.deepEqual(getSubdivisionSuggestions(states, 'new', 'en').map(item => item.value),
+    ['New Hampshire', 'New Jersey', 'New Mexico', 'New York']);
+  assert.equal(getSubdivisionSuggestions(states, 'alas', 'en')[0].value, 'Alaska');
+  assert.equal(getSubdivisionSuggestions(states, 'haw', 'en')[0].value, 'Hawaii');
 });
 
 test('keyboard navigation wraps through suggestions without changing the typed answer', () => {

@@ -265,11 +265,11 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 }
 .retro-app .island-home .territories-control { min-width: min(240px, 100%); }
 .retro-app .island-home .simple-game-card::before { display: none; }
-.simple-game-card[aria-labelledby="mode-title-5"] {
+.simple-game-card:is([aria-labelledby="mode-title-5"], [aria-labelledby="mode-title-11"]) {
   --illustration: url("../../design/card-art/municipalities.png");
   --art-width: 90%;
 }
-.simple-game-card[aria-labelledby="mode-title-7"] {
+.simple-game-card:is([aria-labelledby="mode-title-7"], [aria-labelledby="mode-title-12"]) {
   --illustration: url("../../design/card-art/states.png");
   --art-width: 85%;
 }
@@ -289,7 +289,9 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 }
 .retro-app .island-home .simple-game-card:is(
   [aria-labelledby="mode-title-5"],
+  [aria-labelledby="mode-title-11"],
   [aria-labelledby="mode-title-7"],
+  [aria-labelledby="mode-title-12"],
   [aria-labelledby="mode-title-8"],
   [aria-labelledby="mode-title-9"],
   [aria-labelledby="mode-title-10"]

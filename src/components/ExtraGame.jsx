@@ -12,12 +12,17 @@ import SubdivisionMap from './SubdivisionMap.jsx';
 import ProximityMap from './ProximityMap.jsx';
 import PlayScore from './PlayScore.jsx';
 import SuggestionInput from './SuggestionInput.jsx';
-import { getMunicipalitySuggestions } from '../lib/suggestions.js';
+import { getSubdivisionSuggestions } from '../lib/suggestions.js';
 import RestartButton from './RestartButton.jsx';
 import ResultsScreen from './ResultsScreen.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
 
 const titles = { municipios: 'Concelhos de Portugal', estados: 'Estados dos EUA', capitais: 'Aproximação de capitais' };
+const typedTitles = { municipios: 'Escreve o concelho', estados: 'Escreve o estado' };
+const typedPrompts = {
+  municipios: { instruction: 'NOME DO CONCELHO', label: 'Nome do concelho', question: 'Que concelho é este?' },
+  estados: { instruction: 'NOME DO ESTADO', label: 'Nome do estado', question: 'Que estado é este?' },
+};
 const initial = (ids, keepCorrect, practice = false) => ({ queue: makeQueue(ids, 1), answers: [], index: 0, score: 0, keepCorrect, usedMapHints: keepCorrect, practice, scoringVersion: 2, finished: false });
 function validSaved(saved, ids) {
   if (!saved || !Array.isArray(saved.queue) || !saved.queue.length || !Array.isArray(saved.answers) || !Number.isInteger(saved.index) || saved.index < 0 || saved.index >= saved.queue.length || ![saved.index,saved.index+1].includes(saved.answers.length)) return false;
@@ -33,6 +38,12 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
   const inputRef = useRef(null);
   const isCapital = kind === 'capitais';
   const isMunicipal = kind === 'municipios';
+  const typedPrompt = typed ? typedPrompts[kind] : null;
+  const suggestionPool = useMemo(() => {
+    if (!typed) return [];
+    if (isMunicipal) return municipalities;
+    return (data || []).map(({ id, properties }) => ({ id, label: properties.name }));
+  }, [data, isMunicipal, typed]);
   const trainingDistricts = isMunicipal && Boolean(districtSelection?.length);
   const saveRegion = extraScope(kind, region, includeTerritories, districtSelection, typed);
   const recordScope = isCapital ? `${saveRegion}:sem-verde:v2` : `${saveRegion}:${game?.usedMapHints ? 'normal' : 'dificil'}`;
@@ -94,7 +105,8 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
       const normalized = value === null ? null : normalizeAnswer(value);
       if (normalized === '') return;
       // The catalogue adds a region to the two Lagoas to distinguish suggestions.
-      const correct = normalized === normalizeAnswer(targetName) || normalized === normalizeAnswer(targetName.split(' (')[0]);
+      const correct = normalized === normalizeAnswer(targetName) ||
+        (isMunicipal && normalized === normalizeAnswer(targetName.split(' (')[0]));
       setGame(g => g.answers.length > g.index ? g : {
         ...g,
         score: g.score + (correct ? POINTS : 0),
@@ -128,7 +140,7 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
       ? areas.find(area => area.id === districtSelection[0])?.label
       : `${districtSelection.length} ${areaLabel}`);
     const context = area ? `${area} · ${game.queue.length} concelhos` : `${game.queue.length} rondas`;
-    return <ResultsScreen answers={game.answers} title={typed ? 'Escreve o concelho' : titles[kind]} context={context} score={game.score} correct={correct.length} total={game.queue.length}
+    return <ResultsScreen answers={game.answers} title={typed ? typedTitles[kind] : titles[kind]} context={context} score={game.score} correct={correct.length} total={game.queue.length}
       mistakes={wrong.length} newRecord={game.newRecord} onRetry={() => setGame(initial(wrong,game.keepCorrect,true))}
       onReplay={() => setGame(initial(newQueue(),game.keepCorrect))} onExit={onExit} map={map}
       mapNote={isCapital ? 'Vermelho: fora do país ou a mais de 100 km' : 'Vermelho: erros · Verde: acertos'} />;
@@ -142,14 +154,14 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
       <div className="play-round"><span>RONDA</span><strong>{game.index + 1}<small>/{game.queue.length}</small></strong></div>
     </div>
     <section key={`${game.queue[game.index]}:${game.index}`} className={`play-question${typed ? ' has-input' : ''}`}>
-      <span className="play-instruction">{isCapital ? 'COLOCA O PIN O MAIS PERTO POSSÍVEL' : typed ? 'NOME DO CONCELHO' : isMunicipal ? 'ENCONTRA O CONCELHO' : 'ENCONTRA O ESTADO'}</span>
+      <span className="play-instruction">{isCapital ? 'COLOCA O PIN O MAIS PERTO POSSÍVEL' : typedPrompt ? typedPrompt.instruction : isMunicipal ? 'ENCONTRA O CONCELHO' : 'ENCONTRA O ESTADO'}</span>
       {typed ? <>
-        <h1 className="sr-only">Que concelho é este?</h1>
+        <h1 className="sr-only">{typedPrompt.question}</h1>
         <div className="play-input-row">
           <form onSubmit={event => { event.preventDefault(); answer(input); }}>
-            <SuggestionInput inputRef={inputRef} label="Nome do concelho" placeholder="Nome do concelho…"
+            <SuggestionInput inputRef={inputRef} label={typedPrompt.label} placeholder={`${typedPrompt.label}…`}
               value={input} onChange={setInput} onSelect={answer} disabled={Boolean(result) || confirm}
-              items={getMunicipalitySuggestions(municipalities, input)} />
+              items={getSubdivisionSuggestions(suggestionPool, input, isMunicipal ? 'pt' : 'en')} />
             <button type="submit" aria-label="Confirmar resposta" disabled={Boolean(result) || !input.trim()}>
               <Icon name="enter" size={19} />
             </button>
@@ -174,7 +186,7 @@ export default function ExtraGame({ config, onExit, keepCorrectInitial = true })
         </EarnedPoints>
         {isCapital
           ? <p>{`${target.capital} · ${target.nome_pt} · ${result.inCountry ? 'No país certo' : 'Fora do país · máximo 25 pontos'}`}</p>
-          : <p><span translate={isMunicipal ? 'no' : undefined} lang={isMunicipal ? 'pt-PT' : undefined}>{targetName}</span>
+          : <p><span translate={isMunicipal || typed ? 'no' : undefined} lang={isMunicipal ? 'pt-PT' : typed ? 'en-US' : undefined}>{targetName}</span>
             {isMunicipal && !typed && !result.correct ? ' · resposta a amarelo' : ''}</p>}
       </div>
     </div>}

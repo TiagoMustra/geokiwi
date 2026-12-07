@@ -100,7 +100,8 @@ export default function Home({
         {id:5,kind:'municipios',title:'Concelhos de Portugal'},
         {id:11,kind:'municipios',title:'Escreve o concelho',typed:true},
         {id:6,kind:'capitais',title:'Aproximação de capitais',detail:'Coloca o pin perto da capital.',icon:'city'},
-        {id:7,kind:'estados',title:'Estados dos EUA',detail:'Encontra os 50 estados no mapa.',icon:'flag'}
+        {id:7,kind:'estados',title:'Estados dos EUA'},
+        {id:12,kind:'estados',title:'Escreve o estado',typed:true}
       ].filter(item => categoryHasGame(activeCategory, item.id)).map(item => {
         const region = item.kind === 'capitais' ? capitalRegion : 'mundo';
         const typed = item.typed ?? false;
