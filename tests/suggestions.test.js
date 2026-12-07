@@ -10,12 +10,12 @@ const memory = () => { const map = new Map(); return { getItem: key => map.get(k
 
 test('completion narrows s → sa → santa luc, accepting accents and spacing', () => {
   for (const query of ['s', 'sa', 'santa luc']) {
-    const suggestions = getNameSuggestions(countries, 2, query, 230);
+    const suggestions = getNameSuggestions(countries, 2, query);
     assert.ok(suggestions.length > 0);
     assert.ok(suggestions.some(item => item.label === 'Santa Lúcia'));
   }
   assert.deepEqual(getNameSuggestions(countries, 2, ' santa lúC '), getNameSuggestions(countries, 2, 'santa luc'));
-  assert.ok(getNameSuggestions(countries, 2, 's', 230).length > getNameSuggestions(countries, 2, 'sa', 230).length);
+  assert.ok(getNameSuggestions(countries, 2, 's').length > getNameSuggestions(countries, 2, 'sa').length);
   assert.equal(getNameSuggestions(countries, 2, 'santa luc')[0].value, 'Santa Lúcia');
   assert.equal(getNameSuggestions(countries, 2, '').length, 0);
   assert.equal(getNameSuggestions(countries, 2, '    ').length, 0);
@@ -24,7 +24,7 @@ test('completion narrows s → sa → santa luc, accepting accents and spacing',
 test('completion respects the region, is target-independent and does not mutate shuffled queues', () => {
   const europe = countries.filter(c => c.continente === 'europa');
   const before = JSON.stringify(europe);
-  const suggestions = getNameSuggestions(europe, 2, 's', 230);
+  const suggestions = getNameSuggestions(europe, 2, 's');
   assert.ok(suggestions.length > 1);
   assert.ok(suggestions.every(item => europe.some(country => matchesAnswer(country, 2, item.value))));
   assert.deepEqual(getNameSuggestions(europe, 2, 's'), getNameSuggestions([...europe].reverse(), 2, 's'));
@@ -35,28 +35,32 @@ test('completion respects the region, is target-independent and does not mutate 
 });
 
 test('suggested names use the active language and are valid answers without duplicate capitals', () => {
-  const english = getNameSuggestions(countries, 2, 'south', 230, 'en');
+  const english = getNameSuggestions(countries, 2, 'south', 'en');
   assert.ok(english.some(item => item.value === 'South Africa'));
-  assert.deepEqual(getNameSuggestions(countries, 2, 'south', 230, 'pt'), []);
+  assert.deepEqual(getNameSuggestions(countries, 2, 'south', 'pt'), []);
   for (const item of english) assert.ok(countries.some(country => matchesAnswer(country, 2, item.value)));
-  const capitals = getNameSuggestions(countries, 4, 'king', 230);
+  const capitals = getNameSuggestions(countries, 4, 'king');
   assert.ok(capitals.some(item => item.value === 'Kingston'));
   assert.equal(capitals.filter(item => item.value === 'Kingston').length, 1);
   for (const item of capitals) {
     assert.deepEqual(Object.keys(item).sort(), ['key', 'label', 'value']);
     assert.ok(countries.some(country => matchesAnswer(country, 4, item.value)));
   }
-  assert.ok(getNameSuggestions(countries, 2, 's').length <= 6);
+  const countriesStartingWithS = countries.filter(country => matchesAnswer(country, 2, country.nome_pt)
+    && country.nome_pt.toLowerCase().startsWith('s'));
+  const allSuggestions = getNameSuggestions(countries, 2, 's');
+  assert.ok(allSuggestions.length > 6);
+  assert.deepEqual(new Set(allSuggestions.map(item => item.key)), new Set(countriesStartingWithS.map(country => country.id)));
 });
 
 test('autocomplete offers just Lisboa in Portuguese and Lisbon in English', () => {
   const portugal = countries.filter(country => country.id === '620');
   for (const [locale, name] of [['pt', 'Lisboa'], ['en', 'Lisbon']]) {
-    assert.deepEqual(getNameSuggestions(portugal, 4, 'lisb', 6, locale).map(item => item.label), [name]);
+    assert.deepEqual(getNameSuggestions(portugal, 4, 'lisb', locale).map(item => item.label), [name]);
     assert.ok(matchesAnswer(portugal[0], 4, name));
   }
-  assert.deepEqual(getNameSuggestions(portugal, 4, 'lisbon', 6, 'pt'), []);
-  assert.deepEqual(getNameSuggestions(portugal, 4, 'lisboa', 6, 'en'), []);
+  assert.deepEqual(getNameSuggestions(portugal, 4, 'lisbon', 'pt'), []);
+  assert.deepEqual(getNameSuggestions(portugal, 4, 'lisboa', 'en'), []);
 });
 
 test('municipality suggestions keep Portuguese names and distinguish the two Lagoas', () => {
@@ -64,6 +68,10 @@ test('municipality suggestions keep Portuguese names and distinguish the two Lag
   assert.deepEqual(getSubdivisionSuggestions(municipalities, 'lisb').map(item => item.value), ['Lisboa']);
   assert.deepEqual(getSubdivisionSuggestions(municipalities, 'alcobac').map(item => item.value), ['Alcobaça']);
   assert.deepEqual(getSubdivisionSuggestions(municipalities, 'lagoa').map(item => item.value), ['Lagoa (Faro)', 'Lagoa (São Miguel)']);
+  const expected = municipalities.filter(({ label }) => /^a/i.test(label.normalize('NFD')));
+  const allSuggestions = getSubdivisionSuggestions(municipalities, 'a');
+  assert.ok(allSuggestions.length > 6);
+  assert.deepEqual(new Set(allSuggestions.map(item => item.key)), new Set(expected.map(item => item.id)));
 });
 
 test('US state suggestions use state names from the map, including Alaska and Hawaii', () => {

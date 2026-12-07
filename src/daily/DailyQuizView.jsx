@@ -37,7 +37,7 @@ function AnswerForm({ game, question, position, locale, retro }) {
   const [text, setText] = useState('');
   const pool = useMemo(() => optionsFor(game.catalogue, question.answer_kind, locale), [game.catalogue, question.answer_kind, locale]);
   const key = searchKey(text);
-  const suggestions = key ? pool.filter(option => option.search.startsWith(key)).slice(0, 8) : [];
+  const suggestions = key ? pool.filter(option => option.search.startsWith(key)) : [];
   return <section className="daily-question quiz-question">
     {retro ? <div className="night-prompt-label" aria-hidden="true">Prompt {position}</div>
       : <div className="quiz-question-meta"><span>{position}/5</span><span>{({
