@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { geoArea, geoPath, geoMercator, geoAlbersUsa, zoomIdentity } from 'd3';
-import { capitalDistance, capitalPoints, scoreCapitalGuess, migrateCapitalGame, readCapitalRecord, saveExtraRecord, extraScope, extraQueueIds, readExtra, writeExtra } from '../src/lib/extra-game.js';
+import { capitalDistance, capitalPoints, scoreCapitalGuess, migrateCapitalGame, readCapitalRecord, readExtraRecord, saveExtraRecord, extraScope, extraQueueIds, readExtra, writeExtra } from '../src/lib/extra-game.js';
 import { createGame, gameReducer, saveScore, readScores } from '../src/lib/game.js';
 import { checkpoint, emptyActivity, restoreGame, readActivity, writeActivity, saveKey } from '../src/lib/activity.js';
 import { toggleRegion, regionIncludes, validRegion } from '../src/lib/regions.js';
@@ -71,6 +71,19 @@ test('municipality practice uses one valid target and saves separately from the 
  const full=extraScope('municipios','mundo'),single=extraScope('municipios','mundo',false,'08');assert.notEqual(full,single);
  const mem=storage();writeExtra('municipios',full,{queue:['0101'],answers:[]},mem);writeExtra('municipios',single,{queue:['0806'],answers:[]},mem);
  assert.equal(readExtra('municipios',full,mem).queue[0],'0101');assert.equal(readExtra('municipios',single,mem).queue[0],'0806');
+});
+
+test('municipality typing has separate saves and records for the same district selection', () => {
+  const selection = ['13', '11'];
+  const mapScope = extraScope('municipios', 'mundo', false, selection);
+  const typedScope = extraScope('municipios', 'mundo', false, selection, true);
+  assert.notEqual(typedScope, mapScope);
+  assert.equal(typedScope, extraScope('municipios', 'mundo', false, [...selection].reverse(), true));
+  const memory = storage();
+  writeExtra('municipios', typedScope, { queue: ['1101'], answers: [] }, memory);
+  saveExtraRecord('municipios', typedScope, 100, memory);
+  assert.equal(readExtra('municipios', mapScope, memory), null);
+  assert.equal(readExtraRecord('municipios', mapScope, memory), 0);
 });
 
 test('each mainland district selects all and only its own municipalities',()=>{

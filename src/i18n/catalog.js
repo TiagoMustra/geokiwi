@@ -28,6 +28,8 @@ export const english = {
   'REGIÕES': 'REGIONS', 'Mundo Todo': 'Whole world', 'Mundo': 'World', 'África': 'Africa', 'Ásia': 'Asia', 'Europa': 'Europe', 'Américas': 'Americas', 'Oceania': 'Oceania',
   'RECORDE': 'BEST SCORE', 'RETOMAR PARTIDA': 'RESUME GAME', 'RETOMAR PARTIDA ANTIGA': 'RESUME OLD GAME', 'COMEÇAR NOVO JOGO': 'START NEW GAME',
   'Esta partida antiga inclui territórios, independentemente da opção atual.': 'This old game includes territories regardless of the current setting.',
+  'Escreve o concelho': 'Name the municipality', 'NOME DO CONCELHO': 'MUNICIPALITY NAME',
+  'Nome do concelho': 'Municipality name', 'Nome do concelho…': 'Municipality name…', 'Que concelho é este?': 'Which municipality is this?',
   'Outra partida guardada': 'Another saved game', 'ÁREA DE JOGO': 'PLAY AREA', 'Escolher zona': 'Choose an area',
   'Treinar distritos': 'Practise districts', 'Escolhe os distritos ou as ilhas que queres treinar.': 'Choose the districts or islands you want to practise.',
   'Seleciona pelo menos uma zona.': 'Select at least one area.', 'Portugal continental': 'Mainland Portugal',

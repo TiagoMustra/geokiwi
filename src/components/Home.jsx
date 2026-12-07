@@ -18,6 +18,7 @@ export default function Home({
   difficulty, scores, onStart, saves = {}, onResume, onDaily, moving,
   includeTerritories = false, setIncludeTerritories = () => {}, onExtraStart = () => {}, initialCategory = null,
   onChallengeStart = () => {}, districtSelection = null, onDistrictSelectionChange,
+  typedDistrictSelection = null, onTypedDistrictSelectionChange,
 }) {
   const {locale}=useLocale();
   const en=locale==='en';
@@ -96,31 +97,35 @@ export default function Home({
           </article>;
         })}
         {[
-        {id:5,kind:'municipios',title:'Concelhos de Portugal',detail:'Encontra os 308 concelhos no mapa.',icon:'pin'},
+        {id:5,kind:'municipios',title:'Concelhos de Portugal'},
+        {id:11,kind:'municipios',title:'Escreve o concelho',typed:true},
         {id:6,kind:'capitais',title:'Aproximação de capitais',detail:'Coloca o pin perto da capital.',icon:'city'},
         {id:7,kind:'estados',title:'Estados dos EUA',detail:'Encontra os 50 estados no mapa.',icon:'flag'}
       ].filter(item => categoryHasGame(activeCategory, item.id)).map(item => {
         const region = item.kind === 'capitais' ? capitalRegion : 'mundo';
-        const districts = item.kind === 'municipios' ? districtSelection : null;
+        const typed = item.typed ?? false;
+        const municipalityDistricts = typed ? typedDistrictSelection : districtSelection;
+        const setMunicipalityDistricts = typed ? onTypedDistrictSelectionChange : onDistrictSelectionChange;
+        const districts = item.kind === 'municipios' ? municipalityDistricts : null;
         const awaitingDistricts = districts?.length === 0;
-        const scope = awaitingDistricts ? null : extraScope(item.kind, region, includeTerritories, districts);
+        const scope = awaitingDistricts ? null : extraScope(item.kind, region, includeTerritories, districts, typed);
         const saved = scope ? readExtra(item.kind,scope) : null;
         const high = !scope ? 0 : item.kind === 'capitais' ? readCapitalRecord(scope) : readExtraRecord(item.kind,`${scope}:${difficulty}`);
-        return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={item.kind} aria-labelledby={`mode-title-${item.id}`}><GameCardHeading mode={item.id} title={item.title} titleId={`mode-title-${item.id}`}/>
+        return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={item.id} aria-labelledby={`mode-title-${item.id}`}><GameCardHeading mode={item.id} title={item.title} titleId={`mode-title-${item.id}`}/>
         {item.kind === 'municipios' && <div className="municipality-picker">
           <span className="region-heading">ÁREA DE JOGO</span>
           <div className="municipality-options" role="group" aria-label="Escolher zona">
             <button type="button" className={districts === null ? 'selected' : ''} aria-pressed={districts === null}
-              onClick={() => onDistrictSelectionChange(null)}>Portugal</button>
+              onClick={() => setMunicipalityDistricts(null)}>Portugal</button>
             <button type="button" className={districts !== null ? 'selected' : ''} aria-pressed={districts !== null}
-              onClick={() => onDistrictSelectionChange(current => current ?? [])}>Treinar distritos</button>
+              onClick={() => setMunicipalityDistricts(current => current ?? [])}>Treinar distritos</button>
           </div>
-          {districts !== null && <DistrictPicker selected={districts} onChange={onDistrictSelectionChange} />}
+          {districts !== null && <DistrictPicker selected={districts} onChange={setMunicipalityDistricts} />}
         </div>}
         {item.kind === 'capitais' && <><div className="region-heading">REGIÕES <span aria-live="polite">{getPool(region, includeTerritories).length} {includeTerritories ? 'países e territórios' : 'países'}</span></div><div className="region-grid">{REGIONS.filter(r=>r.id!=='mundo').map(r=><button key={r.id} aria-pressed={region!=='mundo'&&regionIncludes(region,r.id)} className={region!=='mundo'&&regionIncludes(region,r.id)?'selected':''} onClick={()=>setCapitalRegion(toggleRegion(region,r.id))}>{r.name}</button>)}<button className={`world-region ${region==='mundo'?'selected':''}`} aria-pressed={region==='mundo'} onClick={()=>setCapitalRegion('mundo')}><Icon name="globe" size={13}/> Mundo Todo<span>{getPool('mundo',includeTerritories).length}</span></button></div></>}
         <div className="card-score"><span><Icon name="trophy" size={14}/> RECORDE</span><strong>{String(high).padStart(4,'0')}</strong></div>
-        <GameCardActions saved={saved} disabled={awaitingDistricts} onResume={() => onExtraStart(item.kind, region, true, districts)}
-          onStart={() => onExtraStart(item.kind, region, false, districts)} />
+        <GameCardActions saved={saved} disabled={awaitingDistricts} onResume={() => onExtraStart(item.kind, region, true, districts, typed)}
+          onStart={() => onExtraStart(item.kind, region, false, districts, typed)} />
         </article>;
       })}
       {categoryHasGame(activeCategory,8)&&<ChallengeCard key="explorer" kind="explorer" color={activeCategory.color} onStart={onChallengeStart}/>}
