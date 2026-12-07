@@ -26,7 +26,7 @@ test('every displayed English country and capital name remains a valid typed ans
 });
 test('English completion prefers English names while keeping all suggested values valid',()=>{
  const portugal=countries.find(c=>c.id==='620');
- assert.equal(getNameSuggestions([portugal],4,'lis',6,'en')[0].label,'Lisbon');
- assert.equal(getNameSuggestions(countries,2,'ger',6,'en')[0].label,'Germany');
- for(const mode of [2,4]) for(const item of getNameSuggestions(countries,mode,'s',232,'en')) assert.ok(countries.some(c=>matchesAnswer(c,mode,item.value)));
+ assert.equal(getNameSuggestions([portugal],4,'lis','en')[0].label,'Lisbon');
+ assert.equal(getNameSuggestions(countries,2,'ger','en')[0].label,'Germany');
+ for(const mode of [2,4]) for(const item of getNameSuggestions(countries,mode,'s','en')) assert.ok(countries.some(c=>matchesAnswer(c,mode,item.value)));
 });

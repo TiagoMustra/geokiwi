@@ -5,7 +5,7 @@ import SuggestionInput from './SuggestionInput.jsx';
 
 export default function AnswerInput({ value, onChange, onSelect, inputRef, pool, mode, enabled, disabled }) {
   const { locale } = useLocale();
-  const items = useMemo(() => enabled ? getNameSuggestions(pool, mode, value, 6, locale) : [],
+  const items = useMemo(() => enabled ? getNameSuggestions(pool, mode, value, locale) : [],
     [pool, mode, value, enabled, locale]);
 
   return <SuggestionInput id="answer-input" inputRef={inputRef} value={value} onChange={onChange} onSelect={onSelect}

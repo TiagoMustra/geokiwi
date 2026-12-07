@@ -2,7 +2,7 @@ import { capitalName, countryName } from '../i18n/locale.js';
 import { normalizeAnswer } from './game.js';
 
 /** Prefix completion only: never inspect the target or prioritize its answer. */
-export function getNameSuggestions(pool, mode, query, limit = 6, locale = 'pt') {
+export function getNameSuggestions(pool, mode, query, locale = 'pt') {
   const prefix = normalizeAnswer(query.trim());
   if (!prefix || ![2, 4].includes(mode)) return [];
   const found = new Map();
@@ -17,17 +17,15 @@ export function getNameSuggestions(pool, mode, query, limit = 6, locale = 'pt') 
       found.set(key, { key, value: name, label: name });
     }
   }
-  return [...found.values()].sort((a, b) => a.label.localeCompare(b.label, locale, { sensitivity: 'base' }))
-    .slice(0, limit);
+  return [...found.values()].sort((a, b) => a.label.localeCompare(b.label, locale, { sensitivity: 'base' }));
 }
 
-export function getSubdivisionSuggestions(subdivisions, query, locale = 'pt', limit = 6) {
+export function getSubdivisionSuggestions(subdivisions, query, locale = 'pt') {
   const prefix = normalizeAnswer(query);
   if (!prefix) return [];
   return subdivisions
     .filter(({ label }) => normalizeAnswer(label).startsWith(prefix))
     .sort((a, b) => a.label.localeCompare(b.label, locale, { sensitivity: 'base' }))
-    .slice(0, limit)
     .map(({ id, label }) => ({ key: id, label, value: label }));
 }
 

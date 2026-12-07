@@ -22,7 +22,7 @@ export function EntityTextInput({question,foundIds,disabled,onSubmit,locale,sugg
     if(!suggestions||!prefix)return [];
     return (suggestionEntities[question.suggestionDomain] || [])
       .filter(entity => !foundIds.includes(entity.id) && normalizeAnswer(entity.label[locale]).startsWith(prefix))
-      .sort((a,b) => a.label[locale].localeCompare(b.label[locale], locale)).slice(0,6)
+      .sort((a,b) => a.label[locale].localeCompare(b.label[locale], locale))
       .map(entity => ({key: entity.id, value: entity.label[locale], label: entity.label[locale]}));
   },[question.suggestionDomain,foundIds,value,locale,suggestions]);
   useEffect(()=>{input.current?.focus({preventScroll:true});},[]);

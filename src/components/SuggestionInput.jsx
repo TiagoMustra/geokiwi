@@ -58,6 +58,7 @@ export default function SuggestionInput({
       aria-activedescendant={activeItem ? `${listId}-${active}` : undefined}
       onChange={event => {
         onChange(event.target.value);
+        if (listRef.current) listRef.current.scrollTop = 0;
         setActive(-1);
         setOpen(true);
       }}
