@@ -1,3 +1,4 @@
+import {RaceProfile} from './MunicipalCompetition.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { useAccount } from '../auth/AccountProvider.jsx';
 import Avatar from '../auth/Avatar.jsx';
@@ -103,6 +104,7 @@ export default function PlayerProfile({ activity, onBack, onEdit, equipped, fram
         onClick={() => setActiveTab(tab.id)} onKeyDown={event => moveTab(event, index)}>{tab[locale]}</button>)}
     </div>
     <div className="profile-tab-panel" role="tabpanel" id="profile-panel-statistics" aria-labelledby="profile-tab-statistics" tabIndex={0} hidden={activeTab !== 'statistics'}>
+      {activeTab === 'statistics' && <RaceProfile/>}
       <Statistics activity={activity} active={activeTab === 'statistics'} />
     </div>
     <div className="profile-tab-panel" role="tabpanel" id="profile-panel-ranks" aria-labelledby="profile-tab-ranks" tabIndex={0} hidden={activeTab !== 'ranks'}>

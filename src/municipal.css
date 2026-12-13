@@ -1,0 +1,57 @@
+.race-switch,.race-tools{display:flex;gap:6px;position:relative}
+.race-switch{padding:4px;background:#061019a6;border:1px solid #9edcd334;margin:16px 0 6px}
+.race-switch button,.race-link{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;background:transparent;border:1px solid transparent;color:#bfd0cb;min-height:44px;font:600 14px Space,sans-serif;cursor:pointer}
+.race-switch button[aria-pressed=true]{color:#ccf298;border-color:#adde7880;background:#b8ec7320}
+.race-switch button:hover,.race-link:hover{color:#fff;border-color:#cfe9d384}
+.race-link{position:relative;width:100%;flex:none;justify-content:flex-start;padding:8px 4px;color:#b9ded5}
+.race-link svg:last-child{margin-left:auto}
+.race-tools .race-link{flex:1;justify-content:center;border-color:#a6dace38;padding:8px}
+.race-rules{position:relative;margin-top:12px}
+.race-rules p,.modal.race-board p{font:400 14px/1.5 Space,sans-serif;color:#c2d3d0;margin:8px 0}
+.race-rules strong{font:600 16px Space,sans-serif;color:#eff4e8}
+.modal.race-board{box-sizing:border-box;width:min(620px,96vw);max-width:96vw;padding:clamp(12px,3vw,26px);background-color:#0c1a21;border:1px solid #526769;border-top:3px solid #b5e780;color:#eff4e8;max-height:94dvh}
+.modal.race-board h2,.race-profile h3{font:400 clamp(12px,2.4vw,16px)/1.6 Pixel,monospace;margin:8px 0}
+.race-scroll{max-height:46dvh;overflow:auto;scrollbar-width:thin}
+.race-board table{width:100%;border-collapse:collapse;font:500 15px Space,sans-serif;font-variant-numeric:tabular-nums}
+.race-board :is(td,th){padding:9px 5px;text-align:right;border-bottom:1px solid #acdbce24;white-space:nowrap}
+.race-board thead th{position:sticky;top:0;background:#102127;text-transform:uppercase;font:600 11px monospace;letter-spacing:.07em;color:#aac0bb;z-index:1}
+.race-board th:nth-child(2){text-align:left}
+.race-board th div{display:flex;align-items:center;gap:9px}
+.race-board th span[translate]{max-width:min(32vw,215px);text-overflow:ellipsis;overflow:hidden}
+.race-board td:last-child{font-family:monospace;color:#a6d6d5}
+.race-board td:first-child{color:#9aadab;text-align:center}
+.race-board tbody tr:nth-child(-n+3) td:first-child{color:#f3ce72;font-weight:bold}
+.race-board .is-you{background:#b4ed7215;color:#c4ed8c}
+.race-own{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:18px 0 10px;padding:13px 10px;background:#afd6810c;border-block:1px solid #b5e78055;font:500 15px Space,sans-serif}
+.race-own b,.race-own strong,.race-clock strong{color:#c3ef89}
+.race-own strong{font-family:monospace}
+.race-summary .race-own{padding:18px 0;justify-content:space-around}
+.race-summary .race-own strong{display:block;font:400 clamp(13px,3.2vw,24px)/1.7 Pixel,monospace}
+.race-summary .race-own small{font-size:.6em;color:#bed3cb}
+.retro-app .race-summary .results-score .results-record-stamp{top:-29px}
+.race-summary p{margin:12px 0;color:#c1d9d4}
+.race-tools{margin-bottom:20px}
+.race-profile{margin:20px 0 32px}
+.race-profile .race-link{border-bottom-color:#b1cebf40}
+.race-profile small{margin-left:auto;font:14px monospace}
+.race-profile .race-link svg:last-child{margin-left:4px}
+.race-clock{display:grid;gap:6px;border-left:1px solid #a4c7c24a;padding-left:14px}
+.race-clock span{font:11px monospace;letter-spacing:.1em;color:#b6cac3}
+.race-clock strong{font:14px Pixel,monospace}
+.race-count,.race-interrupted{position:fixed;z-index:30;color:#eef6e6;background:#071219ed;display:grid;place-items:center;align-content:center;gap:22px;inset:0;font:600 16px Space,sans-serif;text-align:center}
+.race-count strong{font:54px Pixel,monospace;color:#c3ef89;text-shadow:0 0 22px #bbec7650}
+.race-interrupted{inset:30% auto auto 50%;transform:translateX(-50%);padding:10px;font-size:13px;width:max-content;max-width:93vw;pointer-events:none}
+@media(max-width:680px){
+ .race-clock{padding-left:6px;gap:4px}
+ .race-clock strong{font-size:10px}
+ .race-clock span{font-size:9px}
+ .race-board table{font-size:13px}
+ .race-board :is(td,th){padding:7px 3px}
+ .race-board td:last-child,.race-board thead th{font-size:11px;letter-spacing:0}
+ .race-board th div{gap:4px}
+ .race-board th span[translate]{max-width:26vw}
+ .race-own{font-size:13px;padding:12px 4px}
+ .race-profile small{font-size:11px}
+ .race-tools .race-link{font-size:13px;gap:4px}
+}
+@media (max-width:380px){.race-board th div .profile-avatar{width:22px!important;height:22px!important}.race-board th span[translate]{max-width:24vw}.race-board th div{gap:7px}}

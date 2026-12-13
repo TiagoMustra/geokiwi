@@ -191,8 +191,8 @@ export default function App() {
     setExtra(next); setModal(null); setGameId(id => id + 1);
     window.scrollTo({top: 0, behavior: 'instant'});
   }
-  function startExtra(kind, region, resume, districts = null, typed = false) {
-    const next = {kind, region, resume, includeTerritories, districts, typed};
+  function startExtra(kind, region, resume, districts = null, typed = false, competitive = false) {
+    const next = {kind, region, resume, includeTerritories, districts, typed, competitive};
     const scope = extraScope(kind, region, includeTerritories, districts, typed);
     if (!resume && resumable(readExtra(kind, scope))) { setPendingExtra(next); setModal('extra-new'); } else openExtra(next);
   }
@@ -292,7 +292,7 @@ export default function App() {
         {preferences}
       </div>
     </header>}
-    {challenge ? <Suspense fallback={<main className="mode-loading">A preparar o mapa…</main>}>{challenge.kind === 'stadiums' ? <StadiumGame key={gameId} resume={challenge.resume} onExit={home} /> : challenge.kind === 'explorer' ? <ExplorerGame key={gameId} rounds={challenge.rounds} resume={challenge.resume} onExit={home} /> : <CountryClueGame key={gameId} rounds={challenge.rounds} difficulty={challenge.difficulty} resume={challenge.resume} onExit={home} />}</Suspense> : extra ? <ExtraGame key={gameId} config={extra} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} keepCorrectInitial={difficulty === 'normal'} onExit={home} /> : config ? <Game key={gameId} config={config} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} initialGame={config.initialGame} onCheckpoint={saveProgress} storageAvailable={storageAvailable} paused={Boolean(modal)} mapView={mapView} onMapViewChange={setMapView} highScores={scores} onKeepCorrectChange={value => setDifficulty(value ? 'normal' : 'dificil')} onExit={home} onReplay={() => launch(config.mode, config.region, config.initialGame.includeTerritories, config.initialGame.practice ? config.initialGame.queue : null)} onRetry={pool => launch(config.mode, config.region, config.initialGame.includeTerritories, pool)} onFinish={finish} sound={sound} /> : page === 'profile' ?
+    {challenge ? <Suspense fallback={<main className="mode-loading">A preparar o mapa…</main>}>{challenge.kind === 'stadiums' ? <StadiumGame key={gameId} resume={challenge.resume} onExit={home} /> : challenge.kind === 'explorer' ? <ExplorerGame key={gameId} rounds={challenge.rounds} resume={challenge.resume} onExit={home} /> : <CountryClueGame key={gameId} rounds={challenge.rounds} difficulty={challenge.difficulty} resume={challenge.resume} onExit={home} />}</Suspense> : extra ? <ExtraGame key={gameId} config={extra} onRaceRestart={()=>openExtra(extra)} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} keepCorrectInitial={difficulty === 'normal'} onExit={home} /> : config ? <Game key={gameId} config={config} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} initialGame={config.initialGame} onCheckpoint={saveProgress} storageAvailable={storageAvailable} paused={Boolean(modal)} mapView={mapView} onMapViewChange={setMapView} highScores={scores} onKeepCorrectChange={value => setDifficulty(value ? 'normal' : 'dificil')} onExit={home} onReplay={() => launch(config.mode, config.region, config.initialGame.includeTerritories, config.initialGame.practice ? config.initialGame.queue : null)} onRetry={pool => launch(config.mode, config.region, config.initialGame.includeTerritories, pool)} onFinish={finish} sound={sound} /> : page === 'profile' ?
       <PlayerProfile activity={activity} onBack={home} onEdit={() => setModal('account')} equipped={cosmetics}
         frame={frame} onEquip={equipCosmetic}>
         <footer className="profile-legal">
@@ -301,7 +301,7 @@ export default function App() {
         </footer>
       </PlayerProfile> : <>
       {homeMounted && <Home
-        onDaily={openDaily} moving={pan} onChallengeStart={startChallenge} onExtraStart={startExtra}
+        onDaily={openDaily} moving={pan} onChallengeStart={startChallenge} onExtraStart={startExtra} onLogin={()=>setModal("account")}
         districtSelection={districtSelection} onDistrictSelectionChange={setDistrictSelection}
         typedDistrictSelection={typedDistrictSelection} onTypedDistrictSelectionChange={setTypedDistrictSelection}
         initialCategory={lastCategory.current} initialCapitalRegion={lastCapitalRegion.current}

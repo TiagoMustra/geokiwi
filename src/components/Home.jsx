@@ -1,3 +1,4 @@
+import {MunicipalOptions} from './MunicipalCompetition.jsx';
 import { resumable } from '../lib/resumable.js';
 import { extraScope, readExtra, readExtraRecord, readCapitalRecord } from '../lib/extra-game.js';
 import { GAME_CATEGORIES, categoryHasGame } from '../lib/categories.js';
@@ -17,7 +18,7 @@ import { ChallengeCard, hasChallengeSave } from './ChallengeCards.jsx';
 
 export default function Home({
   difficulty, scores, onStart, saves: snapshots = {}, onResume, onDaily, moving,
-  includeTerritories = false, setIncludeTerritories = () => {}, onExtraStart = () => {}, initialCategory = null, initialCapitalRegion = 'mundo',
+  includeTerritories = false, setIncludeTerritories = () => {}, onLogin, onExtraStart = () => {}, initialCategory = null, initialCapitalRegion = 'mundo',
   onChallengeStart = () => {}, districtSelection = null, onDistrictSelectionChange,
   typedDistrictSelection = null, onTypedDistrictSelectionChange,
 }) {
@@ -123,8 +124,14 @@ export default function Home({
         const scope = awaitingDistricts ? null : extraScope(item.kind, region, includeTerritories, districts, typed);
         const saved = scope ? resumable(readExtra(item.kind,scope)) : null;
         const high = !scope ? 0 : item.kind === 'capitais' ? readCapitalRecord(scope) : readExtraRecord(item.kind,`${scope}:${difficulty}`);
+        const actions = <>
+        <div className="card-score"><span><Icon name="trophy" size={14}/> RECORDE</span><strong>{String(high).padStart(4,'0')}</strong></div>
+        <GameCardActions saved={saved} disabled={awaitingDistricts} onResume={() => onExtraStart(item.kind, region, true, districts, typed)}
+          onStart={() => onExtraStart(item.kind, region, false, districts, typed)} />
+        </>;
         return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={item.id} aria-labelledby={`mode-title-${item.id}`}><GameCardHeading mode={item.id} title={item.title} titleId={`mode-title-${item.id}`}/>
-        {item.kind === 'municipios' && <div className="municipality-picker">
+        {item.kind === 'municipios' ? <MunicipalOptions typed={typed} onLogin={onLogin} onStart={()=>onExtraStart(item.kind,region,false,null,typed,true)}>
+        <div className="municipality-picker">
           <span className="region-heading">ÁREA DE JOGO</span>
           <div className="municipality-options" role="group" aria-label="Escolher zona">
             <button type="button" className={districts === null ? 'selected' : ''} aria-pressed={districts === null}
@@ -133,11 +140,12 @@ export default function Home({
               onClick={() => setMunicipalityDistricts(current => current ?? [])}>Treinar distritos</button>
           </div>
           {districts !== null && <DistrictPicker selected={districts} onChange={setMunicipalityDistricts} />}
-        </div>}
+        </div>
+        {actions}
+        </MunicipalOptions> : <>
         {item.kind === 'capitais' && <><div className="region-heading">REGIÕES <span aria-live="polite">{getPool(region, includeTerritories).length} {includeTerritories ? 'países e territórios' : 'países'}</span></div><div className="region-grid">{REGIONS.filter(r=>r.id!=='mundo').map(r=><button key={r.id} aria-pressed={region!=='mundo'&&regionIncludes(region,r.id)} className={region!=='mundo'&&regionIncludes(region,r.id)?'selected':''} onClick={()=>setCapitalRegion(toggleRegion(region,r.id))}>{r.name}</button>)}<button className={`world-region ${region==='mundo'?'selected':''}`} aria-pressed={region==='mundo'} onClick={()=>setCapitalRegion('mundo')}><Icon name="globe" size={13}/> Mundo Todo<span>{getPool('mundo',includeTerritories).length}</span></button></div></>}
-        <div className="card-score"><span><Icon name="trophy" size={14}/> RECORDE</span><strong>{String(high).padStart(4,'0')}</strong></div>
-        <GameCardActions saved={saved} disabled={awaitingDistricts} onResume={() => onExtraStart(item.kind, region, true, districts, typed)}
-          onStart={() => onExtraStart(item.kind, region, false, districts, typed)} />
+        {actions}
+        </>}
         </article>;
       })}
       {categoryHasGame(activeCategory,8)&&<ChallengeCard key="explorer" kind="explorer" color={activeCategory.color} onStart={onChallengeStart}/>}

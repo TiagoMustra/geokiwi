@@ -77,7 +77,7 @@ export default function ExplorerGame({ rounds = 10, resume = false, onExit }) {
   const shownPlace = game.finished ? lookup[shownAnswer?.id] || target : target;
   const overlay = useMemo(() => revealedGeometry(shownPlace, shownAnswer), [shownPlace, shownAnswer]);
   if (!target) return <main className="results-page clean-results">
-    {result&&<PointsBurst points={result.points}/>}<div className="results-shell"><h1>{say('Não foi possível preparar os lugares.', 'The places could not be prepared.')}</h1><button className="primary-button" onClick={onExit}>{say('Voltar ao menu', 'Back to menu')}</button></div></main>;
+    <div className="results-shell"><h1>{say('Não foi possível preparar os lugares.', 'The places could not be prepared.')}</h1><button className="primary-button" onClick={onExit}>{say('Voltar ao menu', 'Back to menu')}</button></div></main>;
   const map = <ProximityMap region="mundo"
     disabled={Boolean(result) || game.finished || settings || confirm || paused}
     onPointClick={(guess, countryId) => setGame(current => answerExplorerGame(current, guess, countryId, explorationPlaces))}
@@ -95,6 +95,7 @@ export default function ExplorerGame({ rounds = 10, resume = false, onExit }) {
   </ResultsScreen>;
 
   return <main data-feedback={Boolean(result) || undefined} className="game-screen play-screen world-map-play explorer-play accent-cyan">
+    {result && <PointsBurst points={result.points} placement="upper" />}
     <div className="game-map-area">{map}</div>
     <div className="play-score-panel"><button className="play-exit" aria-label={say('Guardar e sair', 'Save and exit')} onClick={onExit}><Icon name="back" size={18} /><KiwiMark size={23} /></button><div className="play-score"><span>{say('PONTOS', 'POINTS')}</span><strong>{game.score}</strong></div><div className="play-round"><span>{say('RONDA', 'ROUND')}</span><strong>{game.index + 1}<small>/{game.queue.length}</small></strong></div></div>
     <section key={`${game.id}:${game.index}`} className="play-question explorer-question"><span className="play-instruction">{say('APROXIMA O PIN', 'PLACE YOUR PIN')} · {(TYPES[target.type] || ['LUGAR', 'PLACE'])[en ? 1 : 0]}</span><h1>{en ? target.name_en : target.name_pt}</h1></section>

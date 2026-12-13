@@ -78,6 +78,7 @@ export const pixelArtwork = {
 
 /** Solid, stepped glyphs remain legible in the smallest game controls. */
 export const pixelGlyphs = {
+  timer: 'M6 0h4v2H9v1h2v1h1V3h2v2h-1v1h1v7h-2v2h-2v1H6v-1H4v-2H2V6h2V4h2V3h1V2H6ZM6 5v1H5v1H4v5h1v1h1v1h4v-1h1v-1h1V7h-1V6h-1V5ZM7 6h2v3h2v2H7Z',
   menu: 'M1 2h14v2H1Zm0 5h14v2H1Zm0 5h14v2H1Z',
   user: 'M5 1h6v1h1v5h-1v1H5V7H4V2h1ZM4 9h8v1h2v5H2v-5h2Z',
   arrow: 'M8 2h2v2h2v2h2v4h-2v2h-2v2H8v-2h2v-2H1V6h9V4H8Z',
