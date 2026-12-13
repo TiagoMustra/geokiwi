@@ -1,3 +1,4 @@
+import { drawLakeReward } from './scenery.js';
 import { clamp, pixels, randomFrom, smooth, surface } from './canvas.js';
 import { FIRE, SCENE_HEIGHT } from './scenery.js';
 import { lanternTiers, tierFor } from './appearance.js';
@@ -251,9 +252,9 @@ export function createDailyLanterns(width, backdrop) {
         for (const line of body.lines) paintRarityLine(ctx, width, line.tier, body.x, 1 - smooth(0, 700, now - line.litAt));
         body.lines = body.lines.filter(line => now - line.litAt < 700);
       }
-      if (latest?.tier.points === 100 && age < 2600) {
-        paintFireworks(ctx, width, age);
-        if (age >= 240 && age <= 1860) backdrop.fish(ctx, (age - 240) / 1620, latest.position % 2 ? 1 : -1);
+      if (latest && age < 2600) {
+        drawLakeReward(ctx, width, latest.tier.points, age, latest.position % 2 ? 1 : -1);
+        if (latest.tier.points === 100) paintFireworks(ctx, width, age);
       }
       for (const ember of sparks) {
         ember.x += ember.vx * dt;

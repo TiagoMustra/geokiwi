@@ -7,17 +7,18 @@ import { difficultyLabel, inputLabel, noticeLabel, solutionLabel, placeTypeLabel
 import { useLocale } from '../i18n/LocaleContext.jsx';
 import { Icon, KiwiMark } from './Icon.jsx';
 import Modal from './Modal.jsx';
-import RestartButton from './RestartButton.jsx';
+import PlayControls from './PlayControls.jsx';
 import ResultsScreen from './ResultsScreen.jsx';
-import LanguageControl from './LanguageControl.jsx';
 import QuestionInput from './quiz/QuestionInput.jsx';
 import QuestionPhoto, { QuestionPhotoDialog } from './quiz/QuestionPhoto.jsx';
+import QuizLandscape from './quiz/QuizLandscape.jsx';
 import '../country-clues.css';
 import '../quiz/quiz.css';
 
 const ProximityMap=lazy(()=>import('./ProximityMap.jsx'));
 
 export default function CountryClueGame({rounds=10,difficulty='EASY',resume=false,onExit}) {
+  const [settings, setSettings] = useState(false);
   const {locale}=useLocale(),en=locale==='en';
   const [game,setGame]=useState(()=>resume&&readQuizSave(rounds,difficulty)||createNewQuiz({rounds,difficulty,locale}));
   const [confirm,setConfirm]=useState(false),[storageOK,setStorageOK]=useState(true),[suggestions,setSuggestions]=useState(true);
@@ -26,8 +27,6 @@ export default function CountryClueGame({rounds=10,difficulty='EASY',resume=fals
   const question=quizQuestionById[game.queue[game.index]],result=game.answers[game.index];
   const mapQuestion=question.inputType==='MAP_PINPOINT';
   const listPoints=question.inputType==='TEXT_MULTIPLE'?multipleAnswerPoints(game.foundIds.length,question.answer.accepted.length,game.difficulty):0;
-  const missed=game.answers.filter(a=>!a.correct).map(a=>quizQuestionById[a.questionId]);
-  const correctCount=game.answers.filter(a=>a.correct).length;
   const mapReveal=mapQuestion&&result?{country:{id:question.id,nome_pt:'Resposta',nome_en:'Answer',coordenadas_centro:toLngLat(question.answer.point)},correct:result.correct}:null;
 
   useEffect(()=>{setStorageOK(checkpointQuiz(game));if(game.finished&&!finishedRef.current){finishedRef.current=true;saveQuizRecord(game);}},[game]);
@@ -39,8 +38,9 @@ export default function CountryClueGame({rounds=10,difficulty='EASY',resume=fals
   function start(bank,practice=false){finishedRef.current=false;recordRef.current=readQuizRecord(rounds,game.difficulty);setConfirm(false);setGame(createNewQuiz({rounds,difficulty:game.difficulty,locale,...(bank?{bank}:{}),practice}));}
   function exit(){checkpointQuiz(game);onExit();}
 
-  if(game.finished)return <ResultsScreen answers={game.answers} title={en?'General knowledge':'Conhecimento geral'} context={`${difficultyLabel(game.difficulty,locale)} · ${game.queue.length} ${en?'questions':'perguntas'}`} score={game.score} correct={correctCount} total={game.queue.length} mistakes={missed.length} newRecord={!game.practice&&game.score>recordRef.current} onReplay={()=>start()} onExit={onExit} allowReview={false} showStreak={false} prominentScore/>;
-  return <main className={`game-screen play-screen clue-game geoguru-game accent-lime ${mapQuestion?'quiz-map-round':'quiz-no-map'}`}>
+  if(game.finished)return <ResultsScreen title={en?'General knowledge':'Conhecimento geral'} context={`${difficultyLabel(game.difficulty,locale)} · ${game.queue.length} ${en?'questions':'perguntas'}`} score={game.score} total={game.queue.length} newRecord={!game.practice&&game.score>recordRef.current} onReplay={()=>start()} onExit={onExit} allowReview={false} showStreak={false} prominentScore/>;
+  return <main data-feedback={Boolean(result) || undefined} className={`game-screen play-screen compact-quiz clue-game geoguru-game accent-lime ${mapQuestion?'quiz-map-round':'quiz-no-map'}`}>
+    {!mapQuestion && <QuizLandscape/>}
     {result&&<PointsBurst points={result.points}/>}
     {mapQuestion&&<div className="game-map-area"><Suspense fallback={<div className="mode-loading">{en?'Loading the map…':'A carregar o mapa…'}</div>}><ProximityMap onPointClick={coords=>{if(!result&&!confirm&&!photoOpen)answer(fromLngLat(coords));}} disabled={Boolean(result)||confirm||photoOpen} guessPoint={result&&!result.skipped?toLngLat(result.value):null} reveal={mapReveal}/></Suspense></div>}
     <div className="play-score-panel"><button className="play-exit" aria-label={en?'Save and exit':'Guardar e sair'} onClick={exit}><Icon name="back" size={18}/><KiwiMark size={23}/></button><div className="play-score"><span>{en?'POINTS':'PONTOS'}</span><strong>{game.score}</strong></div><div className="play-round"><span>{en?'ROUND':'RONDA'}</span><strong>{game.index+1}<small>/{game.queue.length}</small></strong></div></div>
@@ -52,8 +52,8 @@ export default function CountryClueGame({rounds=10,difficulty='EASY',resume=fals
     </section>
     {result&&<section className={`play-feedback clue-feedback quiz-answer-card ${result.correct?'is-correct':result.points>0?'is-close':'is-wrong'}`} role="status"><Icon name={result.correct?'check':result.points>0?'help':'close'} size={22}/><div className="clue-solution"><EarnedPoints points={result.points}>{result.skipped?result.points>0?(en?' · partial':' · parcial'):(en?' · skipped':' · saltada'):''}{typeof result.distanceKm==='number'?` · ${Math.round(result.distanceKm)} km`:''}</EarnedPoints><h2>{solutionLabel(question,locale)}</h2><p title={question.explanation[locale]}>{question.explanation[locale]}</p>{question.sources.map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer">{en?'Source':'Fonte'}: {source.title} <Icon name="northeast" size={11}/></a>)}</div><button type="button" className="quiz-feedback-advance" onClick={advance} disabled={confirm||photoOpen} aria-label={en?game.index+1===game.queue.length?'See results':'Next question':game.index+1===game.queue.length?'Ver resultados':'Próxima pergunta'}><span>{en?game.index+1===game.queue.length?'See results':'Next question':game.index+1===game.queue.length?'Ver resultados':'Próxima pergunta'} <Icon name="arrow" size={15}/></span></button></section>}
     </div>
-    <div className="play-controls clue-controls"><LanguageControl/><RestartButton onClick={()=>setConfirm(true)}/>{allowsQuizSuggestions(question)&&<button type="button" className="quiz-suggestions-toggle" role="switch" aria-checked={suggestions} onClick={()=>setSuggestions(v=>!v)}>{en?'Suggestions':'Sugestões'}<span>{suggestions?'ON':'OFF'}</span></button>}<span className="clue-save-status">{storageOK?en?'Saved automatically':'Guardado automaticamente':en?'Saving is blocked in this browser':'A gravação está bloqueada neste navegador'}</span></div>
+    <PlayControls className="clue-controls" open={settings} onOpen={setSettings} onRestart={() => setConfirm(true)}>{allowsQuizSuggestions(question)&&<button type="button" className="quiz-suggestions-toggle" role="switch" aria-checked={suggestions} onClick={()=>setSuggestions(v=>!v)}>{en?'Suggestions':'Sugestões'}<span>{en ? (suggestions?'ON':'OFF') : (suggestions?'Sim':'Não')}</span></button>}<span className="clue-save-status">{storageOK?en?'Saved automatically':'Guardado automaticamente':en?'Saving is blocked in this browser':'A gravação está bloqueada neste navegador'}</span></PlayControls>
     {photoOpen&&question.image&&<QuestionPhotoDialog photo={question.image} onClose={()=>setPhotoOpen(false)}/>}
-    {confirm&&<Modal title={en?'Restart this game?':'Reiniciar esta partida?'} onClose={()=>setConfirm(false)}><p>{en?'This replaces the current run. Your records stay saved.':'Esta ação substitui a partida atual. Os recordes mantêm-se guardados.'}</p><div className="modal-actions"><button className="primary-button" onClick={()=>setConfirm(false)}>{en?'CONTINUE':'CONTINUAR'}</button><button className="secondary-button" onClick={()=>start(game.practice?game.queue.map(id=>quizQuestionById[id]):undefined,game.practice)}>{en?'RESTART':'REINICIAR'}</button></div></Modal>}
+    {confirm&&<Modal title={en?'Restart this game?':'Reiniciar esta partida?'} onClose={()=>setConfirm(false)}><p>{en?'This replaces the current run. Your records stay saved.':'Esta ação substitui a partida atual. Os recordes mantêm-se guardados.'}</p><div className="modal-actions"><button className="primary-button" onClick={()=>setConfirm(false)}>{en?'CONTINUE':'CONTINUAR'}</button><button className="secondary-button danger-button" onClick={()=>start(game.practice?game.queue.map(id=>quizQuestionById[id]):undefined,game.practice)}>{en?'RESTART':'REINICIAR'}</button></div></Modal>}
   </main>;
 }

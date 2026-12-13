@@ -4,19 +4,20 @@ import { longestCorrectStreak } from '../lib/game.js';
 
 export default function ResultsScreen({ title, context, score, correct, total, mistakes, answers, onRetry, onReplay, onExit, map, mapNote = 'Vermelho: erros · Verde: acertos', newRecord = false, children, allowReview = true, showStreak = true, prominentScore = false }) {
   const {locale}=useLocale();
+  const formatScore = value => value.toLocaleString(locale === 'en' ? 'en-GB' : 'pt-PT');
   return <main className={`results-page clean-results accent-lime ${prominentScore?'results-score-prominent':''}`}><div className="results-shell">
     <header className="results-heading"><p>PARTIDA CONCLUÍDA</p><h1>{title}</h1>{context && <span>{context}</span>}</header>
-    <dl className={`results-metrics${showStreak ? '' : ' results-metrics-three'}`} aria-label={locale === 'en' ? 'Match result' : 'Resultado da partida'}>
+    <dl className={`results-metrics${showStreak || prominentScore ? '' : ' results-metrics-three'}`} aria-label={locale === 'en' ? 'Match result' : 'Resultado da partida'}>
       <div className="results-score">
         <dt>Pontos</dt>
         <dd>
-          <strong>{score.toLocaleString(locale === 'en' ? 'en-GB' : 'pt-PT')}</strong>
+          <strong>{formatScore(score)}{prominentScore && <small> / {formatScore(total * 100)}</small>}</strong>
           {newRecord && <span className="results-record-stamp" lang={locale === 'en' ? 'en' : 'pt-PT'} translate="no">
             {locale === 'en' ? 'NEW BEST' : 'NOVO RECORDE'}
           </span>}
         </dd>
       </div>
-      <div><dt>Acertos</dt><dd><strong>{correct}<small>/{total}</small></strong></dd></div>
+      {!prominentScore && <div><dt>Acertos</dt><dd><strong>{correct}<small>/{total}</small></strong></dd></div>}
       <div><dt>{allowReview ? 'A rever' : locale === 'en' ? 'Average per round' : 'Média por ronda'}</dt>
         <dd><strong>{allowReview ? mistakes : Math.round(score / Math.max(1, total))}{!allowReview && <small>/100</small>}</strong></dd></div>
       {showStreak && <div><dt>{locale === 'en' ? 'Best streak' : 'Melhor sequência'}</dt><dd><strong>{longestCorrectStreak(answers)}</strong></dd></div>}

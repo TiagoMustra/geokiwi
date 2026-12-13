@@ -9,3 +9,11 @@
 .play-feedback .earned-points{font:600 14px/1.4 Space,sans-serif;letter-spacing:0}
 :root[data-theme="light"]{--points-lightness:38%}
 @media(prefers-reduced-motion:reduce){.points-burst{animation:none;opacity:0}}
+@media (max-width: 680px) {
+  /* Keep the award in the gap between the score and settings, off the answer pin. */
+  .world-map-play:has(.proximity-map) > .points-burst {
+    left: calc(100% - max(96px, env(safe-area-inset-right) + 84px));
+    top: calc(var(--play-top) + 15px);
+    font-size: clamp(14px, 4.25vw, 21px);
+  }
+}

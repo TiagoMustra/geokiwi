@@ -1,7 +1,8 @@
 /** English UI catalog. Portuguese is the source language; game IDs stay language-independent. */
 export const english = {
   'Inglaterra': 'England',
-  'Stadium Pinpoint · Fontes dos dados ↗': 'Stadium Pinpoint · Data sources ↗',
+  'Localiza o estádio:': 'Stadium Pinpoint:',
+  'Localiza o estádio · Fontes dos dados ↗': 'Stadium Pinpoint · Data sources ↗',
   'Estádios e coordenadas · época 2026/27': 'Stadiums and coordinates · 2026/27 season',
   '10 rondas. Vês só o nome do estádio; clica no mapa para responder imediatamente. Ganhas até 100 pontos por proximidade, com a mesma regra das capitais. Clube, cidade e país só aparecem na solução.': '10 rounds. You see only the stadium name; click the map to answer immediately. Earn up to 100 points for proximity, using the same rule as capitals. The club, city and country appear only after answering.',
   'Mapas, estádios e lugares': 'Maps, stadiums and places',
@@ -98,7 +99,7 @@ export const english = {
   'Um pin sem nome marca a localização da capital.': 'An unlabelled pin marks the capital’s location.',
   'O mapa aproxima o país automaticamente. Confirme com Enter ou use Saltar para revelar a resposta sem pontuar.': 'The map zooms in automatically. Submit with Enter or skip to reveal the answer without scoring.',
   'Arraste para explorar e use + / − ou a rolagem para aproximar.': 'Drag to explore and use + / − or scroll to zoom.',
-  'Concelhos e estados:': 'Municipalities and states:', 'Pin da capital:': 'Capital pin:', 'Todos os países da região · 100 pontos por acerto.': 'Every country in the region · 100 points per correct answer.',
+  'Concelhos e estados:': 'Municipalities and states:', 'Aproximação de capitais:': 'Capital pinpoint:', 'Todos os países da região · 100 pontos por acerto.': 'Every country in the region · 100 points per correct answer.',
   'Guardar e retomar:': 'Save and resume:', 'Mapa plano / Globo 3D:': 'Flat map / 3D globe:',
   'encontra a área pedida no mapa. Se errares, a resposta certa fica destacada a amarelo durante dois segundos antes de avançar. No mapa de Portugal, as linhas mais fortes marcam os limites de distrito no continente.': 'find the requested area on the map. After a mistake, the correct answer is highlighted in yellow for two seconds before moving on. Stronger lines on mainland Portugal mark district borders.',
   'ganha até 100 pontos por proximidade. Um palpite fora do país recebe no máximo 25 pontos; uma margem de 5 km no mar ajuda com imprecisões costeiras. Os recordes da antiga escala de 5 000 ficam separados.': 'earn up to 100 points for proximity. A guess outside the country gets at most 25 points; a 5 km coastal margin allows for map imprecision. Records from the old 5,000-point scale stay separate.',

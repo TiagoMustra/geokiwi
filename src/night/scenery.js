@@ -674,10 +674,39 @@ const silverFish = [
 ];
 const fishColors = { d:'#294956', s:'#627d87', b:'#829aa2', B:'#b5cbd0', S:'#d8e6e1' };
 
-function drawFishJump(ctx,w,progress,side) {
-  const flight=Math.max(0,Math.min(1,(progress-.12)/.65));
-  const startX=w*(side>0?.19:.85), distance=Math.min(w*.17,58);
-  const endX=startX+distance*side, waterY=side>0?155:161;
+const dolphin = [
+  '...........bs..........',
+  '..........bbs..........',
+  '.........bBBs..........',
+  '.......sBBBBBss........',
+  's.....sBBSSBBBBs.......',
+  'ss...sBBSSSSSBBBs......',
+  'sbs.sBBSSSSSSSBdBBsss..',
+  '.sBBBBSSSSSSSSBBBBBBBs.',
+  '..sBBSSSSSSSSss........',
+  '...sBBBSSSsbs..........',
+  '..ss.....sbs...........',
+  '.ss......ss............',
+];
+
+export function drawLakeReward(ctx, width, points, age, direction) {
+  if (points === 85) {
+    drawWaterJump(ctx, width, (age - 240) / 1400, direction, silverFish);
+  } else if (points === 100) {
+    drawWaterJump(ctx, width, (age - 240) / 1640, direction, dolphin);
+    drawWaterJump(ctx, width, (age - 550) / 1530, direction, dolphin, true);
+  }
+}
+
+function drawWaterJump(ctx, width, progress, side, sprite, trailing = false) {
+  if (progress < 0 || progress >= 1) return;
+  const isDolphin = sprite === dolphin;
+  const flight = Math.max(0, Math.min(1, (progress - .12) / .65));
+  const separation = trailing ? .09 : 0;
+  const startX = width * (side > 0 ? .19 - separation : .85 + separation);
+  const distance = Math.min(width * (isDolphin ? .20 : .15), isDolphin ? 66 : 48);
+  const endX = startX + distance * side;
+  const waterY = (side > 0 ? 155 : 161) + (trailing ? 5 : 0);
   function ripple(x,amount) {
     if (amount<0 || amount>=1) return;
     const span=2+amount*11;
@@ -697,13 +726,14 @@ function drawFishJump(ctx,w,progress,side) {
   ripple(endX,(progress-.72)/.28);
   if (flight>0 && flight<1) {
     const x=startX+distance*flight*side;
-    const y=waterY-18*(4*flight*(1-flight));
+    const height = isDolphin ? (trailing ? 28 : 36) : 14;
+    const y = waterY - height * (4 * flight * (1 - flight));
     const angle=(flight-.5)*1.6, cos=Math.cos(angle), sin=Math.sin(angle);
     ctx.globalAlpha=Math.min(1,flight*14,(1-flight)*15);
-    for (const [row,line] of silverFish.entries()) {
+    for (const [row,line] of sprite.entries()) {
       for (const [col,ink] of Array.from(line).entries()) {
         if (!fishColors[ink]) continue;
-        const dx=col-6, dy=row-3;
+        const dx = col - sprite[0].length / 2, dy = row - sprite.length / 2;
         pixels(ctx,fishColors[ink],x+side*(dx*cos-dy*sin),
           y+dx*sin+dy*cos,1,1);
       }
@@ -770,7 +800,6 @@ export function createLanternBackdrop(w) {
       drawHorizonLights(ctx,w,time,reduced,awards);
       nightLife(ctx,time,reduced,awards);
     },
-    fish(ctx,progress,side) { drawFishJump(ctx,w,progress,side); },
     camp(ctx,time,points,reduced,flare,dim) {
       const visible = threshold => points < threshold ? 0 : 1;
       campsite(ctx,w,time,reduced,visible,flare,dim);

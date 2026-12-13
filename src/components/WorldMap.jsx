@@ -56,7 +56,8 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
     if (decorative) return;
     const element = select(svgRef.current);
     const [, cy] = projection.translate();
-    const behavior = zoom().scaleExtent([0.8, 120]).extent([[0, 0], [width, height]])
+    const minScale = !typed && region === 'mundo' ? Math.min(.8, getRegionTransform(region, projection, width, height).k) : .8;
+    const behavior = zoom().scaleExtent([minScale, 120]).extent([[0, 0], [width, height]])
       // Longitude is unlimited. Only constrain latitude to Mercator's polar bounds.
       .translateExtent([[-Infinity, cy - period / 2], [Infinity, cy + period / 2]])
       .clickDistance(5)
@@ -68,7 +69,7 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
     zoomRef.current = behavior;
     element.call(behavior).on('dblclick.zoom', null);
     return () => { element.interrupt(); element.on('.zoom', null); };
-  }, [decorative, width, height, projection, period]);
+  }, [decorative, width, height, projection, period, region, typed]);
 
   const focusId = typed ? target?.id : null;
   useEffect(() => {
@@ -157,7 +158,7 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
           {countryPaths}
           {geographicPath && <path d={geographicPath} className={`geographic-feature-overlay is-${geographicFeatureStatus} ${lineFeature ? 'is-line' : ''}`} vectorEffect="non-scaling-stroke" pointerEvents="none" />}
           {geographicPosition && <circle cx={geographicPosition[0]} cy={geographicPosition[1]} r={7 / scale} className="geographic-point-overlay" vectorEffect="non-scaling-stroke" pointerEvents="none" />}
-          {!decorative && targets.map(({ feature: f, center }) => center && <circle key={`hit-${f.key}`} data-hit-country={f.id} cx={center[0]} cy={center[1]} r={6 / scale} className={`micro-country ${countryClass(f)}`} vectorEffect="non-scaling-stroke" onClick={event => choose(event, f)} />)}
+          {!decorative && targets.map(({ feature: f, center }) => center && <circle key={`hit-${f.key}`} data-hit-country={f.id} cx={center[0]} cy={center[1]} r={Math.min(6 / scale, 9)} className={`micro-country ${countryClass(f)}`} vectorEffect="non-scaling-stroke" onClick={event => choose(event, f)} />)}
           {!decorative && guessPosition && <circle cx={guessPosition[0]} cy={guessPosition[1]} r={7 / scale} fill="var(--accent)" stroke="var(--progress-panel)" strokeWidth={2 / scale} pointerEvents="none" />}
           {!decorative && capitalPosition && !reveal && <CapitalPin position={capitalPosition} countryId={target.id} scale={scale} />}
           {!decorative && revealPosition && <MapAnswerLabel position={revealPosition} {...reveal} scale={scale} />}
@@ -173,7 +174,7 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
       <div className="map-controls">
         <button aria-label="Aumentar zoom" onClick={() => select(svgRef.current).transition().duration(200).call(zoomRef.current.scaleBy, 1.6)}><Icon name="plus" /></button>
         <button aria-label="Diminuir zoom" onClick={() => select(svgRef.current).transition().duration(200).call(zoomRef.current.scaleBy, 1 / 1.6)}><Icon name="minus" /></button>
-        <button aria-label="Recentrar região" title="Recentrar região" onClick={() => select(svgRef.current).transition().duration(350).call(zoomRef.current.transform, getRegionTransform(region, projection, width, height))}><Icon name="crosshair" /></button>
+        <button aria-label="Recentrar região" title="Recentrar região" onClick={() => select(svgRef.current).transition().duration(350).call(zoomRef.current.transform, getRegionTransform(region, projection, width, height, !typed))}><Icon name="crosshair" /></button>
       </div>
       <div className="map-help"><span>ARRASTE SEM LIMITES LATERAIS</span><span>SCROLL PARA ZOOM</span></div>
       <div className="map-credit">NATURAL EARTH · {detail ? '1:10M' : '1:50M'}</div>

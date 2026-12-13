@@ -29,7 +29,13 @@ export default function ProximityMap({region='mundo',disabled=false,onPointClick
     import('maplibre-gl').then(m=>{
       if(!live)return;
       library.current=m;m.setWorkerUrl(workerUrl);m.setWorkerCount(2);
-      map=new m.Map({container:host.current,style:'/maps/proximity-style.json',center:[0,20],zoom:1.5,minZoom:0,maxZoom:17,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,maxPitch:0,renderWorldCopies:true,clickTolerance:6,canvasContextAttributes:{antialias:true}});
+      // Keep recent zoom levels for backtracking without fetching unseen tiles.
+      const lowMemory = navigator.deviceMemory <= 4;
+      map=new m.Map({
+        container:host.current,
+        maxTileCacheZoomLevels:lowMemory ? 5 : 8,
+        maxTileCacheSize:lowMemory ? 100 : 240,
+        style:'/maps/proximity-style.json',center:[0,20],zoom:1.5,minZoom:0,maxZoom:17,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,maxPitch:0,renderWorldCopies:true,clickTolerance:6,canvasContextAttributes:{antialias:true}});
       mapRef.current=map;map.touchZoomRotate.disableRotation();map.doubleClickZoom.disable();
       map.addControl(new m.AttributionControl({compact:true}),'bottom-right');
       map.getCanvas().setAttribute('aria-label',en?'Physical map. Drag or use arrow keys to move; scroll to zoom. Click to answer immediately; Enter answers at the centre.':'Mapa físico. Arrasta ou usa as setas para mover; scroll para ampliar. Clica para responder imediatamente; Enter responde no centro.');
@@ -65,14 +71,32 @@ export default function ProximityMap({region='mundo',disabled=false,onPointClick
     }
     if(guessPoint){const dot=document.createElement('div');dot.className='proximity-guess-dot';markers.current.push(new m.Marker({element:dot,anchor:'center'}).setLngLat(guessPoint).addTo(map));}
     const answerPoint=reveal?(reveal.showCapital?reveal.country.coordenadas_capital:reveal.country.coordenadas_centro):null;
+    let positionLabel;
     if(answerPoint){
       const dot=document.createElement('div');dot.className=`proximity-answer-dot ${reveal.correct?'is-correct':'is-revealed'}`;
       const label=document.createElement('span');label.className='proximity-answer-label';label.textContent=reveal.showCapital?`${capitalName(reveal.country)} · ${countryName(reveal.country)}`:countryName(reveal.country);dot.append(label);
       markers.current.push(new m.Marker({element:dot,anchor:'center'}).setLngLat(answerPoint).addTo(map));
+      // Leave the pin on the exact answer even if its label needs to move inwards.
+      positionLabel = () => {
+        const container = map.getContainer().getBoundingClientRect();
+        const pin = dot.getBoundingClientRect();
+        const x = pin.left + pin.width / 2 - container.left;
+        const inset = label.offsetWidth / 2 + 8;
+        const shift = Math.min(container.width - inset, Math.max(inset, x)) - x;
+        label.style.translate = Math.abs(shift) > .5 ? shift + 'px' : '';
+      };
+      map.on('moveend', positionLabel);
+      map.once('idle', positionLabel);
     }
     map.getSource('answer-feature')?.setData(physicalAnswerFeature(geographicFeature));
     map.getSource('answer-connection')?.setData(guessConnection(guessPoint,answerPoint));
     const color=colors[geographicFeatureStatus]||colors.reveal;map.setPaintProperty('answer-area','fill-color',color);map.setPaintProperty('answer-outline','line-color',color);
+    return () => {
+      if (positionLabel) {
+        map.off('moveend', positionLabel);
+        map.off('idle', positionLabel);
+      }
+    };
   },[ready,reveal?.country.id,reveal?.correct,reveal?.showCapital,guessPoint,reviewPoints,geographicFeature,geographicFeatureStatus,locale]);
 
   useEffect(()=>{
@@ -87,6 +111,13 @@ export default function ProximityMap({region='mundo',disabled=false,onPointClick
     const bounds=revealMapBounds(geographicFeature,point,guessPoint);if(!bounds)return;
     const height=host.current.clientHeight,width=host.current.clientWidth;
     const padding={top:Math.min(height*.28,220),bottom:Math.min(height*.24,175),left:Math.min(width*.1,80),right:Math.min(width*.1,80)};
+    // Mobile feedback is docked. Its height varies with mode, language and place name.
+    const feedback = host.current.closest('.play-screen')?.querySelector('.play-feedback');
+    if (feedback && window.matchMedia('(max-width: 680px)').matches) {
+      const covered = feedback.offsetHeight + (parseFloat(getComputedStyle(feedback).bottom) || 0);
+      padding.bottom = Math.min(height * .52, Math.max(padding.bottom, covered + 32));
+      padding.top = Math.min(height * .34, 218);
+    }
     map.fitBounds(bounds,{padding,maxZoom:revealMaxZoom,duration:motionDuration()});
   },[ready,focusReveal,reveal?.country.id,geographicFeature,guessPoint,revealMaxZoom]);
 
@@ -94,6 +125,6 @@ export default function ProximityMap({region='mundo',disabled=false,onPointClick
     <div className="proximity-map-host" ref={host}/>
     {!ready&&!failed&&<div className="proximity-loading" role="status">{en?'Loading the physical map…':'A carregar o mapa físico…'}</div>}
     {failed&&<div className="proximity-map-error" role="status"><span>{en?'The map could not load.':'Não foi possível carregar o mapa.'}</span><button type="button" onClick={()=>setAttempt(value=>value+1)}>{en?'Try again':'Tentar novamente'}</button></div>}
-    <div className="map-controls proximity-map-controls"><button type="button" aria-label={en?'Zoom in':'Aumentar zoom'} onClick={()=>mapRef.current?.zoomIn({duration:200})}><Icon name="plus"/></button><button type="button" aria-label={en?'Zoom out':'Diminuir zoom'} onClick={()=>mapRef.current?.zoomOut({duration:200})}><Icon name="minus"/></button><button type="button" aria-label={en?'Recenter map':'Recentrar mapa'} onClick={reset}><Icon name="crosshair"/></button></div>
+    <div className="map-controls proximity-map-controls"><button type="button" aria-label={en?'Zoom in':'Aumentar zoom'} onClick={()=>mapRef.current?.zoomIn({duration:reducedMotion() ? 0 : 300})}><Icon name="plus"/></button><button type="button" aria-label={en?'Zoom out':'Diminuir zoom'} onClick={()=>mapRef.current?.zoomOut({duration:reducedMotion() ? 0 : 300})}><Icon name="minus"/></button><button type="button" aria-label={en?'Recenter map':'Recentrar mapa'} onClick={reset}><Icon name="crosshair"/></button></div>
   </div>;
 }

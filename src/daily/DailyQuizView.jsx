@@ -39,7 +39,7 @@ function AnswerForm({ game, question, position, locale, retro }) {
   const key = searchKey(text);
   const suggestions = key ? pool.filter(option => option.search.startsWith(key)) : [];
   return <section className="daily-question quiz-question">
-    {retro ? <div className="night-prompt-label" aria-hidden="true">Prompt {position}</div>
+    {retro ? <div className="night-prompt-label" aria-hidden="true">{en ? 'Question' : 'Pergunta'} {position}</div>
       : <div className="quiz-question-meta"><span>{position}/5</span><span>{({
       easy: en ? 'Easy' : 'Fácil', medium: en ? 'Medium' : 'Média', hard: en ? 'Hard' : 'Difícil',
     })[question.difficulty]}</span></div>}
@@ -53,7 +53,7 @@ function AnswerForm({ game, question, position, locale, retro }) {
           ? en ? 'Light' : 'Acender' : en ? 'Submit' : 'Enviar'}</button>
       </div>
       <button type="button" className="play-skip" disabled={game.busy} onClick={() => void game.submit(null)}>
-        {en ? 'Skip' : 'Passar'} <Icon name="arrow" size={13} />
+        {en ? 'Skip' : 'Saltar'} <Icon name="arrow" size={13} />
       </button>
     </form>
     {game.issue && <p role="status" className="quiz-notice">{game.issue === 'ambiguous'
@@ -75,7 +75,7 @@ function Feedback({ feedback, locale, onAdvance, retro }) {
   const style = retro ? { '--answer-ink': tierFor(feedback.points)?.color, '--reveal': `${feedbackRevealTime(feedback.points)}ms` } : undefined;
   return <section className="daily-question quiz-answer-card" style={style}>
     <p role="status"><strong>+{feedback.points} {en ? 'points' : 'pontos'}</strong>{' · '}
-      {feedback.skipped ? en ? 'Skipped' : 'Passaste' : feedback.correct ? en ? 'Correct' : 'Certo' : en ? 'Incorrect' : 'Errado'}</p>
+      {feedback.skipped ? en ? 'Skipped' : 'Saltaste' : feedback.correct ? en ? 'Correct' : 'Certo' : en ? 'Incorrect' : 'Errado'}</p>
     {!retro && feedback.correct && feedback.points === 100 && <strong>One in a Krillion</strong>}
     {name && <h1>{name}</h1>}
     {feedback.estimated_percent != null && <p>{en
@@ -121,7 +121,7 @@ function Result({ state, locale, onRanking, newRecord }) {
       <summary>{en ? 'Question' : 'Pergunta'} {round.position} · {state.answers[round.position - 1]?.points ?? 0} {en ? 'pts' : 'pontos'}</summary>
       <DailyPrompt question={state.questions[round.position - 1]} locale={locale} />
       <p>{en ? 'Your answer' : 'A tua resposta'} · {label(state.answers[round.position - 1]?.names, locale)
-        || state.answers[round.position - 1]?.submitted || (en ? 'Skipped' : 'Passaste')}</p>
+        || state.answers[round.position - 1]?.submitted || (en ? 'Skipped' : 'Saltaste')}</p>
       <div className="daily-example-grid">
         {['common','rare'].map(group => <div key={group}>
           <h3>{group === 'common' ? en ? 'Most common' : 'Mais comuns' : en ? 'Rarest' : 'Mais raras'}</h3>

@@ -7,5 +7,6 @@ export function PointsBurst({ points, placement }) {
 }
 export function EarnedPoints({points,children}){
  const {locale}=useLocale();
- return <strong className="earned-points" style={{color:pointsColor(points)}}>+{points} {locale==='en'?'points':'pontos'}{children}</strong>;
+ const unit = locale === 'en' ? (points === 1 ? 'point' : 'points') : (points === 1 ? 'ponto' : 'pontos');
+ return <strong className="earned-points" style={{color:pointsColor(points)}}>+{points} {unit}{children}</strong>;
 }

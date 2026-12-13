@@ -33,9 +33,9 @@ export default function SuggestionInput({
   function keyDown(event) {
     if (disabled || event.nativeEvent.isComposing) return;
     if (event.key === 'Tab' && visible && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey
-      && items[0].value !== value) {
+      && (activeItem || items[0]).value !== value) {
       event.preventDefault();
-      choose(items[0], false);
+      choose(activeItem || items[0], false);
     } else if (enabled && items.length && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
       event.preventDefault();
       setOpen(true);

@@ -369,7 +369,8 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
         const homeY = body.y - scrollOffset;
         const restingY = homeY + (profileY - body.homeY + scrollOffset) * profileSide;
         const lanternY = restingY - (restingY + 16) * remaining;
-        const glow = opacity * (1 - smooth(.88, 1, remaining));
+        const profileOpacity = size.width <= 680 ? 1 - .7 * profileSide : 1;
+        const glow = opacity * profileOpacity * (1 - smooth(.88, 1, remaining));
         if (glow > 0) paintLantern(ctx, body.tier, lanternX, lanternY, glow, .62);
         const screenY = lanternY - camera * cameraTravel;
         body.screenX = lanternX;

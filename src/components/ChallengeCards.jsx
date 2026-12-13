@@ -1,3 +1,4 @@
+import { resumable } from '../lib/resumable.js';
 import { useState } from 'react';
 import { useLocale } from '../i18n/LocaleContext.jsx';
 import { readExplorerSave, readExplorerRecord } from '../lib/explorer-game.js';
@@ -12,11 +13,11 @@ import '../challenges.css';
 
 const options=[10];
 export function hasChallengeSave(kind){
-  return kind==='explorer'?options.some(rounds=>readExplorerSave(rounds)):DIFFICULTIES.some(level=>options.some(rounds=>readQuizSave(rounds,level)));
+  return kind==='explorer'?options.some(rounds=>resumable(readExplorerSave(rounds))):DIFFICULTIES.some(level=>options.some(rounds=>resumable(readQuizSave(rounds,level))));
 }
 function initialPreferences(kind){
   const saved=kind==='explorer'?options.map(rounds=>({rounds,game:readExplorerSave(rounds)})):DIFFICULTIES.flatMap(difficulty=>options.map(rounds=>({difficulty,rounds,game:readQuizSave(rounds,difficulty)})));
-  const valid=saved.filter(item=>item.game).sort((a,b)=>(b.game.updatedAt||b.game.startedAt||0)-(a.game.updatedAt||a.game.startedAt||0));
+  const valid=saved.filter(item=>resumable(item.game)).sort((a,b)=>(b.game.updatedAt||b.game.startedAt||0)-(a.game.updatedAt||a.game.startedAt||0));
   return valid[0]||{rounds:10,difficulty:'EASY'};
 }
 export function ChallengeCard({kind,onStart,color}){
@@ -24,7 +25,7 @@ export function ChallengeCard({kind,onStart,color}){
   const [initial]=useState(()=>initialPreferences(kind));
   const rounds=10;
   const [difficulty,setDifficulty]=useState(initial.difficulty||'EASY');
-  const saved=explorer?readExplorerSave(rounds):readQuizSave(rounds,difficulty);
+  const saved=resumable(explorer?readExplorerSave(rounds):readQuizSave(rounds,difficulty));
   const record=explorer?readExplorerRecord(rounds):readQuizRecord(rounds,difficulty);
   const title=explorer?(en?'Explore the world':'Explora o mundo'):(en?'General knowledge':'Conhecimento geral');
   const listHint={EASY:en?'For list questions, one correct answer is enough.':'Nas perguntas de lista, basta acertar uma resposta.',MEDIUM:en?'For list questions, find half of the answers.':'Nas perguntas de lista, acerta metade das respostas.',HARD:en?'For list questions, find every answer.':'Nas perguntas de lista, acerta todas as respostas.'}[difficulty];

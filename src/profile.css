@@ -182,7 +182,7 @@
 .stats-filters label {
   gap: 8px;
   color: var(--progress-soft);
-  font: .7rem var(--mono);
+  font: 600 12px Space, sans-serif;
 }
 .stats-page :is(button, select) {
   min-height: 44px;
