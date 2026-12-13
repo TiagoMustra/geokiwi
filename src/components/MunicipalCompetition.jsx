@@ -9,9 +9,6 @@ import {Icon} from './Icon.jsx';
 import Modal from './Modal.jsx';
 import '../municipal.css';
 
-// Enable public competition only once the leaderboard RPCs are deployed.
-const competitionEnabled = import.meta.env.DEV || import.meta.env.VITE_MUNICIPAL_COMPETITION === 'true';
-
 function useBoard(typed){
   const {client,user}=useAccount();
   const [data,setData]=useState(null);
@@ -62,15 +59,15 @@ export function MunicipalOptions({typed,onLogin,onStart,children}){
   const [ranked,choose]=useState(false);
   const {user}=useAccount();
   const {locale}=useLocale(),en=locale==='en';
-  if(!competitionEnabled)return children;
   const allowed=demo||user;
   return <>
     <div className="race-switch"><button aria-pressed={!ranked} onClick={()=>choose(false)}>Normal</button>
       <button aria-pressed={ranked} onClick={()=>choose(true)}>{en?'Competitive':'Competitivo'}</button></div>
     {ranked?<div className="race-rules">
       <strong>{en?'308 municipalities · One sitting':'308 concelhos · Sem pausas'}</strong>
-      <p>{en?'Most correct answers wins. Time breaks ties.':'Ganha quem acertar mais. O tempo desempata.'} {typed?(en?'No suggestions or green hints.':'Sem sugestões nem pistas a verde.'):(en?'No green hints.':'Sem pistas a verde.')}</p>
+      <p>{en?'Most correct answers win. Time breaks ties.':'Ganha quem acertar mais. O tempo desempata.'} {typed?(en?'No suggestions or green hints.':'Sem sugestões nem pistas a verde.'):(en?'No green hints.':'Sem pistas a verde.')}</p>
       <p>{en?'Leaving or switching tabs turns this into a normal game.':'Sair ou trocar de separador passa a partida para normal.'}</p>
+      {!demo && <p>{en?'Your profile name, correct answers and time will be public.':'O teu nome de perfil, os acertos e o tempo ficam públicos.'}</p>}
       <BoardButton typed={typed}/>
       <div className="card-actions"><button className="start-button" onClick={allowed?onStart:onLogin}>
         {!allowed?(en?'SIGN IN TO PLAY':'ENTRAR PARA JOGAR'):demo?(en?'COMPETE · DEMO':'COMPETIR · DEMO'):(en?'COMPETE':'COMPETIR')} <Icon name="arrow" size={15}/></button></div>
@@ -86,7 +83,7 @@ function PersonalBest({typed}){
 }
 export function RaceProfile(){
   const {locale}=useLocale(),{user}=useAccount();
-  if(!competitionEnabled || (!user&&!demo))return null;
+  if(!user&&!demo)return null;
   return <section className="race-profile"><h3>{locale==='en'?'Municipalities · All time':'Concelhos · Classificação de sempre'}</h3>
     <PersonalBest typed={false}/><PersonalBest typed/></section>;
 }

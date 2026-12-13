@@ -1,4 +1,4 @@
--- Draft for review only. No changes to existing profile or Daily tables.
+-- Municipal all-time competition. No changes to existing profile or Daily tables.
 begin;
 create table public.municipal_names (
   code text primary key, accepted text[] not null
