@@ -36,6 +36,8 @@ export default function ProximityMap({region='mundo',disabled=false,onPointClick
         maxTileCacheZoomLevels:lowMemory ? 5 : 8,
         maxTileCacheSize:lowMemory ? 100 : 240,
         style:'/maps/proximity-style.json',center:[0,20],zoom:1.5,minZoom:0,maxZoom:17,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,maxPitch:0,renderWorldCopies:true,clickTolerance:6,canvasContextAttributes:{antialias:true}});
+      // Boost fine trackpad gestures by 80% over MapLibre's default 1/100.
+      map.scrollZoom.setZoomRate(1.8 / 100);
       mapRef.current=map;map.touchZoomRotate.disableRotation();map.doubleClickZoom.disable();
       map.addControl(new m.AttributionControl({compact:true}),'bottom-right');
       map.getCanvas().setAttribute('aria-label',en?'Physical map. Drag or use arrow keys to move; scroll to zoom. Click to answer immediately; Enter answers at the centre.':'Mapa físico. Arrasta ou usa as setas para mover; scroll para ampliar. Clica para responder imediatamente; Enter responde no centro.');

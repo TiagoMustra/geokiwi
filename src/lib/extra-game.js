@@ -1,3 +1,4 @@
+import { demo } from './municipal-race.js';
 import { getGameStorage } from '../auth/game-storage.js';
 import { islandRegions } from '../data/districts.js';
 import { geoArea, geoDistance, geoContains, greatest } from 'd3';
@@ -26,17 +27,20 @@ export function migrateCapitalGame(saved, countries, features) {
   });
   return { ...saved, answers, score: answers.reduce((sum, answer) => sum + (answer.points || 0), 0), scoringVersion: 2 };
 }
+function extraStorage(kind){
+  return demo && kind==='municipios' ? sessionStorage : getGameStorage();
+}
 export function extraKey(kind, region = 'mundo') { return `geokiwi.extra.v1:${kind}:${region}`; }
 export function readExtra(kind, region = 'mundo', storage) {
-  try { const value = JSON.parse((storage ?? getGameStorage()).getItem(extraKey(kind, region)) || 'null'); return value && Array.isArray(value.queue) && Array.isArray(value.answers) ? value : null; } catch { return null; }
+  try { const value = JSON.parse((storage ?? extraStorage(kind)).getItem(extraKey(kind, region)) || 'null'); return value && Array.isArray(value.queue) && Array.isArray(value.answers) ? value : null; } catch { return null; }
 }
 export function writeExtra(kind, region, game, storage) {
-  try { (storage ?? getGameStorage()).setItem(extraKey(kind, region), JSON.stringify(game)); return true; } catch { return false; }
+  try { (storage ?? extraStorage(kind)).setItem(extraKey(kind, region), JSON.stringify(game)); return true; } catch { return false; }
 }
-export function removeExtra(kind, region, storage) { try { (storage ?? getGameStorage()).removeItem(extraKey(kind, region)); } catch {} }
+export function removeExtra(kind, region, storage) { try { (storage ?? extraStorage(kind)).removeItem(extraKey(kind, region)); } catch {} }
 
-export function readExtraRecord(kind, scope, storage) { try { return Number((storage ?? getGameStorage()).getItem(`geokiwi.extra.record:${kind}:${scope}`)) || 0; } catch { return 0; } }
-export function saveExtraRecord(kind, scope, score, storage) { try { (storage ?? getGameStorage()).setItem(`geokiwi.extra.record:${kind}:${scope}`, String(Math.max(readExtraRecord(kind,scope,storage),score))); } catch {} }
+export function readExtraRecord(kind, scope, storage) { try { return Number((storage ?? extraStorage(kind)).getItem(`geokiwi.extra.record:${kind}:${scope}`)) || 0; } catch { return 0; } }
+export function saveExtraRecord(kind, scope, score, storage) { try { (storage ?? extraStorage(kind)).setItem(`geokiwi.extra.record:${kind}:${scope}`, String(Math.max(readExtraRecord(kind,scope,storage),score))); } catch {} }
 
 /** Preserve records from before the capital map stopped showing green countries. */
 export function readCapitalRecord(scope, storage) {
