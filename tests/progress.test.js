@@ -156,3 +156,17 @@ test('automatic feedback is brief for successes, readable for errors and pauses 
   assert.equal(gameReducer(gameReducer(game, { type: 'NEXT' }), { type: 'NEXT' }).index, 1, 'a repeated timer cannot skip an unanswered question');
   assert.ok(getGlobeCamera({ width: 1360, height: 600, region: 'europa' }).zoom > 1);
 });
+
+test('phone overview shows the whole world while typing and desktop keep the original scale', () => {
+  for (const [width, height] of [[320, 568], [360, 740], [390, 844]]) {
+    const projection = createFlatProjection(width, height);
+    const transform = getRegionTransform('mundo', projection, width, height);
+    for (const lon of [-179, 179]) {
+      const [x, y] = transform.apply(projection([lon, 0]));
+      assert.ok(x >= 0 && x <= width);
+      assert.equal(y, height / 2);
+    }
+    assert.equal(getRegionTransform('mundo', projection, width, height, false).k, 1.1);
+  }
+  assert.equal(getRegionTransform('mundo', createFlatProjection(1280, 800), 1280, 800).k, 1.1);
+});

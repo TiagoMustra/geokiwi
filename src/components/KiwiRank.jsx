@@ -18,16 +18,16 @@ export default function KiwiRank({ daily, loading = false, guest }) {
       {daily ? <>
         <div className="profile-rank-current">
           {rank && <RankBadge rank={rank} size={66} />}
-          <div><strong>{rank ? name(rank) : en ? 'No rank yet' : 'Ainda sem rank'}</strong><small>{days(streak)}</small></div>
+          <div><strong>{rank ? name(rank) : en ? 'No rank yet' : 'Ainda sem escalão'}</strong><small>{days(streak)}</small></div>
           <div className="profile-best-streak"><span>{en ? 'Best streak' : 'Melhor sequência'}</span><b>{days(daily.best_streak ?? 0)}</b></div>
         </div>
-        <div className="profile-rank-track" role="progressbar" aria-label={en ? 'Progress to the next rank' : 'Progresso para o próximo rank'}
+        <div className="profile-rank-track" role="progressbar" aria-label={en ? 'Progress to the next rank' : 'Progresso para o próximo escalão'}
           aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.floor(progress * 100)}><span style={{ width: `${progress * 100}%` }} /></div>
         <p className="profile-rank-note">{next
           ? en ? `${days(remaining)} to reach ${name(next)}` : `Faltam ${days(remaining)} para ${name(next)}`
-          : en ? 'Highest rank reached' : 'Rank máximo alcançado'}</p>
+          : en ? 'Highest rank reached' : 'Escalão máximo alcançado'}</p>
       </> : <p className="profile-rank-note" role="status">{guest
-        ? en ? 'Sign in to track your Daily rank.' : 'Entra na tua conta para acompanhar o rank do Diário.'
+        ? en ? 'Sign in to track your Daily rank.' : 'Entra na tua conta para acompanhar o escalão do Diário.'
         : loading ? en ? 'Loading your streak…' : 'A carregar a sequência…'
           : en ? 'Your streak is currently unavailable.' : 'A tua sequência está indisponível.'}</p>}
     </div>

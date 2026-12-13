@@ -11,7 +11,7 @@ import '../profile.css';
 
 const tabs = [
   { id: 'statistics', pt: 'Estatísticas', en: 'Statistics' },
-  { id: 'ranks', pt: 'Ranks', en: 'Ranks' },
+  { id: 'ranks', pt: 'Escalões', en: 'Ranks' },
   { id: 'cosmetics', pt: 'Cosméticos', en: 'Cosmetics' },
 ];
 const cosmeticGroups = [

@@ -32,8 +32,16 @@ export const REGION_FRAMES = {
 };
 export const regionRotation = region => region === 'oceania' ? [-150, 0, 0] : region === 'americas' ? [80, 0, 0] : [0, 0, 0];
 
-export function getRegionTransform(region, projection, width, height) {
-  if (region === 'mundo') return zoomIdentity.translate(width / 2, height / 2).scale(1.1).translate(-width / 2, -height / 2);
+export function getRegionTransform(region, projection, width, height, fitWorld = true) {
+  if (region === 'mundo') {
+    // At phone widths start with one whole world, centred like D3's zoom constraint.
+    const fit = width / (2 * Math.PI * projection.scale());
+    if (fitWorld && width <= 680 && fit < 1.1) {
+      const [cx, cy] = projection.translate();
+      return zoomIdentity.translate(width / 2, height / 2).scale(fit).translate(-cx, -cy);
+    }
+    return zoomIdentity.translate(width / 2, height / 2).scale(1.1).translate(-width / 2, -height / 2);
+  }
   const frame = REGION_FRAMES[region];
   if (!frame) return zoomIdentity;
   const [west, south, east, north] = frame;

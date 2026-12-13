@@ -15,7 +15,6 @@ const artwork = {
   11: {icon:'map',badge:'keyboard',pt:'ESCREVER O CONCELHO',en:'TYPE THE MUNICIPALITY'},
   12: {icon:'flag',badge:'keyboard',pt:'ESCREVER O ESTADO',en:'TYPE THE STATE'},
 };
-export const CARD_TITLES={1:'Encontra o país',2:'Escreve o país',3:'País pela capital',4:'Escreve a capital'};
 
 /** One visual language for every expanded game card; artwork never gives a quiz answer. */
 export default function GameCardHeading({mode,title,titleId}) {

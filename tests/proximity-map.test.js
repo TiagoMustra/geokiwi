@@ -55,3 +55,30 @@ test('physical style has rivers, lakes and terrain, with a fixed flat projection
   assert.ok(style.layers.some(l=>l['source-layer']==='waterway'));
   assert.ok(!style.layers.some(l=>l.type==='symbol'));
 });
+
+test('physical details fade in with zoom without fading country borders',()=>{
+  const {layers}=JSON.parse(readFileSync(new URL('../public/maps/proximity-style.json',import.meta.url)));
+  const paint=id=>layers.find(layer=>layer.id===id).paint;
+  for(const [id,key] of [
+    ['park','fill-opacity'],['park_outline','line-opacity'],['geokiwi-hillshade','hillshade-exaggeration'],
+    ['road_motorway_casing','line-opacity'],['road_secondary_tertiary','line-opacity'],['road_path_pedestrian','line-opacity']
+  ]){
+    const curve=paint(id)[key];
+    assert.deepEqual(curve.slice(0,3),['interpolate',['linear'],['zoom']],id);
+    assert.equal(curve[4],0,id);
+    assert.ok(curve.at(-1)>0,id);
+  }
+  assert.ok(paint('boundary_2')['line-opacity']>0);
+});
+
+test('Lago keeps buildings visible at street level without striped pedestrian areas',()=>{
+  const {layers}=JSON.parse(readFileSync(new URL('../public/maps/proximity-style.json',import.meta.url)));
+  const building=layers.find(l=>l.id==='building');
+  assert.equal(building.maxzoom,undefined);
+  const opacity=building.paint['fill-opacity'];
+  assert.equal(opacity[4],0);
+  assert.ok(opacity.at(-1)>0);
+  for(const id of ['road_area_pattern','landcover_wetland']){
+    assert.equal(layers.find(l=>l.id===id).paint['fill-pattern'],undefined);
+  }
+});

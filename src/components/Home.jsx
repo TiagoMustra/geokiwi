@@ -1,3 +1,4 @@
+import { resumable } from '../lib/resumable.js';
 import { extraScope, readExtra, readExtraRecord, readCapitalRecord } from '../lib/extra-game.js';
 import { GAME_CATEGORIES, categoryHasGame } from '../lib/categories.js';
 import { toggleRegion, regionIncludes } from '../lib/regions.js';
@@ -6,7 +7,7 @@ import { MODES, REGIONS, getPool } from '../data/index.js';
 import { saveKey } from '../lib/activity.js';
 import { scoreKey } from '../lib/game.js';
 import { Icon, KiwiMark } from './Icon.jsx';
-import GameCardHeading, { CARD_TITLES } from './GameCardHeading.jsx';
+import GameCardHeading from './GameCardHeading.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
 import KiwiFacts from './KiwiFacts.jsx';
 import GameCardActions from './GameCardActions.jsx';
@@ -15,19 +16,26 @@ import StadiumCard, {hasStadiumSave} from './StadiumCard.jsx';
 import { ChallengeCard, hasChallengeSave } from './ChallengeCards.jsx';
 
 export default function Home({
-  difficulty, scores, onStart, saves = {}, onResume, onDaily, moving,
-  includeTerritories = false, setIncludeTerritories = () => {}, onExtraStart = () => {}, initialCategory = null,
+  difficulty, scores, onStart, saves: snapshots = {}, onResume, onDaily, moving,
+  includeTerritories = false, setIncludeTerritories = () => {}, onExtraStart = () => {}, initialCategory = null, initialCapitalRegion = 'mundo',
   onChallengeStart = () => {}, districtSelection = null, onDistrictSelectionChange,
   typedDistrictSelection = null, onTypedDistrictSelectionChange,
 }) {
   const {locale}=useLocale();
   const en=locale==='en';
+  const saves = Object.fromEntries(Object.entries(snapshots).filter(([, run]) => resumable(run)));
   const [regions, setRegions] = useState(() => Object.fromEntries(MODES.map(mode => [mode.id, Object.values(saves).filter(save => save.mode === mode.id).sort((a, b) => b.updatedAt - a.updatedAt)[0]?.region || 'mundo'])));
-  const [capitalRegion, setCapitalRegion] = useState('mundo');
+  const [capitalRegion, setCapitalRegion] = useState(initialCapitalRegion);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [lastCategory, setLastCategory] = useState(initialCategory);
   const shownCategory = selectedCategory || lastCategory;
   const activeCategory = GAME_CATEGORIES.find(category => category.id === shownCategory);
+  const hasRegionalSave = [false, true].some(typed => {
+    const districts = typed ? typedDistrictSelection : districtSelection;
+    return resumable(readExtra('estados', extraScope('estados', 'mundo', false, null, typed))) ||
+      resumable(readExtra('municipios', extraScope('municipios', 'mundo', false, districts, typed)));
+  });
+  const hasPinSave = resumable(readExtra('capitais', extraScope('capitais', capitalRegion, includeTerritories)));
   const countryTotal = getPool('mundo', false).length;
   const worldTotal = getPool('mundo', includeTerritories).length;
   return <main className="home-shell island-home" inert={moving || undefined}>
@@ -53,7 +61,10 @@ export default function Home({
       <div className="category-grid" aria-label="Categorias de jogos">
         {GAME_CATEGORIES.map((category, index) => {
           const open = selectedCategory === category.id;
-          const hasSave = Object.values(saves).some(save => categoryHasGame(category, save.mode)) || (categoryHasGame(category,8)&&hasChallengeSave('explorer')) || (categoryHasGame(category,9)&&hasChallengeSave('clues')) || (categoryHasGame(category,10)&&hasStadiumSave());
+          const hasSave = Object.values(saves).some(save => categoryHasGame(category, save.mode)) ||
+            (category.id === 'capitais' && hasPinSave) ||
+            (category.id === 'regionais' && (hasRegionalSave || hasChallengeSave('explorer') || hasStadiumSave())) ||
+            (category.id === 'desafios' && hasChallengeSave('clues'));
           return <button type="button" key={category.id} className={`category-card accent-${category.color} ${open ? 'is-open' : ''}`}
             style={{ '--card-entry-delay': `${index * 80}ms` }}
             aria-expanded={open} aria-controls="category-games" onClick={() => { setLastCategory(category.id); setSelectedCategory(open ? null : category.id); }}>
@@ -79,14 +90,14 @@ export default function Home({
               </span>
             </button>
           </div>}
-          <div className="games-grid category-games-grid">
+          <div className="games-grid category-games-grid" data-category={activeCategory.id}>
         {MODES.filter(mode => categoryHasGame(activeCategory, mode.id)).map(mode => {
           const region = regions[mode.id];
           const saved = saves[saveKey(mode.id, region, includeTerritories)];
           const legacy = saves[saveKey(mode.id, region)];
           const high = scores[scoreKey(mode.id, region, difficulty, includeTerritories)] || 0;
           return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={mode.id} aria-labelledby={`mode-title-${mode.id}`}>
-            <GameCardHeading mode={mode.id} title={CARD_TITLES[mode.id]} titleId={`mode-title-${mode.id}`}/>
+            <GameCardHeading mode={mode.id} title={mode.title} titleId={`mode-title-${mode.id}`}/>
             <div className="region-heading">REGIÕES <span aria-live="polite">{getPool(region, includeTerritories).length} {includeTerritories ? 'países e territórios' : 'países'}</span></div>
             <div className="region-grid" aria-label={`Região do jogo ${mode.id}`}>
               {REGIONS.filter(r => r.id !== 'mundo').map(r => <button key={r.id} aria-pressed={region !== 'mundo' && regionIncludes(region, r.id)} className={`${region !== 'mundo' && regionIncludes(region, r.id) ? 'selected' : ''} ${saves[saveKey(mode.id, r.id, includeTerritories)] ? 'has-save' : ''}`} title={saves[saveKey(mode.id, r.id, includeTerritories)] ? 'Partida guardada nesta região' : undefined} onClick={() => setRegions(previous => ({ ...previous, [mode.id]: toggleRegion(region, r.id) }))}>{r.name}</button>)}
@@ -110,7 +121,7 @@ export default function Home({
         const districts = item.kind === 'municipios' ? municipalityDistricts : null;
         const awaitingDistricts = districts?.length === 0;
         const scope = awaitingDistricts ? null : extraScope(item.kind, region, includeTerritories, districts, typed);
-        const saved = scope ? readExtra(item.kind,scope) : null;
+        const saved = scope ? resumable(readExtra(item.kind,scope)) : null;
         const high = !scope ? 0 : item.kind === 'capitais' ? readCapitalRecord(scope) : readExtraRecord(item.kind,`${scope}:${difficulty}`);
         return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={item.id} aria-labelledby={`mode-title-${item.id}`}><GameCardHeading mode={item.id} title={item.title} titleId={`mode-title-${item.id}`}/>
         {item.kind === 'municipios' && <div className="municipality-picker">

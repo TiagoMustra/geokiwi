@@ -1,7 +1,7 @@
 html:has(.retro-app) { scrollbar-gutter: stable; }
 
 .retro-app.scenic-app,
-.modal.account-modal {
+.modal {
   --night-glass: linear-gradient(140deg, #9fbfbb12, #06101a38);
   --night: #08101b;
   --night-panel: #111f27;
@@ -222,7 +222,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 .retro-app .island-home .category-icon { width: 37px; height: 37px; }
 .retro-app .category-icon svg { width: 32px; height: 32px; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 14%, transparent)); }
 .retro-app .category-copy { align-items: flex-start; }
-.retro-app .category-copy strong { font: normal clamp(.49rem, .9vw, .65rem)/1.5 Pixel, monospace; }
+.retro-app .category-copy strong { font: normal clamp(.625rem, .9vw, .68rem)/1.5 Pixel, monospace; }
 .retro-app .category-copy small { color: #b3c5bf; font-size: .79rem; }
 .retro-app .category-copy > span { margin-top: 0; font: 600 .65rem/1.3 Space, sans-serif; letter-spacing: .045em; }
 .retro-app .category-toggle { top: 7px; right: 7px; width: 17px; height: 17px; }
@@ -444,7 +444,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   box-shadow: 0 0 12px #92d3bc4a, inset 0 0 10px #9bd5c21c;
 }
 .retro-app :is(.play-question, .play-feedback) { animation: night-reveal .22s ease-out both; }
-.retro-app.scenic-app .modal { background-image: var(--night-panel-lines); }
+.modal { background-image: var(--night-panel-lines); }
 
 .modal.account-modal {
   background: var(--night-lines-soft), #101f28;
@@ -559,6 +559,30 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   .retro-app .clean-results .results-metrics > :nth-child(-n+2) { border-bottom: 1px solid var(--night-edge); }
 }
 
+.retro-app .results-score-prominent .results-metrics {
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+}
+.retro-app .results-score-prominent .results-metrics > div:first-child strong {
+  font-size: clamp(1.2rem, 3.2vw, 2rem);
+}
+.retro-app .results-score-prominent .results-metrics .results-score small {
+  color: var(--progress-soft);
+  font-size: .45em;
+  white-space: nowrap;
+}
+@media (max-width: 530px) {
+  .retro-app .results-score-prominent .results-metrics { grid-template-columns: 1fr; }
+  .retro-app .results-score-prominent .results-metrics > .results-score { border-right: 0; }
+  .retro-app .results-score-prominent .results-metrics > div:last-child {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0;
+  }
+}
+
 .retro-app .night-daily-live .quiz-answer-card > :is(h1, p) { margin-block: .85rem; }
 
 .retro-app.is-camera-moving .night-landscape { will-change: transform; }
@@ -613,7 +637,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   border: 0;
   background: transparent;
 }
-:is(.night-daily-controls, .retro-app > .site-header) .language-control button { min-width: 38px; min-height: 44px; background: transparent; }
+:is(.night-daily-controls, .retro-app > .site-header) .language-control button { min-width: 44px; min-height: 44px; font: 600 12px Space, sans-serif; background: transparent; }
 :is(.night-daily-controls, .retro-app > .site-header) .language-control button[aria-pressed="true"] {
   color: #e0ede2;
   box-shadow: inset 0 -1px 0 #9dc0ae;
@@ -686,7 +710,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 .night-daily-hud span {
   display: block;
   color: #c2d5ce;
-  font: normal clamp(.42rem, 1.06vw, .57rem)/1.5 Pixel, monospace;
+  font: 600 12px/1.5 Space, sans-serif;
   text-shadow: 0 0 6px #b0dbce52;
 }
 .night-round-markers { display: flex; justify-content: center; gap: .22rem; margin-top: .55rem; }
@@ -742,7 +766,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   border: 1px solid #516966;
   background: var(--night-panel-lines), #0d1a23f4;
   box-shadow: inset 0 0 9px #8bd1bb16;
-  font: normal clamp(.55rem, 1.38vw, .73rem)/1.5 Pixel, monospace;
+  font: 500 16px/1.5 Space, sans-serif;
   transition: border-color .23s ease, box-shadow .23s ease;
 }
 .retro-app .night-daily-asking .daily-answer-form input::placeholder { opacity: 1; color: #a1b1b8; }
@@ -769,7 +793,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 }
 .retro-app .night-daily-asking .daily-answer-form .primary-button {
   padding-inline: clamp(.58rem, 1.4vw, 1.03rem);
-  font: normal clamp(.47rem, 1.1vw, .65rem)/1.5 Pixel, monospace;
+  font: 700 13px/1.5 Space, sans-serif;
 }
 .retro-app .daily-quiz.night-daily-live .play-skip {
   display: flex;
@@ -878,12 +902,11 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   .retro-app .island-home .category-card { gap: 7px; min-height: 91px; padding: 11px 17px 11px 10px; }
   .retro-app .island-home .category-icon { width: 27px; height: 27px; }
   .retro-app .category-icon svg { width: 26px; height: 26px; }
-  .retro-app .category-copy strong { font-size: clamp(.44rem, 1.72vw, .57rem); letter-spacing: -.035em; }
+  .retro-app .category-copy strong { font: 700 14px/1.25 Space, sans-serif; }
   .retro-app .category-copy small { font-size: .67rem; }
-  .retro-app .category-copy > span { font-size: .56rem; }
+  .retro-app .category-copy > span { font-size: 11px; }
   .retro-app .category-toggle { position: absolute; top: 6px; right: 5px; width: 13px; height: 13px; }
   .retro-app .daily-quiz.night-daily-asking .quiz-question { margin-top: clamp(2.5rem, 10svh, 5.2rem); }
-  .retro-app .daily-quiz.night-daily-live .daily-ranking-heading h1 { font-size: .48rem; }
 }
 @media (max-height: 530px) {
   .retro-app .night-daily-asking form { position: static; width: auto; margin-top: 1rem; translate: none; }
@@ -901,4 +924,69 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   .retro-app .daily-quiz.night-daily-live .primary-button,
   .retro-app .clean-results .results-next > .result-action,
   .retro-app :is(.play-input-row form, .quiz-question input:not([type=range])) { transition: none; }
+}
+
+/* Keep the pixel lettering on titles and scores, with readable control labels. */
+.retro-app .kiwi-facts :is(.kiwi-facts-heading, .kiwi-facts-meta, .kiwi-facts-heading small, .kiwi-facts-meta > span),
+.retro-app .island-home :is(.region-heading, .card-score > span, .territories-total small, .game-card-action, .category-heading small) {
+  font: 600 11px/1.4 Space, sans-serif;
+  letter-spacing: .04em;
+}
+.retro-app .island-home .card-actions :is(.start-button, .new-run-button),
+.retro-app .daily-quiz.night-daily-live .primary-button {
+  font: 700 13px/1.4 Space, sans-serif;
+  min-height: 44px;
+}
+.retro-app .site-header .sound-toggle, .retro-app .kiwi-facts-controls button,
+.modal .modal-top button, .modal .language-control button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.modal .language-control button { font: 600 13px Space, sans-serif; }
+.modal .section-kicker { font: 600 11px/1.4 Space, sans-serif; }
+.modal .modal-actions { flex-flow: row wrap; gap: 10px; }
+.modal .modal-actions button {
+  flex: 1 1 155px;
+  min-height: 44px;
+  font: 700 13px/1.35 Space, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  border: 1px solid var(--night-edge);
+  color: var(--night-paper);
+  background: var(--night-panel-lines), var(--night-panel);
+  box-shadow: none;
+}
+.modal .modal-actions .primary-button {
+  color: #cef4ae;
+  background-color: #20342c;
+  border-color: #8eb286;
+}
+.modal .modal-actions .danger-button {
+  color: #ffaaa3;
+  background-color: #2e1d23;
+  border-color: #aa6462;
+}
+.modal .modal-actions button:enabled:is(:hover, :focus-visible) { border-color: currentColor; filter: brightness(1.13); }
+@media (min-width: 681px) {
+  .retro-app .category-games-grid[data-category="regionais"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .retro-app .category-games-grid[data-category="regionais"] { gap: 8px; }
+  .retro-app .category-games-grid[data-category="regionais"] > article:nth-child(odd):not(:first-child) { margin-top: 16px; }
+  .retro-app .category-games-grid > .simple-game-card { padding: 14px; }
+  .retro-app .game-card-heading { margin-bottom: 12px; }
+  .retro-app .simple-game-card .card-score { margin-top: 12px; padding: 10px 0; }
+  .retro-app .simple-game-card :is(.region-grid, .municipality-options, .challenge-rounds) button { min-height: 44px; }
+  .retro-app .simple-game-card .world-region > span { display: none; }
+  .retro-app .daily-quiz.night-daily-live .play-skip { min-height: 44px; }
+  .night-daily-hud span, .retro-app .night-daily-live .quiz-answer-card p {
+    text-shadow: 0 1px 2px #030a10, 0 0 6px #030a10, 0 0 12px #030a10;
+  }
+  .night-daily-hud .night-daily-progress {
+    background: radial-gradient(ellipse at center, #06101aa8, transparent 75%);
+    padding-inline: 12px;
+  }
+  .retro-app:has(.night-daily-live) .night-scene-lines {
+    background-image: var(--night-lines), linear-gradient(#06101a70, #06101a99 42%, transparent 76%);
+  }
 }

@@ -77,7 +77,7 @@
 .geoguru-game .quiz-feedback-advance:active:enabled>span svg{translate:6px 0}
 .geoguru-game .quiz-feedback-advance:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.geoguru-game .quiz-answer-card,.geoguru-game .quiz-feedback-advance>span,.geoguru-game .quiz-feedback-advance>span svg{transition:none}.geoguru-game .quiz-answer-card:has(>.quiz-feedback-advance:hover:enabled){translate:none}.geoguru-game .quiz-feedback-advance>span svg{translate:none!important}}
-.play-screen.geoguru-game.quiz-no-map{background:var(--bg);background-image:radial-gradient(var(--line) .6px,transparent .6px);background-size:24px 24px}
+.play-screen.geoguru-game.quiz-no-map { background: #08101b; }
 .quiz-no-map .quiz-round-content{display:flex;flex-direction:column;align-items:center;gap:20px;height:100%;padding:135px 20px 30px;overflow-y:auto;box-sizing:border-box;scrollbar-gutter:stable}
 .geoguru-game.quiz-no-map .quiz-question,.geoguru-game.quiz-no-map .clue-feedback{position:relative;left:auto;top:auto;bottom:auto;transform:none;width:min(620px,100%);min-width:0;max-width:none;flex-shrink:0}
 .geoguru-game.quiz-no-map .quiz-question{margin:auto 0}
@@ -85,8 +85,25 @@
 .geoguru-game.quiz-no-map .clue-feedback{margin-bottom:auto}
 .geoguru-game .clue-feedback.is-close{border-color:#c29b50;color:var(--progress-ink);background:var(--progress-panel)}
 .geoguru-game .clue-feedback.is-close>svg,.geoguru-game .clue-feedback.is-close .clue-solution>strong{color:#c29b50}
-.results-score-prominent .results-metrics{max-width:650px;align-items:center}
-.results-score-prominent .results-metrics>div:first-child{flex:1.35}
-.results-score-prominent .results-metrics>div:first-child>strong{font-size:clamp(36px,5vw,48px);color:var(--accent)}
-@media(max-width:680px){.quiz-no-map .quiz-round-content{padding:150px 12px 24px;gap:16px}.results-score-prominent .results-metrics{flex-wrap:wrap;gap:20px 0}.results-score-prominent .results-metrics>div:first-child{flex-basis:100%;border:0}.results-score-prominent .results-metrics>div:nth-child(2){padding-left:0}.results-score-prominent .results-metrics>div:first-child>strong{font-size:42px}}
+@media(max-width:680px){.quiz-no-map .quiz-round-content{padding:150px 12px 24px;gap:16px}}
 @media(max-height:600px) and (orientation:landscape){.quiz-no-map .quiz-round-content{padding-top:110px}.geoguru-game.quiz-no-map .quiz-question{max-height:none;overflow:visible}.quiz-no-map .quiz-question h1{font-size:17px}}
+
+.quiz-landscape { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; image-rendering:pixelated; opacity:.78; }
+.geoguru-game .quiz-round-content { position:relative; }
+.geoguru-game :is(.quiz-question-meta, .quiz-input-hint, .quiz-range-limits, .quiz-slider-legend, .quiz-tolerance, .quiz-number-preview),
+.geoguru-game .quiz-question-footer .play-skip, .geoguru-game .clue-save-status,
+.geoguru-game .clue-feedback .clue-solution a { font: 500 12px/1.45 Space,sans-serif; }
+.geoguru-game .quiz-answer-card.clue-feedback { padding-bottom: 56px; }
+.geoguru-game .quiz-feedback-advance > span { min-height: 44px; bottom: 5px; font-size:14px; }
+.geoguru-game .quiz-photo-clue figcaption { font-size:11px; }
+.geoguru-game .quiz-pin-input, .geoguru-game .quiz-question-footer .play-skip { min-height: 44px; }
+@media(max-width:680px) {
+  .geoguru-game.quiz-no-map .quiz-round-content { margin-top: 85px; height: calc(100% - 85px); padding: 10px 12px 20px; }
+  .geoguru-game.quiz-map-round :is(.quiz-question,.clue-feedback) {
+    inset:auto 12px max(12px,env(safe-area-inset-bottom));
+    width:auto; min-width:0; transform:none; max-height:48dvh; overflow:auto;
+  }
+  .geoguru-game.quiz-map-round[data-feedback] .quiz-question { display:none; }
+  .geoguru-game.quiz-map-round .map-controls { top:70px; bottom:auto; right:12px; }
+  .geoguru-game.quiz-map-round .map-controls button { width:44px; height:44px; }
+}
