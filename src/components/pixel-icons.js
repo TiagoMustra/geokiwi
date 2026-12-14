@@ -93,6 +93,7 @@ export const pixelGlyphs = {
   chevron: 'M5 1h3v2h2v2h2v2h2v2h-2v2h-2v2H8v2H5v-3h2v-2h2V6H7V4H5Z',
   enter: 'M12 1h3v10H5v2h2v2H4v-2H2v-2H0V9h2V7h2V5h3v2H5v1h7Z',
   crosshair: 'M7 0h2v3h3v1h1v3h3v2h-3v3h-1v1H9v3H7v-3H4v-1H3V9H0V7h3V4h1V3h3Zm-1 5H5v6h6V5H9v2H7V5Zm1 2h2v2H7Z',
+  profileGear: 'M6 0h4v2h2V1h2v1h1v2h-1v2h2v4h-2v2h1v2h-1v1h-2v-1h-2v2H6v-2H4v1H2v-1H1v-2h1v-2H0V6h2V4H1V2h1V1h2v1h2zM6 5h4v1h1v4h-1v1H6v-1H5V6h1z',
   settings: 'M6 0h4v2h2v2h2v2h2v4h-2v2h-2v2h-2v2H6v-2H4v-2H2v-2H0V6h2V4h2V2h2Zm0 5v1H5v4h1v1h4v-1h1V6h-1V5Z',
   save: 'M0 0h12v2h2v2h2v12H0Zm3 1v4h8V1Zm1 8v5h8V9Z',
   chart: 'M0 0h2v14h14v2H0Zm4 8h2v4H4Zm4-4h2v8H8Zm4-4h2v12h-2Z',

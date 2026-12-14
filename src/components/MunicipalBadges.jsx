@@ -5,25 +5,20 @@ import { demo, raceTime } from '../lib/municipal-race.js';
 import { shownTier, unlockedTier, preferenceKey } from '../lib/municipal-badges.js';
 import { useBoard } from './useBoard.js';
 
-const awards = [
-  { pt:'Kiwi verde', en:'Green kiwi', goal:'308/308', colors:['#bcec78','#689f46','#f1ffb3','#244630'] },
-  { pt:'Kiwi dourado', en:'Golden kiwi', goal:'< 20 min', colors:['#ffd361','#c98431','#fff6a6','#6e3e1a'] },
-  { pt:'Kiwi diamante', en:'Diamond kiwi', goal:'< 15 min', colors:['#88eaff','#4e86e7','#f2ffff','#204878'] },
-];
+import MunicipalEmblem, { awards } from './MunicipalEmblem.jsx';
 
-export function KiwiBadge({ tier, size = 20 }) {
-  const { locale } = useLocale();
-  const award = awards[tier - 1];
-  if (!award) return null;
-  const [a,b,c,d] = award.colors;
-  return <svg width={size} height={size} viewBox="0 0 16 16" shapeRendering="crispEdges"
-    className="kiwi-badge" role="img" aria-label={award[locale]} style={{color:a}}>
-    <title>{award[locale]} · {award.goal}</title>
-    <path fill={b} d="M4 0h8v2h2v2h2v8h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2z"/>
-    <path fill={a} d="M4 1h8v2h2v9h-2v2H4v-2H2V3h2z"/>
-    <path fill={c} d="M4 1h6v1H4v2H3V3h1zM6 5h4v1h1v4h-1v1H6v-1H5V6h1z"/>
-    <path fill={d} d="M7 3h2v1H7zM4 4h1v2H4zm7 0h1v2h-1zM3 7h1v2H3zm9 0h1v2h-1zM4 10h1v2H4zm7 0h1v2h-1zM7 12h2v1H7z"/>
-  </svg>;
+export function MunicipalCardBadge({ typed, children }) {
+  const { user } = useAccount();
+  if (!demo && !user) return children;
+  return <EarnedBadge key={demo ? 'demo' : user.id} typed={typed} fallback={children}/>;
+}
+
+function EarnedBadge({ typed, fallback }) {
+  const { data } = useBoard(typed);
+  const own = data && data.find(row => row.is_you);
+  // The card shows personal progress even if the public badge is hidden.
+  const tier = unlockedTier(own);
+  return tier ? <MunicipalEmblem typed={typed} tier={tier} size={68}/> : fallback;
 }
 
 function BadgeSet({ typed, en, user, client }) {
@@ -60,7 +55,7 @@ function BadgeSet({ typed, en, user, client }) {
       <div className="badge-grid">
         {awards.map((award, i) => <button key={award.en} disabled={saving || level <= i}
           aria-pressed={selected === i+1} onClick={() => equip(i+1)}>
-          <KiwiBadge tier={i+1} size={44}/>
+          <MunicipalEmblem typed={typed} tier={i+1} size={88}/>
           <strong>{en ? award.en : award.pt}</strong>
           <span>{award.goal}</span>
           <small>{level <= i ? (en ? 'Locked' : 'Bloqueado') : selected === i+1 ?
@@ -82,8 +77,8 @@ export default function MunicipalBadges({ onLogin }) {
   const { user, client, available } = useAccount();
   return <div className="municipal-badges">
     <h2>{en ? 'Perfect map' : 'Mapa perfeito'}</h2>
-    <p>{en ? 'Get all 308 municipalities right in one competitive run. Finish faster to unlock gold and diamond.' :
-      'Acerta os 308 concelhos numa só partida competitiva. Termina mais depressa para desbloquear o ouro e o diamante.'}</p>
+    <p>{en ? 'Get all 308 municipalities right in one competitive run. Beat 20 minutes for two stars or 15 for three.' :
+      'Acerta os 308 concelhos numa só partida competitiva. Ganha duas estrelas em menos de 20 minutos ou três em menos de 15.'}</p>
     {!user && !demo && available && <button className="secondary-button" onClick={onLogin}>{en ? 'Sign in' : 'Entrar'}</button>}
     {[false,true].map(typed => <BadgeSet key={String(typed) + user?.id} typed={typed} en={en} user={user} client={client}/>)}
   </div>;

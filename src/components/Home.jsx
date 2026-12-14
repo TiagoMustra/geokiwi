@@ -18,7 +18,7 @@ import { ChallengeCard, hasChallengeSave } from './ChallengeCards.jsx';
 
 export default function Home({
   difficulty, scores, onStart, saves: snapshots = {}, onResume, onDaily, moving,
-  includeTerritories = false, setIncludeTerritories = () => {}, onLogin, onExtraStart = () => {}, initialCategory = null, initialCapitalRegion = 'mundo',
+  includeTerritories = false, setIncludeTerritories = () => {}, onLogin, onExtraStart = () => {}, initialCategory = null, initialCompetition = null, initialCapitalRegion = 'mundo',
   onChallengeStart = () => {}, districtSelection = null, onDistrictSelectionChange,
   typedDistrictSelection = null, onTypedDistrictSelectionChange,
 }) {
@@ -27,6 +27,7 @@ export default function Home({
   const saves = Object.fromEntries(Object.entries(snapshots).filter(([, run]) => resumable(run)));
   const [regions, setRegions] = useState(() => Object.fromEntries(MODES.map(mode => [mode.id, Object.values(saves).filter(save => save.mode === mode.id).sort((a, b) => b.updatedAt - a.updatedAt)[0]?.region || 'mundo'])));
   const [capitalRegion, setCapitalRegion] = useState(initialCapitalRegion);
+  const [competition, setCompetition] = useState(initialCompetition);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [lastCategory, setLastCategory] = useState(initialCategory);
   const shownCategory = selectedCategory || lastCategory;
@@ -68,7 +69,7 @@ export default function Home({
             (category.id === 'desafios' && hasChallengeSave('clues'));
           return <button type="button" key={category.id} className={`category-card accent-${category.color} ${open ? 'is-open' : ''}`}
             style={{ '--card-entry-delay': `${index * 80}ms` }}
-            aria-expanded={open} aria-controls="category-games" onClick={() => { setLastCategory(category.id); setSelectedCategory(open ? null : category.id); }}>
+            aria-expanded={open} aria-controls="category-games" onClick={() => { setCompetition(null); setLastCategory(category.id); setSelectedCategory(open ? null : category.id); }}>
             <span className="category-icon"><Icon name={category.icon} size={48}/></span>
             <span className="category-copy"><strong>{category.name}</strong><small>{category.description}</small><span>{category.games.length} {category.games.length===1?'JOGO':'JOGOS'}{hasSave ? ' · PARTIDA GUARDADA' : ''}</span></span>
             <span className="category-toggle" aria-hidden="true"><Icon name={open ? 'minus' : 'plus'} size={17}/></span>
@@ -129,8 +130,10 @@ export default function Home({
         <GameCardActions saved={saved} disabled={awaitingDistricts} onResume={() => onExtraStart(item.kind, region, true, districts, typed)}
           onStart={() => onExtraStart(item.kind, region, false, districts, typed)} />
         </>;
-        return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={item.id} aria-labelledby={`mode-title-${item.id}`}><GameCardHeading mode={item.id} title={item.title} titleId={`mode-title-${item.id}`}/>
-        {item.kind === 'municipios' ? <MunicipalOptions typed={typed} onLogin={onLogin} onStart={()=>onExtraStart(item.kind,region,false,null,typed,true)}>
+        return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={item.id} aria-labelledby={`mode-title-${item.id}`}>
+        <GameCardHeading mode={item.id} title={item.title} titleId={`mode-title-${item.id}`}
+          municipalTyped={item.kind === 'municipios' ? typed : undefined}/>
+        {item.kind === 'municipios' ? <MunicipalOptions initiallyRanked={competition === typed} typed={typed} onLogin={onLogin} onStart={()=>onExtraStart(item.kind,region,false,null,typed,true)}>
         <div className="municipality-picker">
           <span className="region-heading">ÁREA DE JOGO</span>
           <div className="municipality-options" role="group" aria-label="Escolher zona">

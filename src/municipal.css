@@ -38,8 +38,8 @@
  .race-tools .race-link{font-size:13px;gap:4px}
 }
 
-.kiwi-badge { flex: none; filter: drop-shadow(0 0 5px color-mix(in srgb,currentColor 40%,transparent)); }
-.board-place .kiwi-badge { margin-left: 5px; }
+.municipal-emblem { color:#ffc84d; flex: none; filter: drop-shadow(0 0 5px color-mix(in srgb,currentColor 40%,transparent)); }
+.board-place .municipal-emblem { margin-left: 5px; }
 .perfect-map { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .municipal-badges { text-align: center; }
 .municipal-badges h2 { font: 400 clamp(14px,2vw,19px) Pixel,monospace; text-shadow: var(--night-glow); }
@@ -57,7 +57,7 @@
 .badge-grid button[aria-pressed=true] { border-color:#bcec78; background:#a4ec670d; box-shadow:0 0 15px #bcec7818; }
 .badge-grid button[aria-pressed=true] small { color:#bcec78; }
 .badge-grid button:disabled { opacity:1; color:#b0c6c6; }
-.badge-grid button[aria-pressed=false]:disabled .kiwi-badge { opacity:.55; filter:saturate(.6); }
+.badge-grid button[aria-pressed=false]:disabled .municipal-emblem { opacity:.55; filter:saturate(.6); }
 .badge-grid strong { margin-top:6px; font:700 clamp(12px,2vw,17px) Space,sans-serif; }
 .badge-grid span, .badge-grid small, .badge-options { color:#b0c6c6; font: 14px Space,sans-serif; }
 .badge-options { display:flex; align-items:center; justify-content:space-between; min-height:44px; }
@@ -65,7 +65,7 @@
 @media (max-width:560px) {
   .badge-grid { gap:4px; }
   .badge-grid small, .badge-grid span, .badge-options { font-size:12px; }
-  .badge-grid svg { width:32px; height:32px; }
+  .badge-grid svg { width:min(19vw,72px); height:auto; }
   .badge-grid strong { align-self:center; }
   .player-profile .profile-tabs { gap:0; justify-content:space-between; }
   .player-profile .profile-tabs button { font:600 clamp(11px,3.2vw,14px) Space,sans-serif; padding-inline:2px; }
@@ -73,3 +73,13 @@
 }
 .badge-options { gap:12px; text-align:left; }
 .badge-options button { flex-shrink:0; }
+
+@media(max-width:1120px) {
+  .game-card-heading > .municipal-emblem { width:60px; height:60px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  :is(.game-card-heading, .perfect-map, .badge-grid button:enabled) .emblem-glint {
+    animation: emblem-glimmer 2.8s ease-in-out infinite;
+  }
+}
+@keyframes emblem-glimmer { 0%, 45%, 100% { opacity:.15 } 60%, 75% { opacity:1 } }

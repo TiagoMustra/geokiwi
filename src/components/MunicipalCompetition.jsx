@@ -1,7 +1,7 @@
 import { useBoard } from './useBoard.js';
 import { shownTier, unlockedTier } from '../lib/municipal-badges.js';
-import { KiwiBadge } from './MunicipalBadges.jsx';
-import {createContext,useContext,useEffect,useState} from 'react';
+import MunicipalEmblem from './MunicipalEmblem.jsx';
+import {createContext,useContext,useEffect,useRef,useState} from 'react';
 import {useAccount} from '../auth/AccountProvider.jsx';
 import {useLocale} from '../i18n/LocaleContext.jsx';
 import {raceTime} from '../lib/municipal-race.js';
@@ -19,7 +19,7 @@ export function BoardButton({typed,children}){
     <Icon name="trophy" size={16}/>{children||(locale==='en'?'Leaderboard':'Classificação')}<Icon name="arrow" size={13}/>
   </button>;
 }
-export function RaceRules({typed}){
+function RaceRules({typed}){
   const {locale}=useLocale(),en=locale==='en';
   return <div className="race-rules">
       <strong>{en?'308 municipalities · One sitting':'308 concelhos · Sem pausas'}</strong>
@@ -28,14 +28,25 @@ export function RaceRules({typed}){
       {!demo && <p>{en?'Your profile name, correct answers and time will be public.':'O teu nome de perfil, os acertos e o tempo ficam públicos.'}</p>}
   </div>;
 }
-export function MunicipalOptions({typed,onLogin,onStart,children}){
-  const [ranked,choose]=useState(false);
+export function MunicipalOptions({typed,onLogin,onStart,children,initiallyRanked=false}){
+  const [ranked,choose]=useState(initiallyRanked);
+  const competitiveButton=useRef(null);
+  useEffect(()=>{
+    if (!initiallyRanked) return;
+    const frame=requestAnimationFrame(()=>{
+      const button=competitiveButton.current;
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      button.focus({preventScroll:true});
+      button.closest('article').scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'});
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[initiallyRanked]);
   const {user}=useAccount();
   const {locale}=useLocale(),en=locale==='en';
   const allowed=demo||user;
   return <>
     <div className="race-switch"><button aria-pressed={!ranked} onClick={()=>choose(false)}>Normal</button>
-      <button aria-pressed={ranked} onClick={()=>choose(true)}>{en?'Competitive':'Competitivo'}</button></div>
+      <button ref={competitiveButton} aria-pressed={ranked} onClick={()=>choose(true)}>{en?'Competitive':'Competitivo'}</button></div>
     {ranked?<>
       <RaceRules typed={typed}/>
       <div className="card-actions"><button className="start-button" onClick={allowed?onStart:onLogin}>
@@ -48,7 +59,7 @@ function PersonalBest({typed}){
   const {locale}=useLocale(),en=locale==='en';
   const me=data&&data.find(r=>r.is_you);
   return <BoardButton typed={typed}><span>{typed?(en?'Type':'Escrever'):(en?'Find':'Encontrar')}</span>
-    {me && <KiwiBadge tier={shownTier(me)} size={16}/>}<small>{me?'#'+me.position+' · '+me.hits+'/308 · '+raceTime(me.elapsed_ms):data===null?'…':data===false?(en?'Unavailable':'Indisponível'):(en?'No time yet':'Sem tempo')}</small></BoardButton>;
+    {me && <MunicipalEmblem typed={typed} tier={shownTier(me)} size={28}/>}<small>{me?'#'+me.position+' · '+me.hits+'/308 · '+raceTime(me.elapsed_ms):data===null?'…':data===false?(en?'Unavailable':'Indisponível'):(en?'No time yet':'Sem tempo')}</small></BoardButton>;
 }
 export function RaceProfile(){
   const {locale}=useLocale(),{user}=useAccount();
@@ -85,7 +96,7 @@ export function RaceSummary({race,typed,hits,streak}){
     {r?.record&&<span className="results-record-stamp">{en?'NEW BEST':'NOVO RECORDE'}</span>}</div></div>
     <p role="status">{r?(en?'Your all-time rank #':'A tua posição de sempre #')+r.position:
       race.phase==='sending'?(en?'Checking result…':'A validar resultado…'):(en?'Not ranked. Could not validate the run.':'Sem classificação. Não foi possível validar a partida.')}</p>
-    {unlockedTier(r)>0 && <p className="perfect-map"><KiwiBadge tier={unlockedTier(r)} size={32}/>{en?'Perfect map':'Mapa perfeito'} · 308/308</p>}
+    {unlockedTier(r)>0 && <p className="perfect-map"><MunicipalEmblem typed={typed} tier={unlockedTier(r)} size={52}/>{en?'Perfect map':'Mapa perfeito'} · 308/308</p>}
     <small>{en?'Best streak' :'Melhor sequência'} · {streak}</small>
     {r?.gain>0&&<p>{(r.gain/1000).toFixed(2)} s {en?'faster':'mais rápido'}</p>}
     <div className="race-tools"><BoardButton typed={typed}/>{r&&<button className="race-link" onClick={share}>{en?'Share':'Partilhar'} <Icon name="arrow" size={14}/></button>}</div>

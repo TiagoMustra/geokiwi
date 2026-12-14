@@ -39,10 +39,10 @@ function CosmeticIdea({ en, onLogin }) {
   const [status, setStatus] = useState('idle');
   const sending = status === 'sending';
   const notice = {
-    idle: en ? 'Up to 3 private suggestions a day. Resets at midnight UTC.' : 'Até 3 sugestões privadas por dia. O limite renova-se às 00h UTC.',
+    idle: en ? 'Up to 3 private suggestions a day.' : 'Até 3 sugestões privadas por dia.',
     sent: en ? 'Thanks! Your idea was sent.' : 'Obrigado! A tua ideia foi enviada.',
-    last: en ? 'Sent! You can send more after midnight UTC.' : 'Enviada! Podes voltar a sugerir a partir das 00h UTC.',
-    limit: en ? 'Daily limit reached. Try again after midnight UTC.' : 'Já enviaste 3 sugestões hoje. Tenta novamente a partir das 00h UTC.',
+    last: en ? 'Sent! That was your third suggestion today.' : 'Enviada! Foi a tua terceira sugestão de hoje.',
+    limit: en ? 'Daily limit reached.' : 'Já enviaste 3 sugestões hoje.',
     error: en ? 'Could not confirm delivery. Your draft is still here.' : 'Não foi possível confirmar o envio. Mantivemos o teu texto.',
     unavailable: en ? 'Suggestions are unavailable.' : 'Sugestões indisponíveis de momento.',
   };
@@ -132,7 +132,7 @@ export default function PlayerProfile({ activity, onBack, onEdit, equipped, fram
     <PageHeading id="player-profile-title" title={en ? 'Profile' : 'Perfil'} onBack={onBack}>
       {available && <button className="profile-settings" type="button" onClick={onEdit} aria-haspopup="dialog"
         aria-label={user ? settingsLabel : undefined} title={user ? settingsLabel : undefined}>
-        {user ? <Icon name="settings" size={18} /> : en ? 'Sign in' : 'Entrar'}
+        {user ? <Icon name="profileGear" size={28} /> : en ? 'Sign in' : 'Entrar'}
       </button>}
     </PageHeading>
     <div className="player-profile-heading">

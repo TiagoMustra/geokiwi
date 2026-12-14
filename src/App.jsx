@@ -90,6 +90,10 @@ export default function App() {
   }
   const pan = cameraDestination !== null;
   const [boardTyped, setBoardTyped] = useState(false);
+  const [competitionTarget, setCompetitionTarget] = useState(null);
+  useEffect(() => {
+    if (page === 'home') setCompetitionTarget(null);
+  }, [page]);
   const showingBoards = page === 'leaderboards';
   const sceneDestination = profileDestination === 'leaderboards' ? 'profile' : profileDestination;
   const showingRanking = page === 'daily-ranking';
@@ -316,8 +320,11 @@ export default function App() {
       </div>
     </header>}
     {challenge ? <Suspense fallback={<main className="mode-loading">A preparar o mapa…</main>}>{challenge.kind === 'stadiums' ? <StadiumGame key={gameId} resume={challenge.resume} onExit={home} /> : challenge.kind === 'explorer' ? <ExplorerGame key={gameId} rounds={challenge.rounds} resume={challenge.resume} onExit={home} /> : <CountryClueGame key={gameId} rounds={challenge.rounds} difficulty={challenge.difficulty} resume={challenge.resume} onExit={home} />}</Suspense> : extra ? <ExtraGame key={gameId} config={extra} onRaceRestart={()=>openExtra(extra)} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} keepCorrectInitial={difficulty === 'normal'} onExit={home} /> : config ? <Game key={gameId} config={config} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} initialGame={config.initialGame} onCheckpoint={saveProgress} storageAvailable={storageAvailable} paused={Boolean(modal)} mapView={mapView} onMapViewChange={setMapView} highScores={scores} onKeepCorrectChange={value => setDifficulty(value ? 'normal' : 'dificil')} onExit={home} onReplay={() => launch(config.mode, config.region, config.initialGame.includeTerritories, config.initialGame.practice ? config.initialGame.queue : null)} onRetry={pool => launch(config.mode, config.region, config.initialGame.includeTerritories, pool)} onFinish={finish} sound={sound} /> : showingBoards ?
-      <Leaderboards typed={boardTyped} onMode={setBoardTyped} onBack={home} onLogin={() => setModal('account')}
-        onStart={() => startExtra('municipios', 'mundo', false, null, boardTyped, true)} /> : page === 'profile' ?
+      <Leaderboards typed={boardTyped} onMode={setBoardTyped} onBack={home} onCompete={() => {
+        lastCategory.current = 'regionais';
+        setCompetitionTarget(boardTyped);
+        home();
+      }} /> : page === 'profile' ?
       <PlayerProfile activity={activity} onBack={home} onEdit={() => setModal('account')} equipped={cosmetics}
         frame={frame} onEquip={equipCosmetic}>
         <footer className="profile-legal">
@@ -329,7 +336,7 @@ export default function App() {
         onDaily={openDaily} moving={pan} onChallengeStart={startChallenge} onExtraStart={startExtra} onLogin={()=>setModal("account")}
         districtSelection={districtSelection} onDistrictSelectionChange={setDistrictSelection}
         typedDistrictSelection={typedDistrictSelection} onTypedDistrictSelectionChange={setTypedDistrictSelection}
-        initialCategory={lastCategory.current} initialCapitalRegion={lastCapitalRegion.current}
+        initialCompetition={competitionTarget} initialCategory={lastCategory.current} initialCapitalRegion={lastCapitalRegion.current}
         includeTerritories={includeTerritories} setIncludeTerritories={setIncludeTerritories} saves={activity.saves}
         onResume={resume} difficulty={difficulty}
         scores={scores} onStart={start} />}

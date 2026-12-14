@@ -1,15 +1,12 @@
-import { KiwiBadge } from './MunicipalBadges.jsx';
+import MunicipalEmblem from './MunicipalEmblem.jsx';
 import { shownTier } from '../lib/municipal-badges.js';
 import PageHeading from './PageHeading.jsx';
-import { useRef, useState } from 'react';
-import { useAccount } from '../auth/AccountProvider.jsx';
+import { useRef } from 'react';
 import { useLocale } from '../i18n/LocaleContext.jsx';
 import { demo, RACE_SIZE, raceTime } from '../lib/municipal-race.js';
 import { cosmeticFor } from '../lib/profile-cosmetics.js';
 import { Icon } from './Icon.jsx';
-import Modal from './Modal.jsx';
 import { useBoard } from './useBoard.js';
-import { RaceRules } from './MunicipalCompetition.jsx';
 import { BoardKiwi, Crown, Platform } from './PodiumArt.jsx';
 import '../leaderboards.css';
 
@@ -40,7 +37,7 @@ function Standings({ typed, en }) {
           ref={row?.is_you ? own : null} tabIndex={row?.is_you ? -1 : undefined}>
           {position === 1 && <Crown/>}
           {row ? <>
-            <h2 title={row.display_name}><span translate="no">{row.display_name}</span><KiwiBadge tier={shownTier(row)} size={16}/>{row.is_you && <small>{you}</small>}</h2>
+            <h2 title={row.display_name}><span translate="no">{row.display_name}</span><MunicipalEmblem typed={typed} tier={shownTier(row)} size={28}/>{row.is_you && <small>{you}</small>}</h2>
             <div className="board-score">{row.hits}<span>/{RACE_SIZE}</span><span className="board-time">{raceTime(row.elapsed_ms)}</span></div>
           </> : <h2>{en ? 'Open' : 'Livre'}</h2>}
           <div className="board-bird"><BoardKiwi position={position}/></div>
@@ -65,7 +62,7 @@ function Standings({ typed, en }) {
                 <span className="board-avatar" style={{borderColor:cosmeticFor('frame',row.frame).color}}>
                   <BoardKiwi position={row.position}/>
                 </span>
-                <span translate="no" title={row.display_name}>{row.display_name}</span><KiwiBadge tier={shownTier(row)} size={16}/>
+                <span translate="no" title={row.display_name}>{row.display_name}</span><MunicipalEmblem typed={typed} tier={shownTier(row)} size={28}/>
                 {row.is_you && <small>{you}</small>}
               </div></th>
               <td>{row.hits}</td><td>{raceTime(row.elapsed_ms)}</td>
@@ -79,11 +76,9 @@ function Standings({ typed, en }) {
   </>;
 }
 
-export default function Leaderboards({ typed, onMode, onBack, onLogin, onStart }) {
+export default function Leaderboards({ typed, onMode, onBack, onCompete }) {
   const { locale } = useLocale();
   const en = locale === 'en';
-  const { user } = useAccount();
-  const [confirm, setConfirm] = useState(false);
   const modes = en ? ['Municipalities · Find', 'Municipalities · Type'] : ['Concelhos · Encontrar', 'Concelhos · Escrever'];
   return <main className="player-profile leaderboard-page">
     <PageHeading id="boards-title" title={en ? 'Leaderboards' : 'Classificações'} onBack={onBack}/>
@@ -95,17 +90,9 @@ export default function Leaderboards({ typed, onMode, onBack, onLogin, onStart }
         </select>
         <Icon name="chevron" size={13}/>
       </label>
-      <button onClick={() => setConfirm(true)}><Icon name="play" size={17}/>{en ? 'Compete' : 'Competir'}</button>
+      <button onClick={onCompete}><Icon name="play" size={17}/>{en ? 'Compete' : 'Competir'}</button>
     </div>
     {demo && <small>Demo</small>}
     <Standings key={String(typed)} typed={typed} en={en}/>
-    {confirm && <Modal title={modes[Number(typed)]} kicker={en ? 'COMPETITIVE' : 'COMPETITIVO'} onClose={() => setConfirm(false)}>
-      <RaceRules typed={typed}/>
-      <div className="modal-actions"><button className="primary-button" onClick={() => {
-        setConfirm(false);
-        if (demo || user) onStart();
-        else onLogin();
-      }}>{demo || user ? (en ? 'Start' : 'Começar') : (en ? 'Sign in to play' : 'Entrar para jogar')}</button></div>
-    </Modal>}
   </main>;
 }

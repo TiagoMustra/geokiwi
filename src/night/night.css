@@ -193,11 +193,16 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
     animation: night-fade-in .3s ease-out both;
   }
 }
+/* Repeat a single tile so the browser snaps each scanline period to device pixels. */
+.retro-app .island-home {
+  --card-lines: linear-gradient(#a7d7cd0c 0 25%, transparent 25% 75%, #020a1442 75%);
+  --card-period: 4px;
+}
 .retro-app .island-home :is(.category-card, .simple-game-card, .kiwi-facts) {
   --card-light: var(--accent);
   --card-edge: color-mix(in srgb, var(--card-light) 16%, #263b45);
   --card-halo: transparent;
-  background: var(--night-panel-lines), #0c1921;
+  background: var(--card-lines) 0 0 / 100% var(--card-period), #0c1921;
   border: 1px solid var(--card-edge);
   box-shadow: 0 3px 0 #040a107a, 0 0 8px var(--card-halo);
   pointer-events: auto;
@@ -297,7 +302,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   [aria-labelledby="mode-title-10"]
 ) {
   background:
-    var(--night-panel-lines),
+    var(--card-lines) 0 0 / 100% var(--card-period),
     linear-gradient(180deg, #0d192200 55px, #0d19221a 130px, #0d1922f0 298px, #0d1922 365px),
     linear-gradient(90deg, #0d1922 8%, #0d1922ed 26%, #101a26b8 48%, #14192866 83%, #14192852),
     var(--illustration) right var(--art-right, -13px) top var(--art-top, 1px) / var(--art-width) auto no-repeat,
@@ -308,7 +313,8 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   .retro-app .simple-game-card { --art-right: -17px; }
 }
 .retro-app .island-home :is(.game-card-art, .game-card-art-badge) {
-  background-image: var(--night-panel-lines);
+  background-image: var(--card-lines);
+  background-size: 100% var(--card-period);
   border-color: color-mix(in srgb, var(--accent) 26%, #273e46);
   box-shadow: 0 0 5px color-mix(in srgb, var(--accent) 8%, transparent);
 }
@@ -324,7 +330,8 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 .retro-app .simple-game-card .region-grid button { min-height: 34px; }
 .retro-app .island-home :is(.simple-game-card, .home-map-settings, .kiwi-facts-controls) button {
   --control-light: var(--accent, var(--night-input-light));
-  background-image: var(--night-panel-lines);
+  background-image: var(--card-lines);
+  background-size: 100% var(--card-period);
 }
 .retro-app .island-home .simple-game-card :is(.new-run-button, .quiz-bank-link, .card-legacy-save summary) {
   border: 1px solid transparent;
@@ -993,6 +1000,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 
 /* Compact desktop menus. Keep the map, backdrop and touch targets at native scale. */
 @media (min-width: 1024px) and (pointer: fine) {
+  .retro-app .island-home { --card-period: calc(4px / .9); }
   .retro-app:not(.is-playing) > :is(.site-header, .home-shell, .home-legal, .player-profile, .night-daily-controls, .daily-quiz) {
     zoom: .9;
   }
