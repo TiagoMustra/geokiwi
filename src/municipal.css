@@ -39,7 +39,12 @@
 }
 
 .municipal-emblem { color:#ffc84d; flex: none; filter: drop-shadow(0 0 5px color-mix(in srgb,currentColor 40%,transparent)); }
-.board-place .municipal-emblem { margin-left: 5px; }
+.municipal-emblem[data-tier="1"] {
+  color:#65e8ee; --metal:#73e8ea; --light:#ebffff; --shade:#2984a5; --edge:#153955;
+}
+.municipal-emblem[data-tier="2"] {
+  color:#c899ff; --metal:#c09aff; --light:#fff1ff; --shade:#7747bc; --edge:#3b205f;
+}
 .perfect-map { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .municipal-badges { text-align: center; }
 .municipal-badges h2 { font: 400 clamp(14px,2vw,19px) Pixel,monospace; text-shadow: var(--night-glow); }

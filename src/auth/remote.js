@@ -8,7 +8,7 @@ export async function loadProfile(client,user){
  const displayName=validDisplayName(initial)?initial.trim():'Kiwi';
  // Ignore an existing row so stale signup metadata never resets the edited nickname.
  const {error:insertError}=await client.from('profiles').upsert({id:user.id,display_name:displayName},{onConflict:'id',ignoreDuplicates:true});if(insertError)throw insertError;
- const {data,error}=await client.from('profiles').select('display_name,avatar_path').eq('id',user.id).single();if(error)throw error;return data;
+ const {data,error}=await client.from('profiles').select('display_name,avatar_path,board_outfit,board_photo').eq('id',user.id).single();if(error)throw error;return data;
 }
 
 export async function loadDailyStreak(client) {

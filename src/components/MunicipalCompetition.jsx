@@ -25,7 +25,7 @@ function RaceRules({typed}){
       <strong>{en?'308 municipalities · One sitting':'308 concelhos · Sem pausas'}</strong>
       <p>{en?'No green hints.':'Sem pistas a verde.'} {typed && (en?'Name suggestions are optional.':'As sugestões de nomes são opcionais.')}</p>
       <p>{en?'Leaving or switching tabs turns this into a normal game.':'Sair ou trocar de separador passa a partida para normal.'}</p>
-      {!demo && <p>{en?'Your profile name, correct answers and time will be public.':'O teu nome de perfil, os acertos e o tempo ficam públicos.'}</p>}
+      {!demo && <p>{en?'Your name, public photo, kiwi and competitive results will be public.':'O nome, a foto pública, o kiwi e os resultados competitivos ficam visíveis a todos.'}</p>}
   </div>;
 }
 export function MunicipalOptions({typed,onLogin,onStart,children,initiallyRanked=false}){

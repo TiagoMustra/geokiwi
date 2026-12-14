@@ -3,13 +3,17 @@ import { makeQueue, normalizeAnswer } from './game.js';
 import municipalities from '../data/municipios-index.json' with { type: 'json' };
 const runs = new Map();
 const names = ['NorteSul','GeoRita','Lince','PontoCardeal','TugaAtlas','Vasco','Andorinha','Serra','Navegador','Aveiro'];
-export function demoBoard(typed) {
-  const sample = names.map((display_name,i)=>({display_name,frame:['moonlight','aurora','rose','holly','ember'][i%5],
+function standings(typed) {
+  const sample = names.map((display_name,i)=>({display_name,hat:['angler','mushroom','frog'][i%3],scarf:['fern','bow','striped'][i%3],frame:['moonlight','aurora','rose','holly','ember'][i%5],
     hits:308-Math.floor(i/2)-(typed?3:0),elapsed_ms:436280+i*28443+(typed?190420:0)}));
   const self = JSON.parse(sessionStorage.getItem('demo-best-'+typed)) ||
     {hits:typed?291:306,elapsed_ms:typed?904130:563720};
   return [...sample,{...self,is_you:true,display_name:'KiwiDemo',frame:'aurora'}]
     .sort((a,b)=>b.hits-a.hits || a.elapsed_ms-b.elapsed_ms).map((row,i)=>({...row,position:i+1}));
+}
+export function demoBoard(typed) {
+  const others = standings(!typed);
+  return standings(typed).map(row => ({...row, other_result:others.find(r=>r.display_name===row.display_name)}));
 }
 export async function demoRace(action,data) {
   if(action==='start'){
