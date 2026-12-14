@@ -1,9 +1,10 @@
+import {rankedMode,rankedModes,boardLabel} from '../lib/ranked-modes.js';
 import BoardPlayer from './BoardPlayer.jsx';
 import PageHeading from './PageHeading.jsx';
 import PlayerProfile from './PlayerProfile.jsx';
 import { useLayoutEffect, useRef } from 'react';
 import { useLocale } from '../i18n/LocaleContext.jsx';
-import { demo, RACE_SIZE, raceTime } from '../lib/municipal-race.js';
+import { boardAvailable, demo, raceTime } from '../lib/municipal-race.js';
 import { Icon } from './Icon.jsx';
 import { useBoard } from './useBoard.js';
 import { BoardKiwi, Crown, Platform } from './PodiumArt.jsx';
@@ -15,8 +16,8 @@ function jumpTo(ref) {
   ref.current?.scrollIntoView({block:'center', behavior:reduced ? 'instant' : 'smooth'});
 }
 
-function Standings({ typed, en, onVisit }) {
-  const { data, reload } = useBoard(typed);
+function Standings({ mode, en, onVisit }) {
+  const { data, reload } = useBoard(mode);
   const own = useRef(null);
   const podium = useRef(null);
   if (!data) return <div className="board-message" role="status">
@@ -36,7 +37,7 @@ function Standings({ typed, en, onVisit }) {
           {position === 1 && <Crown/>}
           {row ? <>
             <h2><BoardPlayer row={row} onVisit={onVisit} en={en} podium/></h2>
-            <div className="board-score">{row.hits}<span>/{RACE_SIZE}</span><span className="board-time">{raceTime(row.elapsed_ms)}</span></div>
+            <div className="board-score">{row.hits}<span>/{rankedMode(mode).size}</span><span className="board-time">{raceTime(row.elapsed_ms)}</span></div>
           </> : <h2>{en ? 'Open' : 'Livre'}</h2>}
           <div className="board-bird"><BoardKiwi position={position}/></div>
           <Platform position={position}/>
@@ -68,10 +69,10 @@ function Standings({ typed, en, onVisit }) {
   </>;
 }
 
-export default function Leaderboards({ visitedPlayer, onVisit, typed, onMode, onBack, onCompete }) {
+export default function Leaderboards({ visitedPlayer, onVisit, mode, onMode, onBack, onCompete }) {
   const { locale } = useLocale();
   const en = locale === 'en';
-  const modes = en ? ['Municipalities · Find', 'Municipalities · Type'] : ['Concelhos · Encontrar', 'Concelhos · Escrever'];
+  const current = rankedMode(mode);
   const origin = useRef(null);
   function visit(row, button) {
     origin.current = {button, y:window.scrollY};
@@ -86,20 +87,20 @@ export default function Leaderboards({ visitedPlayer, onVisit, typed, onMode, on
     }
   }, [visitedPlayer]);
   return <>
-  {visitedPlayer && <PlayerProfile visitor={visitedPlayer} typed={typed} onBack={()=>onVisit(null)}/>}
+  {visitedPlayer && <PlayerProfile visitor={visitedPlayer} board={current} onBack={()=>onVisit(null)}/>}
   <main className="player-profile leaderboard-page" hidden={Boolean(visitedPlayer)}>
     <PageHeading id="boards-title" title={en ? 'Leaderboards' : 'Classificações'} onBack={onBack}/>
     <div className="board-filters">
       <label>
-        <Icon name="map" size={18}/>
-        <select aria-label={en ? 'Game' : 'Jogo'} value={Number(typed)} onChange={e => onMode(e.target.value === '1')}>
-          {modes.map((mode,i) => <option key={i} value={i}>{mode}</option>)}
+        <Icon name={current.category==="paises"?"globe":current.category==="capitais"?"city":"map"} size={18}/>
+        <select aria-label={en ? 'Game' : 'Jogo'} value={mode} onChange={e => onMode(Number(e.target.value))}>
+          {rankedModes.filter(boardAvailable).map(item => <option key={item.id} value={item.id}>{boardLabel(item,en)}</option>)}
         </select>
         <Icon name="chevron" size={13}/>
       </label>
       <button onClick={onCompete}><Icon name="play" size={17}/>{en ? 'Compete' : 'Competir'}</button>
     </div>
     {demo && <small>Demo</small>}
-    <Standings onVisit={visit} key={String(typed)} typed={typed} en={en}/>
+    <Standings onVisit={visit} key={mode} mode={mode} en={en}/>
   </main></>;
 }

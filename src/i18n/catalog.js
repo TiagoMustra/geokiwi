@@ -5,6 +5,8 @@ export const english = {
   'Localiza o estádio · Fontes dos dados ↗': 'Stadium Pinpoint · Data sources ↗',
   'Estádios e coordenadas · época 2026/27': 'Stadiums and coordinates · 2026/27 season',
   '10 rondas. Vês só o nome do estádio; clica no mapa para responder imediatamente. Ganhas até 100 pontos por proximidade, com a mesma regra das capitais. Clube, cidade e país só aparecem na solução.': '10 rounds. You see only the stadium name; click the map to answer immediately. Earn up to 100 points for proximity, using the same rule as capitals. The club, city and country appear only after answering.',
+  'Mapas regionais': 'Regional maps', 'Concelhos e estados dos EUA': 'Municipalities and US states',
+  'Conhecimento geral, lugares e estádios': 'General knowledge, places and stadiums',
   'Mapas, estádios e lugares': 'Maps, stadiums and places',
   'Conhecimento geral': 'General knowledge', 'Conhecimento geral · Fontes dos dados ↗': 'General knowledge · Data sources ↗', 'Portugal, EUA e exploração': 'Portugal, USA and exploration', 'JOGO': 'GAME',
 

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAccount } from '../auth/AccountProvider.jsx';
 import { normalizeAnswer } from '../lib/game.js';
-import { demo, raceChannel, validRaceOrder, RACE_SIZE } from '../lib/municipal-race.js';
+import { demo, raceChannel, validRaceOrder } from '../lib/municipal-race.js';
+import { rankedMode } from '../lib/ranked-modes.js';
 import { readCosmetics } from '../lib/profile-cosmetics.js';
 
 export { demo };
-export function useMunicipalRace(enabled, typed, ready, setGame) {
+export function useMunicipalRace(enabled, mode, ready, applyQueue) {
+  const {typed,municipal,size}=rankedMode(mode);
   const {client,user}=useAccount();
   const owner=user?.id;
   const initialOwner=useRef(owner);
@@ -36,9 +38,9 @@ export function useMunicipalRace(enabled, typed, ready, setGame) {
     let disposed=false;
     alive.current=true;
     async function send(action,data){
-      if(demo)return (await import('../lib/municipal-demo.js')).demoRace(action,data);
+      if(demo)return (await import('../lib/municipal-demo.js')).demoRace(action,{...data,mode});
       if(!owner || !client)throw Error('Sign in required');
-      const {data:reply,error}=await client.rpc('municipal_race',{p_action:action,p_data:data})
+      const {data:reply,error}=await client.rpc(municipal?'municipal_race':'ranked_race',{p_action:action,p_data:municipal?data:{...data,mode}})
         .abortSignal(AbortSignal.timeout(6000));
       if(error)throw error;
       return reply;
@@ -52,9 +54,9 @@ export function useMunicipalRace(enabled, typed, ready, setGame) {
       try{
         const {queue,token}=await send('start',{typed});
         if(disposed || !alive.current){void send('stop',{token}).catch(()=>{});return;}
-        if(!token || !validRaceOrder(queue,ready))throw Error('Invalid run');
-        channel.current=raceChannel(send,token,interrupt);
-        setGame(g=>({...g,queue,keepCorrect:false,usedMapHints:false}));
+        if(!token || ready.length!==size || !validRaceOrder(queue,ready))throw Error('Invalid run');
+        channel.current=raceChannel(send,token,interrupt,size);
+        applyQueue(queue);
         setStart(performance.now());
         setPhase('running');
       }catch{if(!disposed && alive.current)setPhase('error');}
@@ -72,10 +74,10 @@ export function useMunicipalRace(enabled, typed, ready, setGame) {
       document.removeEventListener('visibilitychange',hide);
       channel.current?.stop();
     };
-  },[enabled,ready,typed,client,owner,setGame]);
+  },[enabled,ready,mode,typed,size,municipal,client,owner,applyQueue]);
   function answer(index,value){
     if(!playing || !alive.current)return;
-    const final=index===RACE_SIZE-1;
+    const final=index===size-1;
     const sent=channel.current.submit('answer',{index,answer:typed?normalizeAnswer(value??''):String(value??''),
       ...(final?{frame:readCosmetics(owner).frame}:{})});
     if(final){
@@ -88,6 +90,6 @@ export function useMunicipalRace(enabled, typed, ready, setGame) {
       });
     }
   }
-  return {phase,locked,count,start,frozen,playing,answer,interrupt,receipt,
+  return {mode,phase,locked,count,start,frozen,playing,answer,interrupt,receipt,
     ranked:playing || ['sending','done','unverified'].includes(phase)};
 }

@@ -9,19 +9,19 @@ export function raceTime(ms, precise = true) {
 
 export function validRaceOrder(queue, ids) {
   const pool = new Set(ids);
-  return Array.isArray(queue) && queue.length === RACE_SIZE && new Set(queue).size === RACE_SIZE &&
+  return Array.isArray(queue) && pool.size > 0 && queue.length === pool.size && new Set(queue).size === pool.size &&
     queue.every(id => pool.has(id));
 }
 
 // Keep network latency out of the round transition. Retries reuse the same
 // index and answer so the server can acknowledge a lost response just once.
-export function raceChannel(send, token, onError) {
+export function raceChannel(send, token, onError, size = RACE_SIZE) {
   let pending = Promise.resolve();
   let active = true;
   let final = false;
   function submit(action, payload = {}) {
     if (!active || final) return;
-    if (action === 'answer' && payload.index === RACE_SIZE - 1) final = true;
+    if (action === 'answer' && payload.index === size - 1) final = true;
     pending = pending.then(async () => {
       for (let attempt = 0; active; attempt++) {
         try {
@@ -50,3 +50,7 @@ export function raceChannel(send, token, onError) {
     }
   };
 }
+
+// Keep production on the existing RPCs until the additional boards are deployed.
+export const extraRankings = Boolean(demo || import.meta.env?.VITE_EXTRA_RANKINGS === 'true');
+export const boardAvailable = mode => mode.municipal || extraRankings;

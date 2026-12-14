@@ -28,7 +28,7 @@ export function migrateCapitalGame(saved, countries, features) {
   return { ...saved, answers, score: answers.reduce((sum, answer) => sum + (answer.points || 0), 0), scoringVersion: 2 };
 }
 function extraStorage(kind){
-  return demo && kind==='municipios' ? sessionStorage : getGameStorage();
+  return demo && (kind==='municipios' || kind==='estados') ? sessionStorage : getGameStorage();
 }
 export function extraKey(kind, region = 'mundo') { return `geokiwi.extra.v1:${kind}:${region}`; }
 export function readExtra(kind, region = 'mundo', storage) {

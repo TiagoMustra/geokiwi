@@ -1,18 +1,21 @@
+import Portugal from './PortugalSymbol.jsx';
+import { pixelGlyphs } from './pixel-icons.js';
+import { Earth, Capitol, Liberty } from './BadgeSymbols.jsx';
+import { badgeGoal } from '../lib/municipal-badges.js';
+import { boardLabel } from '../lib/ranked-modes.js';
 import { useLocale } from '../i18n/LocaleContext.jsx';
 
 export const awards = [
-  { pt:'Mapa perfeito', en:'Perfect map', goal:'308/308' },
-  { pt:'Mestre', en:'Master', goal:'< 20 min' },
-  { pt:'Lenda', en:'Legend', goal:'< 15 min' },
+  { pt:'Mapa perfeito', en:'Perfect map' },
+  { pt:'Mestre', en:'Master' },
+  { pt:'Lenda', en:'Legend' },
 ];
 
-function Portugal() {
-  // Pixel coastline, including the Tagus estuary and Cape St Vincent.
-  return <g transform="translate(3 0) scale(.74 1)">
-    <path fill="var(--shade, #9d5419)" d="M14 9h3v2h4v-1h5v2h2v3h-2v1h-2v4h-2v2h2v3h-1v2h-2v4h-5v-1h-5v-2h1v-3h-1v-2h-1v-3h2v-3h1v-4h-1v-3h2z"/>
-    <path fill="var(--metal, #ffd367)" d="M14 9h3v1h4V9h5v2h2v3h-2v1h-3v4h-2v2h2v3h-1v2h-2v4h-4v-1h-5v-1h1v-4h-1v-1h3v-1h-4v-2h2v-3h1v-4h-1v-3h2z"/>
-    <path fill="var(--light, #fff5ad)" d="M14 9h3v1h-2v3h-1v5h-1v2h-1v2h-2v-2h2v-3h1v-4h-1v-3h2zM12 24h2v4h-2zM21 9h4v1h-4z"/>
-    <path fill="var(--shade, #df9429)" d="M17 12h3v1h-3zM15 16h3v1h-3zM17 20h4v1h-4zM15 25h2v2h-2zM18 28h2v2h-2z"/>
+function Crosshair() {
+  return <g transform="translate(20 10) scale(.875)" fillRule="evenodd">
+    <path d={pixelGlyphs.crosshair} stroke="var(--edge, #713412)" strokeWidth="2.5"/>
+    <path d={pixelGlyphs.crosshair} fill="var(--metal, #ffcb48)"/>
+    <path fill="var(--light, #fff4ad)" d="M7 0h2v3H7zM7 7h2v2H7z"/>
   </g>;
 }
 
@@ -37,24 +40,27 @@ function Laurel() {
   return <path fill="var(--metal, #f7be46)" d="M6 13h2v5H6v-2H5v-2h1zM2 17h2v2h2v3H4v-1H2zM2 23h4v1h2v3H5v-1H3v-1H2zM5 28h5v2h2v2H9v-1H6z"/>;
 }
 
-export default function MunicipalEmblem({ typed, tier, size }) {
+export default function RankedEmblem({ mode, tier, size }) {
   const { locale } = useLocale();
   const award = awards[tier - 1];
   if (!award) return null;
-  const mode = locale === 'en' ? (typed ? 'Type' : 'Find') : (typed ? 'Escrever' : 'Encontrar');
-  const label = mode + ' · ' + award[locale] + ' · ' + award.goal;
+  const Symbol = mode.municipal ? Portugal : mode.category==='paises' ? Earth :
+    mode.category==='capitais' ? Capitol : Liberty;
+  const label = [boardLabel(mode,locale==='en'), award[locale], badgeGoal(mode,tier)].filter(Boolean).join(' · ');
   return <svg className="municipal-emblem" data-tier={tier} width={size} height={size} viewBox="0 0 40 40"
     role="img" aria-label={label} shapeRendering="crispEdges">
     <title>{label}</title>
     {tier >= 2 && <><Laurel/><g transform="translate(40 0) scale(-1 1)"><Laurel/></g></>}
     <g transform={tier === 1 ? 'translate(-4 -5) scale(1.2)' : undefined}>
-      <Portugal/>
-      {typed ? <Quill/> : <MapPin/>}
+      <g className="badge-symbol"><Symbol/></g>
+      <g transform={mode.municipal ? 'translate(2 4)' : 'translate(1 3)'}>
+        {mode.typed ? <Quill/> : mode.municipal ? <Crosshair/> : <MapPin/>}
+      </g>
     </g>
     {tier === 3 && <>
       <path fill="#ffbd36" d="M13 2h2v1h2v1h1V2h1V0h2v2h1v2h1V3h2V2h2v3h-1v3H14V5h-1z"/>
       <path fill="#fff3a7" d="M14 6h12v1H14zM19 1h2v3h-2z"/>
-      <path className="emblem-glint" fill="#ffffdf" d="M8 5h1v2h2v1H9v2H8V8H6V7h2zM34 25h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+      <path transform={Symbol === Liberty ? "translate(-4 1)" : undefined} className="emblem-glint" fill="#ffffdf" d="M8 5h1v2h2v1H9v2H8V8H6V7h2zM34 25h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
     </>}
     {Array.from({length:tier}, (_,i) =>
       <path key={i} fill="var(--metal, #ffdb67)" transform={`translate(${17 + 9*i - (tier-1)*4.5} 33)`}

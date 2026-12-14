@@ -1,6 +1,7 @@
+import { rankedMode } from '../lib/ranked-modes.js';
 import { useState } from 'react';
 import { cosmeticFor } from '../lib/profile-cosmetics.js';
-import { raceTime, RACE_SIZE } from '../lib/municipal-race.js';
+import { raceTime } from '../lib/municipal-race.js';
 import { shownTier } from '../lib/municipal-badges.js';
 import MunicipalEmblem, { awards } from './MunicipalEmblem.jsx';
 
@@ -23,21 +24,22 @@ export default function BoardPlayer({ row, onVisit, en, podium=false }) {
   </button>;
 }
 
-export function PublicResults({ row, typed, locale, achievements=false }) {
+export function PublicResults({ row, board, locale, achievements=false }) {
   const en = locale === 'en';
   const labels = en ? ['Find','Type'] : ['Encontrar','Escrever'];
-  const results = typed ? [row.other_result,row] : [row,row.other_result];
+  const results = board.typed ? [row.other_result,row] : [row,row.other_result];
   return <section className="race-profile">
-    <h3>{en?'Portugal municipalities':'Concelhos de Portugal'}</h3>
+    <h3>{board.municipal?(en?'Portugal municipalities':'Concelhos de Portugal'):board[locale]}</h3>
     {!achievements && <div className="player-best player-best-labels">
       <div>{en?'Mode':'Modo'}</div><div>{en?'Rank':'Posição'}</div>
       <div>{en?'Correct':'Acertos'}</div><div>{en?'Time':'Tempo'}</div>
     </div>}
     {achievements ? <div className="public-awards">{results.map((result,i)=>{
-      const tier = shownTier(result);
+      const mode = board.typed===Boolean(i) ? board : rankedMode(board.other);
+      const tier = shownTier(result,mode);
       return <div key={i} className="profile-panel">
         <strong>{labels[i]}</strong>
-        {tier ? <><MunicipalEmblem typed={Boolean(i)} tier={tier} size={86}/>
+        {tier ? <><MunicipalEmblem mode={mode} tier={tier} size={86}/>
           <span>{awards[tier-1][locale]}</span></> :
           <small>{en?'No badge yet':'Sem emblema'}</small>}
       </div>;
@@ -45,7 +47,7 @@ export function PublicResults({ row, typed, locale, achievements=false }) {
       <strong>{labels[i]}</strong>
       {result ? <>
         <span>#{result.position}</span>
-        <span>{result.hits}/{RACE_SIZE}</span>
+        <span>{result.hits}/{board.size}</span>
         <time>{raceTime(result.elapsed_ms)}</time>
       </> : <small>{row.other_result === undefined ? (en?'Unavailable':'Indisponível') :
         (en?'No completed run':'Sem partidas concluídas')}</small>}

@@ -43,6 +43,9 @@ export function longestCorrectStreak(answers) {
 }
 
 export function gameReducer(state, action) {
+  if (action.type === 'RANKED_QUEUE' && !state.answers.length) {
+    return {...state,queue:action.queue,keepCorrect:false,usedMapHints:false,difficulty:'dificil'};
+  }
   if (action.type === 'SET_KEEP_CORRECT') {
     if (state.finished) return state;
     // Enabling visual help once keeps this attempt in the assisted category.
