@@ -9,7 +9,7 @@ export default function PageHeading({ id, title, onBack, children }) {
   return <header className="page-heading">
     <button className="page-back" type="button" onClick={onBack}
       aria-label={locale === 'en' ? 'Back to home' : 'Voltar ao início'}>
-      <Icon name="back" size={18}/>
+      <Icon name="back" size={30}/>
     </button>
     <h1 id={id} ref={heading} tabIndex={-1}>{title}</h1>
     {children}
