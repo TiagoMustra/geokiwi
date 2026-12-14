@@ -180,7 +180,7 @@
 .board-avatar img { width:100%; height:100%; object-fit:cover; }
 .board-place .board-avatar { width:36px; height:36px; }
 .leaderboard-page[hidden] { display:none; }
-.player-profile-heading .board-avatar { width:44px; height:44px; font-size:17px; }
+.player-profile-heading .board-avatar { width:88px; height:88px; font-size:26px; }
 .player-best {
   display:grid; grid-template-columns:1fr minmax(46px,.5fr) 1fr 1fr; gap:6px; align-items:center;
   text-align:right; border-bottom:1px solid #aacbc645; min-height:54px; font:clamp(11px,1.5vw,15px) monospace;

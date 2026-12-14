@@ -137,11 +137,11 @@ export default function PlayerProfile({ visitor, board, outfitFailed, activity, 
       </button>}
     </PageHeading>
     <div className="player-profile-heading">
-      {visitor ? <Portrait row={visitor}/> : <Avatar src={profile?.avatar_url} size={44} frame={frame} />}
+      {visitor ? <Portrait row={visitor}/> : <Avatar src={profile?.avatar_url} size={88} frame={frame} />}
       <strong translate="no">{name}</strong>
-    </div>
-    <div className="profile-mascot" role="img" aria-label={`Kiwi · ${cosmeticFor('hat',outfit.hat)[locale]} · ${cosmeticFor('scarf',outfit.scarf)[locale]}`}>
-      <KiwiPreview hat={cosmeticFor('hat',outfit.hat).id} scarf={cosmeticFor('scarf',outfit.scarf)}/>
+      <div className="profile-mascot" role="img" aria-label={`Kiwi · ${cosmeticFor('hat',outfit.hat)[locale]} · ${cosmeticFor('scarf',outfit.scarf)[locale]}`}>
+        <KiwiPreview hat={cosmeticFor('hat',outfit.hat).id} scarf={cosmeticFor('scarf',outfit.scarf)}/>
+      </div>
     </div>
     <div className="profile-tabs" role="tablist" aria-label={en ? 'Profile' : 'Perfil'} ref={tabList}>
       {tabs.map((tab, index) => <button key={tab.id} type="button" role="tab" id={`profile-tab-${tab.id}`}
