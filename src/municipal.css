@@ -38,6 +38,7 @@
  .race-tools .race-link{font-size:13px;gap:4px}
 }
 
+.municipal-emblem[data-tier="3"] .badge-symbol { --edge:#743908; --metal:#ffc447; --shade:#ae5d13; --light:#fff4ab; }
 .municipal-emblem { color:#ffc84d; flex: none; filter: drop-shadow(0 0 5px color-mix(in srgb,currentColor 40%,transparent)); }
 .municipal-emblem[data-tier="1"] {
   color:#65e8ee; --metal:#73e8ea; --light:#ebffff; --shade:#2984a5; --edge:#153955;
@@ -49,21 +50,32 @@
 .municipal-badges { text-align: center; }
 .municipal-badges h2 { font: 400 clamp(14px,2vw,19px) Pixel,monospace; text-shadow: var(--night-glow); }
 .municipal-badges p { font: 15px/1.5 Space,sans-serif; color: #b7ccc8; max-width: 550px; margin: 12px auto; }
-.badge-set { margin: 28px auto; }
-.badge-set h3 { display: flex; align-items: center; gap: 14px; font: 700 16px Space,sans-serif; }
-.badge-set h3::before { content:''; flex:1; order:1; border-top:1px dashed #aec7c552; }
-.badge-set h3 span { order:2; font: 14px monospace; color:#b5cbc7; }
+.badge-filters {display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:20px auto}
+.badge-filters button {font:600 14px Space,sans-serif;min-height:44px;padding:0 12px;color:#c3d6d5;border:1px solid #8fc2b34f;background:var(--night-glass)}
+.badge-filters button:is(:hover,[aria-pressed=true]) {color:#bcec78;border-color:#bcec78;background:#a4ec670d}
+.badge-family {margin:32px 0}
+.badge-family > h3 {display:flex;gap:14px;align-items:center;font:400 clamp(11px,1.3vw,14px)/1.5 Pixel,monospace;margin:0}
+.badge-family > h3::after {content:"";flex:1;border-top:1px dashed #aec7c552}
+.badge-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.badge-set {min-width:0}
+.badge-set h4 {margin:16px 0 10px}
+.badge-grid svg {width: min(100%,92px); height:auto}
+@media(max-width:800px){.badge-pair{grid-template-columns:1fr;gap:6px}}
+@media(max-width:560px){.badge-filters button{font-size:13px;padding:0 8px}}
+.badge-set h4 { display: flex; align-items: center; gap: 14px; font: 700 16px Space,sans-serif; }
+.badge-set h4::before { content:""; flex:1; order:1; }
+.badge-set h4 span { order:2; font: 14px monospace; color:#b5cbc7; }
 .badge-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
 .badge-grid button {
-  display:grid; justify-items:center; gap:8px; padding:22px 4px 16px;
+  display:grid; justify-items:center; gap:6px; padding:14px 4px;
   background:var(--night-glass); border:1px solid #8fc2b34f; color:var(--night-paper);
 }
 .badge-grid button:enabled:hover { border-color:white; }
-.badge-grid button[aria-pressed=true] { border-color:#bcec78; background:#a4ec670d; box-shadow:0 0 15px #bcec7818; }
-.badge-grid button[aria-pressed=true] small { color:#bcec78; }
+.badge-grid button:is([aria-pressed=true],[data-earned=true]:not([aria-pressed])) { border-color:#bcec78; background:#a4ec670d; box-shadow:0 0 15px #bcec7818; }
+.badge-grid button:is([aria-pressed=true],[data-earned=true]:not([aria-pressed])) small { color:#bcec78; }
 .badge-grid button:disabled { opacity:1; color:#b0c6c6; }
-.badge-grid button[aria-pressed=false]:disabled .municipal-emblem { opacity:.55; filter:saturate(.6); }
-.badge-grid strong { margin-top:6px; font:700 clamp(12px,2vw,17px) Space,sans-serif; }
+.badge-grid button[data-earned=false] .municipal-emblem { opacity:.88; filter:saturate(.85); }
+.badge-grid strong { margin-top:6px; font:700 clamp(12px,1.4vw,16px) Space,sans-serif; }
 .badge-grid span, .badge-grid small, .badge-options { color:#b0c6c6; font: 14px Space,sans-serif; }
 .badge-options { display:flex; align-items:center; justify-content:space-between; min-height:44px; }
 .badge-options button { background:transparent; color:#bcec78; min-height:44px; }
@@ -88,3 +100,5 @@
   }
 }
 @keyframes emblem-glimmer { 0%, 45%, 100% { opacity:.15 } 60%, 75% { opacity:1 } }
+.race-best-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.race-best-heading select{color:var(--progress-ink);background:#0b1922;font:600 14px Space,sans-serif}

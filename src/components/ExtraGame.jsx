@@ -1,9 +1,9 @@
-import {RaceClock, RaceSummary} from './MunicipalCompetition.jsx';
+import {RaceOverlay, RaceClock, RaceSummary} from './MunicipalCompetition.jsx';
 import {useMunicipalRace, demo} from './useMunicipalRace.js';
 import {FEEDBACK_MS} from '../lib/municipal-race.js';
 import { useAnswerDock, compactPlayViewport } from './useAnswerDock.js';
 import { PointsBurst, EarnedPoints } from './PointsFeedback.jsx';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useCallback, useMemo, useRef, useState } from 'react';
 import municipalities from '../data/municipios-index.json';
 import { districts as districtNames, islandRegions } from '../data/districts.js';
 import { features, getPool } from '../data/index.js';
@@ -49,23 +49,10 @@ export default function ExtraGame({ config, onRaceRestart, onExit, keepCorrectIn
   const inputRef = useRef(null);
   const isCapital = kind === 'capitais';
   const isMunicipal = kind === 'municipios';
-  const competitive = isMunicipal && config.competitive && !resume && !districtSelection && !training;
+  const competitive = !isCapital && config.competitive && !resume && !districtSelection && !training;
   const raceIds=useMemo(()=>competitive && data ? data.map(item=>String(item.id)) : null,[competitive,data]);
-  const race=useMunicipalRace(competitive,typed,raceIds,setGame);
-  const [notice,setNotice]=useState(false);
-  useEffect(()=>{
-    if(race.phase!=='interrupted')return;
-    function show(){
-      if(document.hidden)return;
-      setNotice(true);
-      document.removeEventListener('visibilitychange',show);
-      timer=setTimeout(()=>setNotice(false),4000);
-    }
-    let timer;
-    document.addEventListener('visibilitychange',show);
-    show();
-    return ()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',show);};
-  },[race.phase]);
+  const applyQueue=useCallback(queue=>setGame(g=>({...g,queue,keepCorrect:false,usedMapHints:false})),[]);
+  const race=useMunicipalRace(competitive,isMunicipal?(typed?11:5):(typed?12:7),raceIds,applyQueue);
   const locked=competitive && race.locked;
   const ranked=competitive && race.ranked;
   const screenRef = useAnswerDock(typed && Boolean(game) && !game.finished);
@@ -186,14 +173,7 @@ export default function ExtraGame({ config, onRaceRestart, onExit, keepCorrectIn
       mapNote={isCapital ? 'Vermelho: fora do país ou a mais de 100 km' : 'Vermelho: erros · Verde: acertos'} />;
   }
   return <main ref={screenRef} data-typed={typed || undefined} data-feedback={Boolean(result) || undefined} className={`game-screen play-screen world-map-play accent-lime ${isMunicipal ? 'municipality-play' : ''}`}>
-    {locked && <div className="race-count" role="status">
-      <Icon name="trophy" size={26}/>
-      {race.phase==='error'?<><p>{en?'Could not start the competition. Check your connection.':'Não foi possível iniciar a competição. Verifica a ligação.'}</p>
-        <button className="secondary-button" onClick={onRaceRestart}>{en?'Retry':'Tentar de novo'}</button></>:
-        <><span>{demo?'DEMO · ':''}{en?'COMPETITIVE':'COMPETITIVO'}</span><strong key={race.count}>{race.count||'…'}</strong></>}
-      <button className="secondary-button" onClick={onExit}>{en?'Back':'Voltar'}</button>
-    </div>}
-    {notice && race.phase==='interrupted' && <div role="status" className="race-interrupted">{en?'Interrupted · Now playing unranked':'Partida interrompida · Agora sem classificação'}</div>}
+    <RaceOverlay race={race} leaving={leaving} setLeaving={setLeaving} onExit={onExit} onRaceRestart={onRaceRestart}/>
     {result && (isCapital || result.correct) && <PointsBurst points={earnedPoints} placement="upper" />}
     <div className="game-map-area">{map}</div>
     {!locked && <>
@@ -242,11 +222,6 @@ export default function ExtraGame({ config, onRaceRestart, onExit, keepCorrectIn
             {isMunicipal && !typed && !result.correct ? ' · resposta a amarelo' : ''}</p>}
       </div>
     </div>}
-    {leaving && <Modal title={en?'Leave competition?':'Sair da competição?'} onClose={()=>setLeaving(false)}>
-      <p>{en?'You can resume later, but the result won’t count for the leaderboard.':'Podes retomar mais tarde, mas o resultado deixa de contar para a classificação.'}</p>
-      <div className="modal-actions"><button className="primary-button" onClick={()=>setLeaving(false)}>CONTINUAR</button>
-      <button className="secondary-button danger-button" onClick={()=>{race.interrupt();onExit();}}>{en?'Save and exit':'Guardar e sair'}</button></div>
-    </Modal>}
     {confirm && <Modal title="Reiniciar esta partida?" onClose={() => setConfirm(false)}>
       <p>O progresso desta partida será substituído.</p>
       <div className="modal-actions">

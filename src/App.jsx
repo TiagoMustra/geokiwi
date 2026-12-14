@@ -7,6 +7,7 @@ import { readExtra, extraScope } from './lib/extra-game.js';
 import { readActivity, checkpoint, writeActivity, restoreGame, saveKey } from './lib/activity.js';
 import DailyRanking from './components/DailyRanking.jsx';
 import Leaderboards from './components/Leaderboards.jsx';
+import { rankedMode } from './lib/ranked-modes.js';
 import { BoardNavigation } from './components/MunicipalCompetition.jsx';
 import PlayerProfile from './components/PlayerProfile.jsx';
 import { useLocale } from './i18n/LocaleContext.jsx';
@@ -90,7 +91,7 @@ export default function App() {
   }
   const pan = cameraDestination !== null;
   const [visitedPlayer, setVisitedPlayer] = useState(null);
-  const [boardTyped, setBoardTyped] = useState(false);
+  const [boardMode, setBoardMode] = useState(5);
   const [competitionTarget, setCompetitionTarget] = useState(null);
   useEffect(() => {
     if (page === 'home') setCompetitionTarget(null);
@@ -180,16 +181,17 @@ export default function App() {
     if (!persisted) setStorageNotice(true);
   }, []);
 
-  function launch(mode, region, scope = includeTerritories, practicePool = null) {
-    const initialGame = createGame({ mode, region, difficulty, includeTerritories: scope, pool: practicePool || getPool(region, scope), practice: Boolean(practicePool) });
-    saveProgress(initialGame);
-    setConfig({ mode, region, difficulty, initialGame }); setPage('home'); setGameId(id => id + 1);
+  function launch(mode, region, scope = includeTerritories, practicePool = null, competitive = false) {
+    const initialGame = createGame({ mode, region, difficulty: competitive ? 'dificil' : difficulty, includeTerritories: scope, pool: practicePool || getPool(region, scope), practice: Boolean(practicePool) });
+    if (!competitive) saveProgress(initialGame);
+    setConfig({ mode, region, difficulty, initialGame, competitive }); setPage('home'); setGameId(id => id + 1);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  function start(mode, region) {
-    if (resumable(activityRef.current.value.saves[saveKey(mode, region, includeTerritories)])) { setPendingStart({ mode, region }); setModal('new'); }
-    else launch(mode, region);
+  function start(mode, region, competitive=false) {
+    const scope = competitive ? false : includeTerritories;
+    if (resumable(activityRef.current.value.saves[saveKey(mode, region, scope)])) { setPendingStart({ mode, region, scope, competitive }); setModal('new'); }
+    else launch(mode, region, scope, null, competitive);
   }
   function resume(snapshot) {
     const initialGame = restoreGame(snapshot, countries);
@@ -220,15 +222,16 @@ export default function App() {
       lastCategory.current = extra.kind === 'capitais' ? 'capitais' : 'regionais';
       if (extra.kind === 'capitais') lastCapitalRegion.current = extra.region;
     }
-    if (challenge) lastCategory.current = challenge.kind === 'clues' ? 'desafios' : 'regionais';
+    if (challenge) lastCategory.current = 'desafios';
     setChallenge(null); setExtra(null); setConfig(null); setModal(null);
     if (page === 'profile' || showingBoards) switchProfile('home');
     else if (page === 'daily') setCameraDestination('home');
     else { setCameraDestination(null); setPage('home'); }
   }
-  function openBoards(typed = boardTyped) {
+  function openBoards(mode = boardMode) {
     setVisitedPlayer(null);
-    setBoardTyped(typed);
+    setBoardMode(mode);
+    if(config){ lastCategory.current=rankedMode(mode).category; setConfig(null); }
     if (page === 'home' && !playing) { switchProfile('leaderboards'); return; }
     if (extra) {
       lastCategory.current = 'regionais';
@@ -349,10 +352,10 @@ export default function App() {
         {preferences}
       </div>
     </header>}
-    {challenge ? <Suspense fallback={<main className="mode-loading">A preparar o mapa…</main>}>{challenge.kind === 'stadiums' ? <StadiumGame key={gameId} resume={challenge.resume} onExit={home} /> : challenge.kind === 'explorer' ? <ExplorerGame key={gameId} rounds={challenge.rounds} resume={challenge.resume} onExit={home} /> : <CountryClueGame key={gameId} rounds={challenge.rounds} difficulty={challenge.difficulty} resume={challenge.resume} onExit={home} />}</Suspense> : extra ? <ExtraGame key={gameId} config={extra} onRaceRestart={()=>openExtra(extra)} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} keepCorrectInitial={difficulty === 'normal'} onExit={home} /> : config ? <Game key={gameId} config={config} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} initialGame={config.initialGame} onCheckpoint={saveProgress} storageAvailable={storageAvailable} paused={Boolean(modal)} mapView={mapView} onMapViewChange={setMapView} highScores={scores} onKeepCorrectChange={value => setDifficulty(value ? 'normal' : 'dificil')} onExit={home} onReplay={() => launch(config.mode, config.region, config.initialGame.includeTerritories, config.initialGame.practice ? config.initialGame.queue : null)} onRetry={pool => launch(config.mode, config.region, config.initialGame.includeTerritories, pool)} onFinish={finish} sound={sound} /> : showingBoards ?
-      <Leaderboards visitedPlayer={visitedPlayer} onVisit={setVisitedPlayer} typed={boardTyped} onMode={setBoardTyped} onBack={home} onCompete={() => {
-        lastCategory.current = 'regionais';
-        setCompetitionTarget(boardTyped);
+    {challenge ? <Suspense fallback={<main className="mode-loading">A preparar o mapa…</main>}>{challenge.kind === 'stadiums' ? <StadiumGame key={gameId} resume={challenge.resume} onExit={home} /> : challenge.kind === 'explorer' ? <ExplorerGame key={gameId} rounds={challenge.rounds} resume={challenge.resume} onExit={home} /> : <CountryClueGame key={gameId} rounds={challenge.rounds} difficulty={challenge.difficulty} resume={challenge.resume} onExit={home} />}</Suspense> : extra ? <ExtraGame key={gameId} config={extra} onRaceRestart={()=>openExtra(extra)} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} keepCorrectInitial={difficulty === 'normal'} onExit={home} /> : config ? <Game key={gameId} config={config} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} initialGame={config.initialGame} onCheckpoint={saveProgress} storageAvailable={storageAvailable} paused={Boolean(modal)} mapView={mapView} onMapViewChange={setMapView} highScores={scores} onKeepCorrectChange={value => setDifficulty(value ? 'normal' : 'dificil')} onExit={home} onReplay={() => launch(config.mode, config.region, config.initialGame.includeTerritories, config.initialGame.practice ? config.initialGame.queue : null, config.competitive)} onRetry={pool => launch(config.mode, config.region, config.initialGame.includeTerritories, pool)} onFinish={finish} sound={sound} /> : showingBoards ?
+      <Leaderboards visitedPlayer={visitedPlayer} onVisit={setVisitedPlayer} mode={boardMode} onMode={setBoardMode} onBack={home} onCompete={() => {
+        lastCategory.current = rankedMode(boardMode).category;
+        setCompetitionTarget(boardMode);
         home();
       }} /> : page === 'profile' ?
       <PlayerProfile activity={activity} onBack={home} onEdit={() => setModal('account')} equipped={cosmetics}
@@ -363,7 +366,7 @@ export default function App() {
         </footer>
       </PlayerProfile> : <>
       {homeMounted && <Home
-        onDaily={openDaily} moving={pan} onChallengeStart={startChallenge} onExtraStart={startExtra} onLogin={()=>setModal("account")}
+        onCompete={mode=>start(mode,'mundo',true)} onDaily={openDaily} moving={pan} onChallengeStart={startChallenge} onExtraStart={startExtra} onLogin={()=>setModal("account")}
         districtSelection={districtSelection} onDistrictSelectionChange={setDistrictSelection}
         typedDistrictSelection={typedDistrictSelection} onTypedDistrictSelectionChange={setTypedDistrictSelection}
         initialCompetition={competitionTarget} initialCategory={lastCategory.current} initialCapitalRegion={lastCapitalRegion.current}
@@ -385,7 +388,7 @@ export default function App() {
     {!dailyMounted && storageNotice && <div className="storage-notice" role="status">Seu navegador bloqueou o armazenamento. O progresso e as estatísticas ficam disponíveis apenas nesta sessão.<button aria-label="Dispensar aviso" onClick={() => setStorageNotice(false)}><Icon name="close" size={14} /></button></div>}
     {modal === 'help' && <Modal title="Pequenas regras. Um mundo de possibilidades." onClose={() => setModal(null)}><div className="help-list">{MODES.map(mode => <div key={mode.id} className={`accent-${mode.color}`}><div className="mode-icon"><Icon name={mode.icon} /></div><div><h3>0{mode.id} / {mode.title}</h3><p>{mode.description} {mode.id === 4 ? 'Um pin sem nome marca a localização da capital.' : ''} {mode.input ? 'O mapa aproxima o país automaticamente. Confirme com Enter ou use Saltar para revelar a resposta sem pontuar.' : 'Arraste para explorar e use + / − ou a rolagem para aproximar.'}</p></div></div>)}</div><div className="rules-box"><p><strong>Localiza o estádio:</strong> 10 rondas. Vês só o nome do estádio; clica no mapa para responder imediatamente. Ganhas até 100 pontos por proximidade, com a mesma regra das capitais. Clube, cidade e país só aparecem na solução.</p><p><strong>Concelhos e estados:</strong> encontra a área pedida no mapa. Se errares, a resposta certa fica destacada a amarelo durante dois segundos antes de avançar. No mapa de Portugal, as linhas mais fortes marcam os limites de distrito no continente.</p><p><strong>Aproximação de capitais:</strong> ganha até 100 pontos por proximidade. Um palpite fora do país recebe no máximo 25 pontos; uma margem de 5 km no mar ajuda com imprecisões costeiras. Os recordes da antiga escala de 5 000 ficam separados.</p><p><strong>Todos os países da região · 100 pontos por acerto.</strong> Cada país aparece uma vez, em ordem aleatória. Mundo Todo percorre todos os destinos da opção escolhida. Uma tentativa por pergunta; o jogo avança automaticamente. Usa Pausar no feedback se quiseres mais tempo para ler.</p><p><strong>Mapa físico:</strong> nos modos de aproximação, explora o relevo, rios e lagos sem nomes nem destaque de países ao passar o rato. Arrasta e amplia para colocar o pin.</p><p><strong>Desafios:</strong> Partidas de 10 rondas. Em Explora o mundo, coloca o pin perto do lugar; rios e áreas contam em todo o seu traçado ou superfície. Em Conhecimento geral, responde a perguntas de nomes, listas, verdadeiro/falso, números, datas, distâncias e pins. A dificuldade define quantos elementos das listas tens de encontrar: um, metade ou todos. Ambos guardam o progresso. Em Conhecimento geral, os números dão pontos por proximidade. A resposta fica visível até clicares no cartão para continuar. As perguntas sobre letras e nomes não têm sugestões.</p><p><strong>Sugestões de nomes:</strong> nos jogos de escrita, começa a escrever e escolhe um nome para responder imediatamente. As setas e Enter também permitem selecionar. Podes ligar ou desligar a ajuda junto ao switch dos acertos a verde. A escolha fica guardada.</p><p><strong>Incluir territórios:</strong> ativa no menu para acrescentar territórios dependentes; por defeito estão excluídos. Kosovo, Palestina e Taiwan estão incluídos na lista principal. A Somalilândia é selecionada como parte da Somália e o seu estatuto é disputado.</p><p><strong>Guardar e retomar:</strong> o progresso e as estatísticas são guardados automaticamente neste navegador, por jogo e região. Usa Guardar e sair para fazer uma pausa; no cartão do jogo podes retomar ou começar de novo.</p><p><strong>Mapa plano / Globo 3D:</strong> escolhe durante o jogo, sem perder o progresso. No globo, arraste para rodar a esfera e use scroll, pinch ou + / − para ampliar. As setas do teclado também rodam o globo; Home recentra. A sua escolha fica guardada.</p><p><strong>Manter acertos a verde:</strong> ligue para deixar os países acertados no mapa, ou desligue para a cor desaparecer após o feedback. Podes mudar esta opção durante a partida.</p><p>Respostas em português ou inglês são aceitas, com ou sem acentos. No jogo 3, capitais partilhadas mostram a região como pista. Os recordes distinguem partidas com e sem ajuda visual. Ao ligar o verde em qualquer momento, a partida conta como assistida.</p></div><button className="primary-button full-width" onClick={() => setModal(null)}>ENTENDI, VAMOS EXPLORAR <Icon name="arrow" size={16} /></button></Modal>}
     {modal === 'about' && <Modal title="Um mapa feito para descobrir." onClose={() => setModal(null)}><p>GeoKiwi usa React, D3.js, TopoJSON e MapLibre GL. As fronteiras do mapa são cartográficas e podem representar territórios e áreas com status disputado. Países muito pequenos contam com marcadores para facilitar a seleção.</p><ul className="credits-list"><li><a href="/downloads/stadium-pinpoint.md" target="_blank" rel="noreferrer">Localiza o estádio · Fontes dos dados ↗</a><span>Estádios e coordenadas · época 2026/27</span></li><li><a href="/licenses/quiz-data.txt" target="_blank" rel="noreferrer">Conhecimento geral · Fontes dos dados ↗</a><span>Fontes das perguntas, estatísticas e fronteiras</span></li><li><a href="/licenses/landmark-photos.txt" target="_blank" rel="noreferrer">Fotografias dos monumentos ↗</a><span>Autores, fontes e licenças das fotografias</span></li><li><a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap / OpenMapTiles / OpenStreetMap ↗</a><span>Mapa físico dos modos de aproximação · dados ODbL</span></li><li><a href="/licenses/terrain-data.txt" target="_blank" rel="noreferrer">Terrain Tiles / Mapzen ↗</a><span>Relevo e atribuição das fontes de elevação</span></li><li><a href="/licenses/exploration-data.txt" target="_blank" rel="noreferrer">Natural Earth / Wikidata ↗</a><span>Lugares naturais e coordenadas dos desafios · domínio público / CC0</span></li><li><a href="https://www.dgterritorio.gov.pt/atividades/cartografia/cartografia-tematica/caop" target="_blank" rel="noreferrer">DGT / CAOP ↗</a><span>Limites dos concelhos · CC BY 4.0 · versão geográfica disponibilizada por nmota/caop_GeoJSON</span></li><li><a href="https://github.com/topojson/us-atlas" target="_blank" rel="noreferrer">US Atlas / US Census ↗</a><span>Limites dos estados dos EUA · domínio público</span></li><li><a href="https://github.com/topojson/world-atlas" target="_blank" rel="noreferrer">World Atlas / Natural Earth ↗</a><span>Fronteiras 1:10m (plano) / 1:50m (globo) · domínio público</span></li><li><a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames ↗</a><span>Localização das capitais · CC BY 4.0</span></li><li><a href="https://github.com/mledoze/countries" target="_blank" rel="noreferrer">Mledoze / Countries ↗</a><span>Nomes, capitais e continentes · ODbL</span></li><li><a href="https://github.com/lipis/flag-icons" target="_blank" rel="noreferrer">Flag Icons ↗</a><span>Bandeiras SVG · MIT</span></li><li><a href="https://fonts.google.com/specimen/Press+Start+2P" target="_blank" rel="noreferrer">Press Start 2P + Space Grotesk ↗</a><span>Fontes incluídas localmente · SIL Open Font License</span></li></ul></Modal>}
-    {modal === 'new' && pendingStart && <Modal title="Começar uma nova exploração?" onClose={() => setModal(null)}><p>Já tens uma partida guardada neste jogo e região. Começar de novo substitui essa partida; as estatísticas e os recordes são mantidos.</p><div className="modal-actions"><button className="primary-button" onClick={() => { resume(activity.saves[saveKey(pendingStart.mode, pendingStart.region, includeTerritories)]); setModal(null); }}>RETOMAR PARTIDA</button><button className="secondary-button danger-button" onClick={() => { launch(pendingStart.mode, pendingStart.region); setModal(null); }}>COMEÇAR NOVO JOGO</button></div></Modal>}
+    {modal === 'new' && pendingStart && <Modal title="Começar uma nova exploração?" onClose={() => setModal(null)}><p>Já tens uma partida guardada neste jogo e região. Começar de novo substitui essa partida; as estatísticas e os recordes são mantidos.</p><div className="modal-actions"><button className="primary-button" onClick={() => { resume(activity.saves[saveKey(pendingStart.mode, pendingStart.region, pendingStart.scope)]); setModal(null); }}>RETOMAR PARTIDA</button><button className="secondary-button danger-button" onClick={() => { launch(pendingStart.mode, pendingStart.region, pendingStart.scope, null, pendingStart.competitive); setModal(null); }}>COMEÇAR NOVO JOGO</button></div></Modal>}
     {modal === 'challenge-new' && pendingChallenge && <Modal title="Começar uma nova exploração?" onClose={() => setModal(null)}><p>Já existe uma partida guardada. Começar de novo substitui esse progresso.</p><div className="modal-actions"><button className="primary-button" onClick={() => openChallenge({...pendingChallenge,resume:true})}>RETOMAR PARTIDA</button><button className="secondary-button danger-button" onClick={() => openChallenge(pendingChallenge)}>COMEÇAR NOVO JOGO</button></div></Modal>}
     {modal === 'extra-new' && pendingExtra && <Modal title="Começar uma nova exploração?" onClose={() => setModal(null)}><p>Já existe uma partida guardada. Começar de novo substitui esse progresso.</p><div className="modal-actions"><button className="primary-button" onClick={() => openExtra({...pendingExtra, resume:true})}>RETOMAR PARTIDA</button><button className="secondary-button danger-button" onClick={() => openExtra(pendingExtra)}>COMEÇAR NOVO JOGO</button></div></Modal>}
   </div></BoardNavigation.Provider>;

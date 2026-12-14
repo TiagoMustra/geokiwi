@@ -19,3 +19,18 @@ test('equipped medals are optional and cannot exceed the validated result', () =
   assert.notEqual(preferenceKey('a',true),preferenceKey('a',false));
   assert.notEqual(preferenceKey('a',true),preferenceKey('b',true));
 });
+
+test('each new mode earns one star for a perfect competitive run until timed goals are set',async()=>{
+  const {rankedModes}=await import('../src/lib/ranked-modes.js');
+  const {badgeGoal}=await import('../src/lib/municipal-badges.js');
+  for(const mode of rankedModes.filter(item=>!item.municipal)){
+    const perfect={hits:mode.size,elapsed_ms:1000};
+    assert.equal(unlockedTier(perfect,mode),1);
+    assert.equal(shownTier({...perfect,badge:3},mode),1);
+    assert.equal(unlockedTier({...perfect,hits:mode.size-1},mode),0);
+    assert.equal(unlockedTier({...perfect,elapsed_ms:0},mode),0);
+    assert.equal(badgeGoal(mode,1),mode.size+'/'+mode.size);
+    assert.equal(badgeGoal(mode,2),null);
+    assert.equal(badgeGoal(mode,3),null);
+  }
+});

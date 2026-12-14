@@ -103,7 +103,7 @@ function Cosmetics({ locale, avatar, equipped, onEquip, onLogin }) {
   </div>;
 }
 
-export default function PlayerProfile({ visitor, typed, outfitFailed, activity, onBack, onEdit, equipped, frame, onEquip, children }) {
+export default function PlayerProfile({ visitor, board, outfitFailed, activity, onBack, onEdit, equipped, frame, onEquip, children }) {
   const { locale } = useLocale();
   const { user, profile, available, daily, dailyLoading } = useAccount();
   const en = locale === 'en';
@@ -149,11 +149,11 @@ export default function PlayerProfile({ visitor, typed, outfitFailed, activity, 
         onClick={() => setActiveTab(tab.id)} onKeyDown={event => moveTab(event, index)}>{tab[locale]}</button>)}
     </div>
     <div className="profile-tab-panel" role="tabpanel" id="profile-panel-statistics" aria-labelledby="profile-tab-statistics" tabIndex={0} hidden={activeTab !== 'statistics'}>
-      {visitor ? <PublicResults row={visitor} typed={typed} locale={locale}/> :
+      {visitor ? <PublicResults row={visitor} board={board} locale={locale}/> :
         <Statistics activity={activity} active={activeTab === 'statistics'} />}
     </div>
     <div className="profile-tab-panel" role="tabpanel" id="profile-panel-achievements" aria-labelledby="profile-tab-achievements" tabIndex={0} hidden={activeTab !== 'achievements'}>
-      {visitor ? <PublicResults row={visitor} typed={typed} locale={locale} achievements/> : activeTab === 'achievements' && <><MunicipalBadges onLogin={onEdit}/><StreakAchievements daily={daily} loading={dailyLoading} guest={!user}/></>}
+      {visitor ? <PublicResults row={visitor} board={board} locale={locale} achievements/> : activeTab === 'achievements' && <><MunicipalBadges onLogin={onEdit}/><StreakAchievements daily={daily} loading={dailyLoading} guest={!user}/></>}
     </div>
     {!visitor && <div className="profile-tab-panel" role="tabpanel" id="profile-panel-cosmetics" aria-labelledby="profile-tab-cosmetics" tabIndex={0} hidden={activeTab !== 'cosmetics'}>
       <>{outfitFailed && <p role="alert">{en ? 'Could not sync your public kiwi. Choose an item to retry.' : 'O kiwi público não foi atualizado. Escolhe um acessório para tentar novamente.'}</p>}
