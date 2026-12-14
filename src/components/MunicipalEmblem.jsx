@@ -19,14 +19,6 @@ function Crosshair() {
   </g>;
 }
 
-function MapPin() {
-  return <g transform="translate(6 4)">
-    <path fill="var(--edge, #713412)" d="M17 8h6v1h2v2h1v6h-1v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-1v-6h1V9h2z"/>
-    <path fill="var(--metal, #ff951e)" d="M17 9h6v1h2v6h-1v2h-2v2h-1v1h-2v-1h-1v-2h-2v-2h-1v-6h2z"/>
-    <path fill="var(--light, #fffbd0)" d="M17 9h6v1h-6v2h-1v2h-1v-4h2zM18 12h4v4h-4z"/>
-  </g>;
-}
-
 function Quill() {
   return <g transform="translate(0 3)">
     <path fill="var(--edge, #633818)" d="M17 26v-3h2v-4h1v-4h2v-3h3V9h3V8h5v7h-1v3h-3v2h1v2h-5v1h-4v1h-2v2z"/>
@@ -51,11 +43,9 @@ export default function RankedEmblem({ mode, tier, size }) {
     role="img" aria-label={label} shapeRendering="crispEdges">
     <title>{label}</title>
     {tier >= 2 && <><Laurel/><g transform="translate(40 0) scale(-1 1)"><Laurel/></g></>}
-    <g transform={tier === 1 ? 'translate(-4 -5) scale(1.2)' : undefined}>
-      <g className="badge-symbol"><Symbol/></g>
-      <g transform={mode.municipal ? 'translate(2 4)' : 'translate(1 3)'}>
-        {mode.typed ? <Quill/> : mode.municipal ? <Crosshair/> : <MapPin/>}
-      </g>
+    <g className="badge-symbol"><Symbol/></g>
+    <g transform={mode.municipal ? 'translate(2 4)' : 'translate(1 3)'}>
+      {mode.typed ? <Quill/> : <Crosshair/>}
     </g>
     {tier === 3 && <>
       <path fill="#ffbd36" d="M13 2h2v1h2v1h1V2h1V0h2v2h1v2h1V3h2V2h2v3h-1v3H14V5h-1z"/>

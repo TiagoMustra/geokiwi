@@ -39,7 +39,7 @@ function Standings({ mode, en, onVisit }) {
             <h2><BoardPlayer row={row} onVisit={onVisit} en={en} podium/></h2>
             <div className="board-score">{row.hits}<span>/{rankedMode(mode).size}</span><span className="board-time">{raceTime(row.elapsed_ms)}</span></div>
           </> : <h2>{en ? 'Open' : 'Livre'}</h2>}
-          <div className="board-bird"><BoardKiwi position={position}/></div>
+          <div className="board-bird"><BoardKiwi outfit={row}/></div>
           <Platform position={position}/>
         </div>;
       })}

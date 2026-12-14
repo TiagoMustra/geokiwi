@@ -74,7 +74,7 @@
 .badge-grid button:is([aria-pressed=true],[data-earned=true]:not([aria-pressed])) { border-color:#bcec78; background:#a4ec670d; box-shadow:0 0 15px #bcec7818; }
 .badge-grid button:is([aria-pressed=true],[data-earned=true]:not([aria-pressed])) small { color:#bcec78; }
 .badge-grid button:disabled { opacity:1; color:#b0c6c6; }
-.badge-grid button[data-earned=false] .municipal-emblem { opacity:.88; filter:saturate(.85); }
+.badge-grid button[data-earned=false] .municipal-emblem { opacity:.5; filter:saturate(.6); }
 .badge-grid strong { margin-top:6px; font:700 clamp(12px,1.4vw,16px) Space,sans-serif; }
 .badge-grid span, .badge-grid small, .badge-options { color:#b0c6c6; font: 14px Space,sans-serif; }
 .badge-options { display:flex; align-items:center; justify-content:space-between; min-height:44px; }

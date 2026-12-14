@@ -59,10 +59,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
-  margin: 10px auto 0;
+  gap: clamp(9px, 3vw, 18px);
+  margin: 20px auto 16px;
   font-size: 18px;
   text-shadow: 0 0 14px #bde89a40;
+}
+.player-profile-heading :is(.profile-avatar, .board-avatar) {
+  max-width: 20vw;
+  max-height: 20vw;
 }
 .player-profile-heading strong { overflow-wrap: anywhere; min-width: 0; }
 .profile-tabs {
@@ -409,7 +413,8 @@
 
 .profile-mascot {
   display:grid; place-items:center; position:relative; isolation:isolate;
-  width: min(230px,70vw); margin: clamp(26px,4vh,40px) auto clamp(16px,2.5vh,28px);
+  transform: translateY(calc(100% / 24)); /* One row of the 32×24 sprite. */
+  flex: none; width: clamp(96px, 28vw, 172px); margin-inline-start: clamp(0px, 6vw - 24px, 36px);
   background:radial-gradient(ellipse 50% 50% at center,#ffda8919,transparent 100%);
 }
 .profile-mascot::before {
@@ -417,6 +422,6 @@
   background:radial-gradient(ellipse closest-side,#020813cc,transparent);
 }
 .profile-mascot .cosmetic-kiwi-preview {
-  width:clamp(124px,18vh,172px); height:auto; filter:drop-shadow(0 0 10px #ffc17429);
+  width:100%; height:auto; filter:drop-shadow(0 0 10px #ffc17429);
 }
 .player-profile .profile-tabs:has(> :last-child:nth-child(2)) { justify-content:center; gap:24px; }
