@@ -1,3 +1,5 @@
+import MunicipalBadges from './MunicipalBadges.jsx';
+import PageHeading from './PageHeading.jsx';
 import {RaceProfile} from './MunicipalCompetition.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { useAccount } from '../auth/AccountProvider.jsx';
@@ -13,6 +15,7 @@ import '../profile.css';
 const tabs = [
   { id: 'statistics', pt: 'Estatísticas', en: 'Statistics' },
   { id: 'ranks', pt: 'Escalões', en: 'Ranks' },
+  { id: 'achievements', pt: 'Conquistas', en: 'Achievements' },
   { id: 'cosmetics', pt: 'Cosméticos', en: 'Cosmetics' },
 ];
 const cosmeticGroups = [
@@ -30,7 +33,50 @@ function KiwiPreview({ scarf, hat }) {
   return <canvas ref={canvas} className="cosmetic-kiwi-preview" width={32} height={24} aria-hidden="true" />;
 }
 
-function Cosmetics({ locale, avatar, equipped, onEquip }) {
+function CosmeticIdea({ en, onLogin }) {
+  const { client, user, ready } = useAccount();
+  const [idea, setIdea] = useState('');
+  const [status, setStatus] = useState('idle');
+  const sending = status === 'sending';
+  const notice = {
+    idle: en ? 'Up to 3 private suggestions a day. Resets at midnight UTC.' : 'Até 3 sugestões privadas por dia. O limite renova-se às 00h UTC.',
+    sent: en ? 'Thanks! Your idea was sent.' : 'Obrigado! A tua ideia foi enviada.',
+    last: en ? 'Sent! You can send more after midnight UTC.' : 'Enviada! Podes voltar a sugerir a partir das 00h UTC.',
+    limit: en ? 'Daily limit reached. Try again after midnight UTC.' : 'Já enviaste 3 sugestões hoje. Tenta novamente a partir das 00h UTC.',
+    error: en ? 'Could not confirm delivery. Your draft is still here.' : 'Não foi possível confirmar o envio. Mantivemos o teu texto.',
+    unavailable: en ? 'Suggestions are unavailable.' : 'Sugestões indisponíveis de momento.',
+  };
+  async function submit(event) {
+    event.preventDefault();
+    if (!user) return onLogin();
+    if (!idea.trim() || sending) return;
+    setStatus('sending');
+    try {
+      const { data, error } = await client.rpc('submit_cosmetic_idea', { p_idea: idea.trim() });
+      if (error || ![-1, 0, 1, 2].includes(data)) throw new Error();
+      if (data === -1) return setStatus('limit');
+      setIdea('');
+      setStatus(data === 0 ? 'last' : 'sent');
+    } catch {
+      setStatus('error');
+    }
+  }
+  return <form className="cosmetic-idea profile-panel" onSubmit={submit}>
+    <h2>{en ? 'Suggest a cosmetic' : 'Sugerir um cosmético'}</h2>
+    <label htmlFor="cosmetic-idea">{en ? 'What would you like to see in GeoKiwi?' : 'O que gostavas de ver no GeoKiwi?'}</label>
+    <textarea id="cosmetic-idea" value={idea} disabled={sending} onChange={event => {
+      setIdea(event.target.value);
+      if (status !== 'limit') setStatus('idle');
+    }} maxLength={400} placeholder={en ? 'A sunflower hat for the kiwi…' : 'Um chapéu de girassol para o kiwi…'} />
+    <div><button type="submit" disabled={!client || !ready || sending || Boolean(user && !idea.trim())}>
+      {!user ? (en ? 'Sign in to suggest' : 'Entrar para sugerir') : sending ? (en ? 'Sending…' : 'A enviar…') :
+        (en ? 'Send idea' : 'Enviar ideia')} <Icon name="arrow" size={15}/>
+    </button><small>{idea.length}/400</small></div>
+    <p role="status">{notice[client ? status : 'unavailable']}</p>
+  </form>;
+}
+
+function Cosmetics({ locale, avatar, equipped, onEquip, onLogin }) {
   const [stored, setStored] = useState(true);
   const en = locale === 'en';
   return <div className="profile-cosmetics">
@@ -51,6 +97,7 @@ function Cosmetics({ locale, avatar, equipped, onEquip }) {
         })}
       </div>
     </section>)}
+    <CosmeticIdea en={en} onLogin={onLogin}/>
     {!stored && <p className="profile-rank-note" role="status">{en
       ? 'This choice is saved for this session.'
       : 'A escolha fica guardada nesta sessão.'}</p>}
@@ -62,9 +109,7 @@ export default function PlayerProfile({ activity, onBack, onEdit, equipped, fram
   const { user, profile, available, daily, dailyLoading } = useAccount();
   const en = locale === 'en';
   const [activeTab, setActiveTab] = useState(tabs[0].id);
-  const heading = useRef(null);
   const tabList = useRef(null);
-  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
 
   function moveTab(event, index) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -84,20 +129,16 @@ export default function PlayerProfile({ activity, onBack, onEdit, equipped, fram
   const name = profile?.display_name || (user ? en ? 'Explorer' : 'Explorador' : en ? 'Guest' : 'Convidado');
   const settingsLabel = en ? 'Edit profile' : 'Editar perfil';
   return <main className="player-profile accent-lime" aria-labelledby="player-profile-title">
-    <button className="profile-back" type="button" onClick={onBack}>
-      <Icon name="back" size={14} />{en ? 'Home' : 'Início'}
-    </button>
-    <header className="profile-panel player-profile-heading">
-      <Avatar src={profile?.avatar_url} size={54} frame={frame} />
-      <div>
-        <h1 id="player-profile-title" ref={heading} tabIndex={-1}>{en ? 'Profile' : 'Perfil'}</h1>
-        <p translate="no">{name}</p>
-      </div>
+    <PageHeading id="player-profile-title" title={en ? 'Profile' : 'Perfil'} onBack={onBack}>
       {available && <button className="profile-settings" type="button" onClick={onEdit} aria-haspopup="dialog"
         aria-label={user ? settingsLabel : undefined} title={user ? settingsLabel : undefined}>
         {user ? <Icon name="settings" size={18} /> : en ? 'Sign in' : 'Entrar'}
       </button>}
-    </header>
+    </PageHeading>
+    <div className="player-profile-heading">
+      <Avatar src={profile?.avatar_url} size={36} frame={frame} />
+      <strong translate="no">{name}</strong>
+    </div>
     <div className="profile-tabs" role="tablist" aria-label={en ? 'Profile' : 'Perfil'} ref={tabList}>
       {tabs.map((tab, index) => <button key={tab.id} type="button" role="tab" id={`profile-tab-${tab.id}`}
         aria-controls={`profile-panel-${tab.id}`} aria-selected={activeTab === tab.id} tabIndex={activeTab === tab.id ? 0 : -1}
@@ -110,8 +151,11 @@ export default function PlayerProfile({ activity, onBack, onEdit, equipped, fram
     <div className="profile-tab-panel" role="tabpanel" id="profile-panel-ranks" aria-labelledby="profile-tab-ranks" tabIndex={0} hidden={activeTab !== 'ranks'}>
       <KiwiRank daily={daily} loading={dailyLoading} guest={!user} />
     </div>
+    <div className="profile-tab-panel" role="tabpanel" id="profile-panel-achievements" aria-labelledby="profile-tab-achievements" tabIndex={0} hidden={activeTab !== 'achievements'}>
+      {activeTab === 'achievements' && <MunicipalBadges onLogin={onEdit}/>}
+    </div>
     <div className="profile-tab-panel" role="tabpanel" id="profile-panel-cosmetics" aria-labelledby="profile-tab-cosmetics" tabIndex={0} hidden={activeTab !== 'cosmetics'}>
-      <Cosmetics locale={locale} avatar={profile?.avatar_url} equipped={equipped} onEquip={onEquip} />
+      <Cosmetics onLogin={onEdit} locale={locale} avatar={profile?.avatar_url} equipped={equipped} onEquip={onEquip} />
     </div>
     {children}
   </main>;

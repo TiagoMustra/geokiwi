@@ -144,7 +144,10 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
 
   function fitHomeLanterns() {
     if (!dailyEntry || !gamesTitle || !bounds || !size.height) return;
-    const scale = SCENE_HEIGHT / size.height;
+    // Offsets are measured in menu pixels, while the lake fills the unscaled viewport.
+    const menu = dailyEntry.closest('.home-shell');
+    const zoom = Number.parseFloat(getComputedStyle(menu).zoom) || 1;
+    const scale = zoom * SCENE_HEIGHT / size.height;
     const top = (layoutTop(dailyEntry) + dailyEntry.offsetHeight) * scale;
     const bottom = layoutTop(gamesTitle) * scale;
     if (bottom <= top) return;
