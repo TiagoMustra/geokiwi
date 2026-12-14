@@ -32,19 +32,19 @@ export function Crown() {
   return <canvas ref={ref} className="board-crown" width="25" height="14" aria-hidden="true"/>;
 }
 
-// These are podium mascots. The public standings only include a player's frame.
+// Keep the podium mascots distinct from personal outfits.
 const outfits = [
   ['frog', 'bandana'], ['beanie', 'bow'], ['mushroom', 'fern'],
   ['santa', 'ember'], ['angler', 'striped'], ['plain', 'bandana']
 ];
-export function BoardKiwi({ position }) {
+export function BoardKiwi({ position, outfit }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
-    const [hat, scarf] = outfits[(position - 1) % outfits.length];
+    const [hat, scarf] = outfit ? [cosmeticFor('hat', outfit.hat).id, outfit.scarf] : outfits[(position - 1) % outfits.length];
     const ctx = ref.current.getContext('2d');
     ctx.clearRect(0, 0, 32, 24);
     paintKiwiPreview(ctx, cosmeticFor('scarf', scarf), hat);
-  }, [position]);
+  }, [position, outfit]);
   return <canvas ref={ref} width="32" height="24" aria-hidden="true"/>;
 }
 

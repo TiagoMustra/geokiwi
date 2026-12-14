@@ -1,3 +1,5 @@
+import {RaceProfile} from './MunicipalCompetition.jsx';
+import { DailyStreak } from './KiwiRank.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { useAccount } from '../auth/AccountProvider.jsx';
 import { getDailyGuestClient } from '../auth/client.js';
@@ -88,6 +90,7 @@ function DestinationList({ title, id, rows, capitals, empty }) {
 }
 
 export default function Statistics({ activity, active }) {
+  const { daily } = useAccount();
   const { locale, t } = useLocale();
   const en = locale === 'en';
   const [filter, setFilter] = useState('all');
@@ -107,6 +110,8 @@ export default function Statistics({ activity, active }) {
 
   return <div className="stats-page">
     {active && <DailyRecord />}
+    {active && daily && <DailyStreak daily={daily}/>}
+    {active && <RaceProfile/>}
     <div className="stats-filters">
       <div role="group" aria-label={en ? 'Filter game statistics' : 'Filtrar estatísticas de jogo'}>
         {filters.map(item => <button key={item.id} type="button" aria-pressed={filter === item.id}

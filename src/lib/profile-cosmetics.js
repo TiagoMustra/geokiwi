@@ -34,7 +34,7 @@ export function cosmeticFor(slot, id) {
   return options.find(item => item.id === id) ?? options[0];
 }
 
-function selection(value) {
+export function selection(value) {
   return {
     frame: cosmeticFor('frame', value?.frame).id,
     hat: cosmeticFor('hat', value?.hat).id,

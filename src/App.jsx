@@ -26,7 +26,7 @@ import { useAccount } from './auth/AccountProvider.jsx';
 import NightBackdrop from './night/NightBackdrop.jsx';
 import useHomeIntro from './night/useHomeIntro.js';
 import { readDailyLanterns, rememberDailyLanterns } from './night/appearance.js';
-import { cosmeticFor, readCosmetics, saveCosmetics } from './lib/profile-cosmetics.js';
+import { cosmeticFor, readCosmetics, saveCosmetics, selection } from './lib/profile-cosmetics.js';
 const DailyChallenge = lazy(() => import('./daily/DailyChallenge.jsx'));
 const StadiumGame = lazy(() => import('./components/StadiumGame.jsx'));
 const ExplorerGame = lazy(() => import('./components/ExplorerGame.jsx'));
@@ -89,6 +89,7 @@ export default function App() {
     } else setProfileDestination(destination);
   }
   const pan = cameraDestination !== null;
+  const [visitedPlayer, setVisitedPlayer] = useState(null);
   const [boardTyped, setBoardTyped] = useState(false);
   const [competitionTarget, setCompetitionTarget] = useState(null);
   useEffect(() => {
@@ -226,6 +227,7 @@ export default function App() {
     else { setCameraDestination(null); setPage('home'); }
   }
   function openBoards(typed = boardTyped) {
+    setVisitedPlayer(null);
     setBoardTyped(typed);
     if (page === 'home' && !playing) { switchProfile('leaderboards'); return; }
     if (extra) {
@@ -236,6 +238,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function openProfile() {
+    setVisitedPlayer(null);
     if (page !== 'profile' && user) void account.refreshProfile();
     if (page === 'home') { switchProfile('profile'); return; }
     setPage('profile');
@@ -248,9 +251,36 @@ export default function App() {
     setPage('daily-ranking');
   }
 
+  const outfitQueue = useRef(Promise.resolve());
+  const outfitOwner = useRef(null);
+  const [outfitFailed, setOutfitFailed] = useState(false);
+  function publishOutfit(next) {
+    if (!accountId || !account.client) return;
+    outfitQueue.current = outfitQueue.current.then(async () => {
+      if (outfitOwner.current !== accountId) return;
+      const {error,data} = await account.client.from('profiles').update({board_outfit:next})
+        .eq('id',accountId).select('board_outfit').single();
+      if (outfitOwner.current === accountId) setOutfitFailed(Boolean(error || !data));
+    }).catch(() => { if (outfitOwner.current === accountId) setOutfitFailed(true); });
+  }
+  useEffect(() => {
+    if (!accountId || !account.profile) { outfitOwner.current = null; return; }
+    if (outfitOwner.current === accountId) return;
+    outfitOwner.current = accountId;
+    setOutfitFailed(false);
+    if (account.profile.board_outfit) {
+      const current = selection(account.profile.board_outfit);
+      setCosmetics(current);
+      saveCosmetics(accountId,current);
+    } else {
+      publishOutfit(readCosmetics(accountId));
+    }
+  }, [accountId,account.profile]);
+
   function equipCosmetic(slot, id) {
     const next = { ...cosmetics, [slot]: id };
     setCosmetics(next);
+    publishOutfit(next);
     return saveCosmetics(accountId, next);
   }
 
@@ -299,8 +329,8 @@ export default function App() {
         <span className="profile-trigger-name" translate="no">{account.profile?.display_name || (locale === 'en' ? 'Profile' : 'Perfil')}</span>
         <Icon name="menu" size={14} />
       </button>
-      <button type="button" className="boards-trigger" aria-pressed={showingBoards}
-        aria-label={en ? 'Leaderboards' : 'Classificações'} onClick={showingBoards ? home : () => openBoards()}>
+      <button type="button" className="boards-trigger" aria-pressed={showingBoards && !visitedPlayer}
+        aria-label={en ? 'Leaderboards' : 'Classificações'} onClick={visitedPlayer ? () => setVisitedPlayer(null) : showingBoards ? home : () => openBoards()}>
         <Icon name="trophy" size={18}/><span>{en ? 'Leaderboards' : 'Classificações'}</span>
       </button>
       </div>}
@@ -320,13 +350,13 @@ export default function App() {
       </div>
     </header>}
     {challenge ? <Suspense fallback={<main className="mode-loading">A preparar o mapa…</main>}>{challenge.kind === 'stadiums' ? <StadiumGame key={gameId} resume={challenge.resume} onExit={home} /> : challenge.kind === 'explorer' ? <ExplorerGame key={gameId} rounds={challenge.rounds} resume={challenge.resume} onExit={home} /> : <CountryClueGame key={gameId} rounds={challenge.rounds} difficulty={challenge.difficulty} resume={challenge.resume} onExit={home} />}</Suspense> : extra ? <ExtraGame key={gameId} config={extra} onRaceRestart={()=>openExtra(extra)} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} keepCorrectInitial={difficulty === 'normal'} onExit={home} /> : config ? <Game key={gameId} config={config} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} initialGame={config.initialGame} onCheckpoint={saveProgress} storageAvailable={storageAvailable} paused={Boolean(modal)} mapView={mapView} onMapViewChange={setMapView} highScores={scores} onKeepCorrectChange={value => setDifficulty(value ? 'normal' : 'dificil')} onExit={home} onReplay={() => launch(config.mode, config.region, config.initialGame.includeTerritories, config.initialGame.practice ? config.initialGame.queue : null)} onRetry={pool => launch(config.mode, config.region, config.initialGame.includeTerritories, pool)} onFinish={finish} sound={sound} /> : showingBoards ?
-      <Leaderboards typed={boardTyped} onMode={setBoardTyped} onBack={home} onCompete={() => {
+      <Leaderboards visitedPlayer={visitedPlayer} onVisit={setVisitedPlayer} typed={boardTyped} onMode={setBoardTyped} onBack={home} onCompete={() => {
         lastCategory.current = 'regionais';
         setCompetitionTarget(boardTyped);
         home();
       }} /> : page === 'profile' ?
       <PlayerProfile activity={activity} onBack={home} onEdit={() => setModal('account')} equipped={cosmetics}
-        frame={frame} onEquip={equipCosmetic}>
+        frame={frame} onEquip={equipCosmetic} outfitFailed={outfitFailed}>
         <footer className="profile-legal">
           {legalLinks}
           <button type="button" onClick={() => setModal('about')}>{en ? 'Data & credits' : 'Dados e créditos'}</button>

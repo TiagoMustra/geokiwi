@@ -1,20 +1,19 @@
+import { Portrait, PublicResults } from './BoardPlayer.jsx';
 import MunicipalBadges from './MunicipalBadges.jsx';
 import PageHeading from './PageHeading.jsx';
-import {RaceProfile} from './MunicipalCompetition.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { useAccount } from '../auth/AccountProvider.jsx';
 import Avatar from '../auth/Avatar.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
-import { COSMETIC_OPTIONS } from '../lib/profile-cosmetics.js';
+import { COSMETIC_OPTIONS, cosmeticFor } from '../lib/profile-cosmetics.js';
 import { paintKiwiPreview } from '../night/scenery.js';
 import { Icon } from './Icon.jsx';
-import KiwiRank from './KiwiRank.jsx';
+import { StreakAchievements } from './KiwiRank.jsx';
 import Statistics from './Statistics.jsx';
 import '../profile.css';
 
-const tabs = [
+const profileTabs = [
   { id: 'statistics', pt: 'Estatísticas', en: 'Statistics' },
-  { id: 'ranks', pt: 'Escalões', en: 'Ranks' },
   { id: 'achievements', pt: 'Conquistas', en: 'Achievements' },
   { id: 'cosmetics', pt: 'Cosméticos', en: 'Cosmetics' },
 ];
@@ -104,10 +103,12 @@ function Cosmetics({ locale, avatar, equipped, onEquip, onLogin }) {
   </div>;
 }
 
-export default function PlayerProfile({ activity, onBack, onEdit, equipped, frame, onEquip, children }) {
+export default function PlayerProfile({ visitor, typed, outfitFailed, activity, onBack, onEdit, equipped, frame, onEquip, children }) {
   const { locale } = useLocale();
   const { user, profile, available, daily, dailyLoading } = useAccount();
   const en = locale === 'en';
+  const tabs = visitor ? profileTabs.slice(0,2) : profileTabs;
+  const outfit = visitor || equipped;
   const [activeTab, setActiveTab] = useState(tabs[0].id);
   const tabList = useRef(null);
 
@@ -126,18 +127,21 @@ export default function PlayerProfile({ activity, onBack, onEdit, equipped, fram
     tabList.current.children[next].focus();
   }
 
-  const name = profile?.display_name || (user ? en ? 'Explorer' : 'Explorador' : en ? 'Guest' : 'Convidado');
+  const name = visitor?.display_name || profile?.display_name || (user ? en ? 'Explorer' : 'Explorador' : en ? 'Guest' : 'Convidado');
   const settingsLabel = en ? 'Edit profile' : 'Editar perfil';
   return <main className="player-profile accent-lime" aria-labelledby="player-profile-title">
-    <PageHeading id="player-profile-title" title={en ? 'Profile' : 'Perfil'} onBack={onBack}>
-      {available && <button className="profile-settings" type="button" onClick={onEdit} aria-haspopup="dialog"
+    <PageHeading id="player-profile-title" title={en ? 'Profile' : 'Perfil'} onBack={onBack} backLabel={visitor && (en ? 'Back to leaderboards' : 'Voltar às classificações')}>
+      {!visitor && available && <button className="profile-settings" type="button" onClick={onEdit} aria-haspopup="dialog"
         aria-label={user ? settingsLabel : undefined} title={user ? settingsLabel : undefined}>
         {user ? <Icon name="profileGear" size={28} /> : en ? 'Sign in' : 'Entrar'}
       </button>}
     </PageHeading>
     <div className="player-profile-heading">
-      <Avatar src={profile?.avatar_url} size={36} frame={frame} />
+      {visitor ? <Portrait row={visitor}/> : <Avatar src={profile?.avatar_url} size={44} frame={frame} />}
       <strong translate="no">{name}</strong>
+    </div>
+    <div className="profile-mascot" role="img" aria-label={`Kiwi · ${cosmeticFor('hat',outfit.hat)[locale]} · ${cosmeticFor('scarf',outfit.scarf)[locale]}`}>
+      <KiwiPreview hat={cosmeticFor('hat',outfit.hat).id} scarf={cosmeticFor('scarf',outfit.scarf)}/>
     </div>
     <div className="profile-tabs" role="tablist" aria-label={en ? 'Profile' : 'Perfil'} ref={tabList}>
       {tabs.map((tab, index) => <button key={tab.id} type="button" role="tab" id={`profile-tab-${tab.id}`}
@@ -145,18 +149,16 @@ export default function PlayerProfile({ activity, onBack, onEdit, equipped, fram
         onClick={() => setActiveTab(tab.id)} onKeyDown={event => moveTab(event, index)}>{tab[locale]}</button>)}
     </div>
     <div className="profile-tab-panel" role="tabpanel" id="profile-panel-statistics" aria-labelledby="profile-tab-statistics" tabIndex={0} hidden={activeTab !== 'statistics'}>
-      {activeTab === 'statistics' && <RaceProfile/>}
-      <Statistics activity={activity} active={activeTab === 'statistics'} />
-    </div>
-    <div className="profile-tab-panel" role="tabpanel" id="profile-panel-ranks" aria-labelledby="profile-tab-ranks" tabIndex={0} hidden={activeTab !== 'ranks'}>
-      <KiwiRank daily={daily} loading={dailyLoading} guest={!user} />
+      {visitor ? <PublicResults row={visitor} typed={typed} locale={locale}/> :
+        <Statistics activity={activity} active={activeTab === 'statistics'} />}
     </div>
     <div className="profile-tab-panel" role="tabpanel" id="profile-panel-achievements" aria-labelledby="profile-tab-achievements" tabIndex={0} hidden={activeTab !== 'achievements'}>
-      {activeTab === 'achievements' && <MunicipalBadges onLogin={onEdit}/>}
+      {visitor ? <PublicResults row={visitor} typed={typed} locale={locale} achievements/> : activeTab === 'achievements' && <><MunicipalBadges onLogin={onEdit}/><StreakAchievements daily={daily} loading={dailyLoading} guest={!user}/></>}
     </div>
-    <div className="profile-tab-panel" role="tabpanel" id="profile-panel-cosmetics" aria-labelledby="profile-tab-cosmetics" tabIndex={0} hidden={activeTab !== 'cosmetics'}>
-      <Cosmetics onLogin={onEdit} locale={locale} avatar={profile?.avatar_url} equipped={equipped} onEquip={onEquip} />
-    </div>
+    {!visitor && <div className="profile-tab-panel" role="tabpanel" id="profile-panel-cosmetics" aria-labelledby="profile-tab-cosmetics" tabIndex={0} hidden={activeTab !== 'cosmetics'}>
+      <>{outfitFailed && <p role="alert">{en ? 'Could not sync your public kiwi. Choose an item to retry.' : 'O kiwi público não foi atualizado. Escolhe um acessório para tentar novamente.'}</p>}
+      <Cosmetics onLogin={onEdit} locale={locale} avatar={profile?.avatar_url} equipped={equipped} onEquip={onEquip} /></>
+    </div>}
     {children}
   </main>;
 }

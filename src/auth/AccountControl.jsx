@@ -100,13 +100,27 @@ export default function AccountControl({ onClose, frame, returnToDaily = false }
   const file=event.target.files?.[0];event.target.value='';if(!file||busy)return;setBusy(true);setError('');setNotice('');
   try{const blob=await prepareAvatar(file);await account.updateAvatar(blob);setNotice(say('Fotografia guardada.','Photo saved.'));}catch(e){setError(errorText(e,en));}finally{setBusy(false);}
  }
+ async function publishPhoto(){
+  if(busy)return;
+  setBusy(true);setError('');setNotice('');
+  try{
+   await account.publishPhoto();
+   setNotice(say('A fotografia já está pública.','Your photo is now public.'));
+  }catch(e){setError(errorText(e,en));}finally{setBusy(false);}
+ }
  async function deletePhoto(){if(busy)return;setBusy(true);setError('');setNotice('');try{await account.removeAvatar();setNotice(say('Fotografia removida.','Photo removed.'));}catch(e){setError(errorText(e,en));}finally{setBusy(false);}}
  const syncing={loading:say('A carregar o progresso…','Loading progress…'),syncing:say('A guardar na conta…','Saving to your account…'),pending:say('Alterações por guardar…','Changes waiting to sync…'),synced:say('Progresso guardado na conta','Progress saved to your account'),offline:say('Sem ligação à conta. O progresso fica neste dispositivo até voltar a sincronizar.','Cannot reach your account. Progress stays on this device until it can sync.'),conflict:say('Há alterações neste dispositivo e noutra sessão. Escolhe o progresso que queres manter.','Progress changed on this device and another session. Choose which progress to keep.')};
  const showProfile=account.user&&!account.recovery;
  return <Modal title={account.recovery?say('Nova palavra-passe','New password'):account.user?say('A tua conta','Your account'):mode==='signup'?say('Criar conta','Create account'):mode==='reset'?say('Recuperar acesso','Recover access'):say('Entrar no GeoKiwi','Sign in to GeoKiwi')} kicker="GEOKIWI" className="account-modal" onClose={close}>
    {showProfile?<>
     <div className="profile-identity"><Avatar src={account.profile?.avatar_url} frame={frame} size={76}/><div><strong>{account.profile?.display_name||say('Explorador','Explorer')}</strong><p className="account-email">{account.user.email}</p></div></div>
-    <div className="profile-photo-actions"><input ref={photoInput} className="sr-only" id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={changePhoto} disabled={busy} tabIndex={-1} aria-label={say('Escolher fotografia de perfil','Choose profile photo')}/><button type="button" className="secondary-button" disabled={busy||!account.profile} onClick={()=>photoInput.current?.click()}><Icon name="plus" size={13}/>{busy?say('A guardar…','Saving…'):say('Alterar fotografia','Change photo')}</button>{account.profile?.avatar_path&&<button type="button" className="profile-photo-remove" onClick={deletePhoto} disabled={busy}>{say('Remover','Remove')}</button>}<small>JPG, PNG, WebP · {say('até 10 MB · recorte quadrado','up to 10 MB · square crop')}</small></div>
+    {account.profile?.avatar_path && !account.profile.board_photo && <div className="profile-photo-actions">
+      <small>{say('A tua foto atual é privada. Podes mostrá-la na classificação e no perfil público.', 'Your current photo is private. You can show it on the leaderboard and public profile.')}</small>
+      <button type="button" className="secondary-button" disabled={busy} onClick={publishPhoto}>
+        {say('Publicar foto atual','Publish current photo')}
+      </button>
+    </div>}
+    <div className="profile-photo-actions"><input ref={photoInput} className="sr-only" id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={changePhoto} disabled={busy} tabIndex={-1} aria-label={say('Escolher fotografia de perfil','Choose profile photo')}/><button type="button" className="secondary-button" disabled={busy||!account.profile} onClick={()=>photoInput.current?.click()}><Icon name="plus" size={13}/>{busy?say('A guardar…','Saving…'):say('Alterar fotografia','Change photo')}</button>{account.profile?.avatar_path&&<button type="button" className="profile-photo-remove" onClick={deletePhoto} disabled={busy}>{say('Remover','Remove')}</button>}<small>{say('A nova foto fica visível na classificação e no perfil público.', 'Your new photo will be visible on the leaderboard and public profile.')}</small><small>JPG, PNG, WebP · {say('até 10 MB · recorte quadrado','up to 10 MB · square crop')}</small></div>
     <form className="account-form" onSubmit={saveProfile}><label htmlFor="account-name">{say('Nome público','Display name')}</label><input id="account-name" name="nickname" required minLength={2} maxLength={24} autoComplete="nickname" value={nickname} onChange={e=>setNickname(e.target.value)} disabled={busy}/><button className="secondary-button" disabled={busy||!account.profile}>{say('Guardar nome','Save name')}</button></form>
     {dailyViewer && (knownParticipation || optedIn) && <label className="account-leaderboard">
      <input type="checkbox" checked={optedIn} disabled={busy} onChange={saveDailyParticipation}

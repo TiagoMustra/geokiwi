@@ -3,7 +3,7 @@ import { useLocale } from '../i18n/LocaleContext.jsx';
 import { supabase } from './client.js';
 import { createProgressSync } from './progress-sync.js';
 import { progressRemote,loadProfile,loadDailyStreak } from './remote.js';
-import { signAvatar,saveAvatar,removeAvatar } from './avatar.js';
+import { signAvatar,saveAvatar,removeAvatar,publishCurrentAvatar } from './avatar.js';
 import {setGameStorageOwner,collectProgress,applyProgress,writeSyncMeta,readSyncMeta,ownerPrefix,isProgressKey} from './game-storage.js';
 
 const safeProgress=owner=>{try{return collectProgress(owner);}catch{return {};}};
@@ -63,8 +63,13 @@ export default function AccountProvider({children,client=supabase,remoteFactory=
   async resolve(choice){await syncRef.current?.resolve(choice);},
   async signOut(){const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;},
   async updateProfile(name){const ticket=lastProfile.current;const {error}=await client.from('profiles').update({display_name:name.trim()}).eq('id',owner);if(error)throw error;if(ticket===lastProfile.current){profileRevision.current++;setProfileState(old=>({...old,owner,display_name:name.trim()}));}},
-  async updateAvatar(blob){const ticket=lastProfile.current;const photo=await saveAvatar(client,owner,blob);if(ticket===lastProfile.current){profileRevision.current++;setProfileState(old=>({...old,owner,...photo}));}},
-  async removeAvatar(){const ticket=lastProfile.current;const photo=await removeAvatar(client,owner);if(ticket===lastProfile.current){profileRevision.current++;setProfileState(old=>({...old,owner,...photo}));}},
+  async publishPhoto(){
+    const ticket=lastProfile.current;
+    const photo=await publishCurrentAvatar(client,owner);
+    if(ticket===lastProfile.current){profileRevision.current++;setProfileState(old=>({...old,owner,...photo}));}
+  },
+  async updateAvatar(blob){const ticket=lastProfile.current;const photo=await saveAvatar(client,owner,blob,true);if(ticket===lastProfile.current){profileRevision.current++;setProfileState(old=>({...old,owner,...photo}));}},
+  async removeAvatar(){const ticket=lastProfile.current;const photo=await removeAvatar(client,owner,true);if(ticket===lastProfile.current){profileRevision.current++;setProfileState(old=>({...old,owner,...photo}));}},
   dismissRecovery(){setSessionState(s=>({...s,recovery:false}));if(new URLSearchParams(location.search).get('auth')==='recovery')history.replaceState(null,'',location.pathname);},
   canImport:ready&&Boolean(owner)&&Object.keys(safeProgress(null)).length>0&&Object.keys(safeProgress(owner)).length===0,
   importGuest(){if(!owner||!ready||Object.keys(safeProgress(owner)).length)return;const snapshot=collectProgress(null);applyProgress(owner,snapshot);const meta=readSyncMeta(owner);writeSyncMeta(owner,{...meta,dirty:true});setEpoch(e=>e+1);syncRef.current?.changed();},

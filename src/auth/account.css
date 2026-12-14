@@ -34,7 +34,7 @@
 }
 .account-leaderboard input { flex: 0 0 16px; height: 16px; margin: 0; accent-color: var(--lime); }
 .account-leaderboard small { display: block; color: var(--progress-soft); font-size: .75rem; }
-.kiwi-rank-badge{display:inline-block;flex-shrink:0;background-image:url('/art/ranks/kiwi-maturation.png');background-repeat:no-repeat;background-size:600% 200%;image-rendering:pixelated}
+.kiwi-rank-badge{display:inline-block;flex-shrink:0;filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 28%,transparent))}
 .account-modal .account-sync{font-size:11px;background:var(--progress-panel);margin-top:22px;padding:8px 10px;border:1px solid var(--line)}
 @media(max-width:680px){.account-trigger{padding:6px;max-width:90px;font-size:11px}.account-modal{max-width:calc(100vw - 24px)}}
 .modal.account-modal{background:var(--panel);border-color:var(--line);color:var(--progress-ink)}
