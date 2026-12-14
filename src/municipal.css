@@ -7,21 +7,9 @@
 .race-link svg:last-child{margin-left:auto}
 .race-tools .race-link{flex:1;justify-content:center;border-color:#a6dace38;padding:8px}
 .race-rules{position:relative;margin-top:12px}
-.race-rules p,.modal.race-board p{font:400 14px/1.5 Space,sans-serif;color:#c2d3d0;margin:8px 0}
+.race-rules p{font:400 14px/1.5 Space,sans-serif;color:#c2d3d0;margin:8px 0}
 .race-rules strong{font:600 16px Space,sans-serif;color:#eff4e8}
-.modal.race-board{box-sizing:border-box;width:min(620px,96vw);max-width:96vw;padding:clamp(12px,3vw,26px);background-color:#0c1a21;border:1px solid #526769;border-top:3px solid #b5e780;color:#eff4e8;max-height:94dvh}
-.modal.race-board h2,.race-profile h3{font:400 clamp(12px,2.4vw,16px)/1.6 Pixel,monospace;margin:8px 0}
-.race-scroll{max-height:46dvh;overflow:auto;scrollbar-width:thin}
-.race-board table{width:100%;border-collapse:collapse;font:500 15px Space,sans-serif;font-variant-numeric:tabular-nums}
-.race-board :is(td,th){padding:9px 5px;text-align:right;border-bottom:1px solid #acdbce24;white-space:nowrap}
-.race-board thead th{position:sticky;top:0;background:#102127;text-transform:uppercase;font:600 11px monospace;letter-spacing:.07em;color:#aac0bb;z-index:1}
-.race-board th:nth-child(2){text-align:left}
-.race-board th div{display:flex;align-items:center;gap:9px}
-.race-board th span[translate]{max-width:min(32vw,215px);text-overflow:ellipsis;overflow:hidden}
-.race-board td:last-child{font-family:monospace;color:#a6d6d5}
-.race-board td:first-child{color:#9aadab;text-align:center}
-.race-board tbody tr:nth-child(-n+3) td:first-child{color:#f3ce72;font-weight:bold}
-.race-board .is-you{background:#b4ed7215;color:#c4ed8c}
+.race-profile h3{font:400 clamp(10px,1.4vw,13px)/1.6 Pixel,monospace;margin:8px 0}
 .race-own{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:18px 0 10px;padding:13px 10px;background:#afd6810c;border-block:1px solid #b5e78055;font:500 15px Space,sans-serif}
 .race-own b,.race-own strong,.race-clock strong{color:#c3ef89}
 .race-own strong{font-family:monospace}
@@ -45,13 +33,43 @@
  .race-clock{padding-left:6px;gap:4px}
  .race-clock strong{font-size:10px}
  .race-clock span{font-size:9px}
- .race-board table{font-size:13px}
- .race-board :is(td,th){padding:7px 3px}
- .race-board td:last-child,.race-board thead th{font-size:11px;letter-spacing:0}
- .race-board th div{gap:4px}
- .race-board th span[translate]{max-width:26vw}
  .race-own{font-size:13px;padding:12px 4px}
  .race-profile small{font-size:11px}
  .race-tools .race-link{font-size:13px;gap:4px}
 }
-@media (max-width:380px){.race-board th div .profile-avatar{width:22px!important;height:22px!important}.race-board th span[translate]{max-width:24vw}.race-board th div{gap:7px}}
+
+.kiwi-badge { flex: none; filter: drop-shadow(0 0 5px color-mix(in srgb,currentColor 40%,transparent)); }
+.board-place .kiwi-badge { margin-left: 5px; }
+.perfect-map { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.municipal-badges { text-align: center; }
+.municipal-badges h2 { font: 400 clamp(14px,2vw,19px) Pixel,monospace; text-shadow: var(--night-glow); }
+.municipal-badges p { font: 15px/1.5 Space,sans-serif; color: #b7ccc8; max-width: 550px; margin: 12px auto; }
+.badge-set { margin: 28px auto; }
+.badge-set h3 { display: flex; align-items: center; gap: 14px; font: 700 16px Space,sans-serif; }
+.badge-set h3::before { content:''; flex:1; order:1; border-top:1px dashed #aec7c552; }
+.badge-set h3 span { order:2; font: 14px monospace; color:#b5cbc7; }
+.badge-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.badge-grid button {
+  display:grid; justify-items:center; gap:8px; padding:22px 4px 16px;
+  background:var(--night-glass); border:1px solid #8fc2b34f; color:var(--night-paper);
+}
+.badge-grid button:enabled:hover { border-color:white; }
+.badge-grid button[aria-pressed=true] { border-color:#bcec78; background:#a4ec670d; box-shadow:0 0 15px #bcec7818; }
+.badge-grid button[aria-pressed=true] small { color:#bcec78; }
+.badge-grid button:disabled { opacity:1; color:#b0c6c6; }
+.badge-grid button[aria-pressed=false]:disabled .kiwi-badge { opacity:.55; filter:saturate(.6); }
+.badge-grid strong { margin-top:6px; font:700 clamp(12px,2vw,17px) Space,sans-serif; }
+.badge-grid span, .badge-grid small, .badge-options { color:#b0c6c6; font: 14px Space,sans-serif; }
+.badge-options { display:flex; align-items:center; justify-content:space-between; min-height:44px; }
+.badge-options button { background:transparent; color:#bcec78; min-height:44px; }
+@media (max-width:560px) {
+  .badge-grid { gap:4px; }
+  .badge-grid small, .badge-grid span, .badge-options { font-size:12px; }
+  .badge-grid svg { width:32px; height:32px; }
+  .badge-grid strong { align-self:center; }
+  .player-profile .profile-tabs { gap:0; justify-content:space-between; }
+  .player-profile .profile-tabs button { font:600 clamp(11px,3.2vw,14px) Space,sans-serif; padding-inline:2px; }
+  .race-profile .race-link { gap:4px; font-size:13px; }
+}
+.badge-options { gap:12px; text-align:left; }
+.badge-options button { flex-shrink:0; }

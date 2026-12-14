@@ -68,7 +68,6 @@ export default function ExtraGame({ config, onRaceRestart, onExit, keepCorrectIn
   },[race.phase]);
   const locked=competitive && race.locked;
   const ranked=competitive && race.ranked;
-  const hints=suggestionsEnabled && !ranked;
   const screenRef = useAnswerDock(typed && Boolean(game) && !game.finished);
   const typedPrompt = typed ? typedPrompts[kind] : null;
   const suggestionPool = useMemo(() => {
@@ -212,7 +211,7 @@ export default function ExtraGame({ config, onRaceRestart, onExit, keepCorrectIn
           <form onSubmit={event => { event.preventDefault(); answer(input); }}>
             <SuggestionInput inputRef={inputRef} label={typedPrompt.label} placeholder={`${typedPrompt.label}…`}
               value={input} onChange={setInput} onSelect={answer} disabled={Boolean(result) || confirm}
-              enabled={hints} items={hints ? getSubdivisionSuggestions(suggestionPool, input, isMunicipal ? 'pt' : 'en') : []} />
+              enabled={suggestionsEnabled} items={suggestionsEnabled ? getSubdivisionSuggestions(suggestionPool, input, isMunicipal ? 'pt' : 'en') : []} />
             <button type="submit" aria-label="Confirmar resposta" disabled={Boolean(result) || !input.trim()}>
               <Icon name="enter" size={19} />
             </button>
@@ -229,7 +228,7 @@ export default function ExtraGame({ config, onRaceRestart, onExit, keepCorrectIn
         icon="timer" label={en ? 'Timer' : 'Cronómetro'} />}
       {!ranked && !isCapital && <KeepCorrectControl compact checked={game.keepCorrect}
         onChange={value => setGame(g => ({ ...g, keepCorrect: value, usedMapHints: g.usedMapHints || value }))} />}
-      {!ranked && typed && <SuggestionsControl checked={suggestionsEnabled} onChange={onSuggestionsChange} />}
+      {typed && <SuggestionsControl checked={suggestionsEnabled} onChange={onSuggestionsChange} />}
       {isCapital && <div className="play-scope">ATÉ 100 PONTOS · FORA DO PAÍS: MÁXIMO 25</div>}
     </PlayControls>
     {result && <div className={`play-feedback ${result.correct ? 'is-correct' : 'is-wrong'}`} role="status">

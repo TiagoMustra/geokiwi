@@ -6,6 +6,8 @@ import { Icon } from './components/Icon.jsx';
 import { readExtra, extraScope } from './lib/extra-game.js';
 import { readActivity, checkpoint, writeActivity, restoreGame, saveKey } from './lib/activity.js';
 import DailyRanking from './components/DailyRanking.jsx';
+import Leaderboards from './components/Leaderboards.jsx';
+import { BoardNavigation } from './components/MunicipalCompetition.jsx';
 import PlayerProfile from './components/PlayerProfile.jsx';
 import { useLocale } from './i18n/LocaleContext.jsx';
 import Home from './components/Home.jsx';
@@ -87,9 +89,12 @@ export default function App() {
     } else setProfileDestination(destination);
   }
   const pan = cameraDestination !== null;
+  const [boardTyped, setBoardTyped] = useState(false);
+  const showingBoards = page === 'leaderboards';
+  const sceneDestination = profileDestination === 'leaderboards' ? 'profile' : profileDestination;
   const showingRanking = page === 'daily-ranking';
   // Keep the quiz and camera mounted while the leaderboard covers the Daily.
-  const view = cameraDestination ?? (showingRanking ? 'daily' : page);
+  const view = cameraDestination ?? (showingRanking ? 'daily' : showingBoards ? 'profile' : page);
   const homeMounted = !playing && (page === 'home' || cameraDestination === 'home');
   const dailyMounted = !playing && (page === 'daily' || showingRanking || cameraDestination === 'daily');
   const siteChrome = !dailyMounted || homeMounted;
@@ -188,6 +193,7 @@ export default function App() {
     setPage('home'); setGameId(id => id + 1); window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function openExtra(next) {
+    if (showingBoards) setPage('home');
     setExtra(next); setModal(null); setGameId(id => id + 1);
     window.scrollTo({top: 0, behavior: 'instant'});
   }
@@ -211,9 +217,19 @@ export default function App() {
     }
     if (challenge) lastCategory.current = challenge.kind === 'clues' ? 'desafios' : 'regionais';
     setChallenge(null); setExtra(null); setConfig(null); setModal(null);
-    if (page === 'profile') switchProfile('home');
+    if (page === 'profile' || showingBoards) switchProfile('home');
     else if (page === 'daily') setCameraDestination('home');
     else { setCameraDestination(null); setPage('home'); }
+  }
+  function openBoards(typed = boardTyped) {
+    setBoardTyped(typed);
+    if (page === 'home' && !playing) { switchProfile('leaderboards'); return; }
+    if (extra) {
+      lastCategory.current = 'regionais';
+      setExtra(null);
+    }
+    setPage('leaderboards');
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function openProfile() {
     if (page !== 'profile' && user) void account.refreshProfile();
@@ -269,14 +285,21 @@ export default function App() {
     <a href={en ? '/termos/#english' : '/termos/'}>{en ? 'Terms' : 'Termos'}</a>
   </nav>;
 
-  return <div className={`app scenic-app retro-app${playing ? ' is-playing' : homeMounted ? ' is-home' : ''}${pan ? ' is-camera-moving' : ''}${showingRanking ? ' is-daily-ranking' : ''}`} inert={Boolean(profileDestination) || undefined} data-profile-return={homeMounted && returningFromProfile.current || undefined} data-profile-transition={profileDestination || undefined} data-home-intro={homeIntro || undefined}>
+  return <BoardNavigation.Provider value={openBoards}>
+    <div className={`app scenic-app retro-app${playing ? ' is-playing' : homeMounted ? ' is-home' : ''}${pan ? ' is-camera-moving' : ''}${showingRanking ? ' is-daily-ranking' : ''}`} inert={Boolean(profileDestination) || undefined} data-profile-return={homeMounted && returningFromProfile.current || undefined} data-profile-transition={sceneDestination || undefined} data-home-intro={homeIntro || undefined}>
     {siteChrome && <header className="site-header" inert={pan || undefined}><div className="header-inner">
-      {!playing && <button className="account-trigger profile-trigger" type="button" onClick={page === 'profile' ? home : openProfile}
+      {!playing && <div className="header-pages" role="navigation">
+      <button className="account-trigger profile-trigger" type="button" onClick={page === 'profile' ? home : openProfile}
         aria-expanded={page === 'profile'} aria-label={page === 'profile' ? (en ? 'Back to home' : 'Voltar ao início') : (en ? 'Open profile' : 'Abrir perfil')}>
         <Avatar src={account.profile?.avatar_url} size={26} frame={frame} />
         <span className="profile-trigger-name" translate="no">{account.profile?.display_name || (locale === 'en' ? 'Profile' : 'Perfil')}</span>
         <Icon name="menu" size={14} />
-      </button>}
+      </button>
+      <button type="button" className="boards-trigger" aria-pressed={showingBoards}
+        aria-label={en ? 'Leaderboards' : 'Classificações'} onClick={showingBoards ? home : () => openBoards()}>
+        <Icon name="trophy" size={18}/><span>{en ? 'Leaderboards' : 'Classificações'}</span>
+      </button>
+      </div>}
       <div className="header-right">{preferences}</div>
     </div></header>}
     {dailyMounted && <header className="night-daily-controls" inert={pan || undefined}>
@@ -292,7 +315,9 @@ export default function App() {
         {preferences}
       </div>
     </header>}
-    {challenge ? <Suspense fallback={<main className="mode-loading">A preparar o mapa…</main>}>{challenge.kind === 'stadiums' ? <StadiumGame key={gameId} resume={challenge.resume} onExit={home} /> : challenge.kind === 'explorer' ? <ExplorerGame key={gameId} rounds={challenge.rounds} resume={challenge.resume} onExit={home} /> : <CountryClueGame key={gameId} rounds={challenge.rounds} difficulty={challenge.difficulty} resume={challenge.resume} onExit={home} />}</Suspense> : extra ? <ExtraGame key={gameId} config={extra} onRaceRestart={()=>openExtra(extra)} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} keepCorrectInitial={difficulty === 'normal'} onExit={home} /> : config ? <Game key={gameId} config={config} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} initialGame={config.initialGame} onCheckpoint={saveProgress} storageAvailable={storageAvailable} paused={Boolean(modal)} mapView={mapView} onMapViewChange={setMapView} highScores={scores} onKeepCorrectChange={value => setDifficulty(value ? 'normal' : 'dificil')} onExit={home} onReplay={() => launch(config.mode, config.region, config.initialGame.includeTerritories, config.initialGame.practice ? config.initialGame.queue : null)} onRetry={pool => launch(config.mode, config.region, config.initialGame.includeTerritories, pool)} onFinish={finish} sound={sound} /> : page === 'profile' ?
+    {challenge ? <Suspense fallback={<main className="mode-loading">A preparar o mapa…</main>}>{challenge.kind === 'stadiums' ? <StadiumGame key={gameId} resume={challenge.resume} onExit={home} /> : challenge.kind === 'explorer' ? <ExplorerGame key={gameId} rounds={challenge.rounds} resume={challenge.resume} onExit={home} /> : <CountryClueGame key={gameId} rounds={challenge.rounds} difficulty={challenge.difficulty} resume={challenge.resume} onExit={home} />}</Suspense> : extra ? <ExtraGame key={gameId} config={extra} onRaceRestart={()=>openExtra(extra)} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} keepCorrectInitial={difficulty === 'normal'} onExit={home} /> : config ? <Game key={gameId} config={config} suggestionsEnabled={suggestionsEnabled} onSuggestionsChange={setSuggestionsEnabled} soundEnabled={soundEnabled} onSoundChange={setSoundEnabled} initialGame={config.initialGame} onCheckpoint={saveProgress} storageAvailable={storageAvailable} paused={Boolean(modal)} mapView={mapView} onMapViewChange={setMapView} highScores={scores} onKeepCorrectChange={value => setDifficulty(value ? 'normal' : 'dificil')} onExit={home} onReplay={() => launch(config.mode, config.region, config.initialGame.includeTerritories, config.initialGame.practice ? config.initialGame.queue : null)} onRetry={pool => launch(config.mode, config.region, config.initialGame.includeTerritories, pool)} onFinish={finish} sound={sound} /> : showingBoards ?
+      <Leaderboards typed={boardTyped} onMode={setBoardTyped} onBack={home} onLogin={() => setModal('account')}
+        onStart={() => startExtra('municipios', 'mundo', false, null, boardTyped, true)} /> : page === 'profile' ?
       <PlayerProfile activity={activity} onBack={home} onEdit={() => setModal('account')} equipped={cosmetics}
         frame={frame} onEquip={equipCosmetic}>
         <footer className="profile-legal">
@@ -316,8 +341,8 @@ export default function App() {
       {showingRanking && <DailyRanking onBack={() => setPage('daily')} />}
     </>}
     {homeMounted && <footer className="home-legal" inert={pan || undefined}>{legalLinks}</footer>}
-    {(homeMounted || dailyMounted || page === 'profile') &&
-      <NightBackdrop view={profileDestination ?? view} paused={showingRanking} homeMounted={homeMounted} opening={Boolean(homeIntro)}
+    {(homeMounted || dailyMounted || showingBoards || page === 'profile') &&
+      <NightBackdrop view={sceneDestination ?? view} paused={showingRanking} homeMounted={homeMounted} opening={Boolean(homeIntro)}
         day={dailyScene} result={dailyLanterns} locale={locale} onRest={onCameraRest} scarf={scarf} hat={cosmetics.hat} />}
     {(modal === 'account' || account.recovery) && <AccountControl frame={frame} onClose={() => setModal(null)} />}
     {!dailyMounted && storageNotice && <div className="storage-notice" role="status">Seu navegador bloqueou o armazenamento. O progresso e as estatísticas ficam disponíveis apenas nesta sessão.<button aria-label="Dispensar aviso" onClick={() => setStorageNotice(false)}><Icon name="close" size={14} /></button></div>}
@@ -326,5 +351,5 @@ export default function App() {
     {modal === 'new' && pendingStart && <Modal title="Começar uma nova exploração?" onClose={() => setModal(null)}><p>Já tens uma partida guardada neste jogo e região. Começar de novo substitui essa partida; as estatísticas e os recordes são mantidos.</p><div className="modal-actions"><button className="primary-button" onClick={() => { resume(activity.saves[saveKey(pendingStart.mode, pendingStart.region, includeTerritories)]); setModal(null); }}>RETOMAR PARTIDA</button><button className="secondary-button danger-button" onClick={() => { launch(pendingStart.mode, pendingStart.region); setModal(null); }}>COMEÇAR NOVO JOGO</button></div></Modal>}
     {modal === 'challenge-new' && pendingChallenge && <Modal title="Começar uma nova exploração?" onClose={() => setModal(null)}><p>Já existe uma partida guardada. Começar de novo substitui esse progresso.</p><div className="modal-actions"><button className="primary-button" onClick={() => openChallenge({...pendingChallenge,resume:true})}>RETOMAR PARTIDA</button><button className="secondary-button danger-button" onClick={() => openChallenge(pendingChallenge)}>COMEÇAR NOVO JOGO</button></div></Modal>}
     {modal === 'extra-new' && pendingExtra && <Modal title="Começar uma nova exploração?" onClose={() => setModal(null)}><p>Já existe uma partida guardada. Começar de novo substitui esse progresso.</p><div className="modal-actions"><button className="primary-button" onClick={() => openExtra({...pendingExtra, resume:true})}>RETOMAR PARTIDA</button><button className="secondary-button danger-button" onClick={() => openExtra(pendingExtra)}>COMEÇAR NOVO JOGO</button></div></Modal>}
-  </div>;
+  </div></BoardNavigation.Provider>;
 }

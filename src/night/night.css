@@ -990,3 +990,10 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
     background-image: var(--night-lines), linear-gradient(#06101a70, #06101a99 42%, transparent 76%);
   }
 }
+
+/* Compact desktop menus. Keep the map, backdrop and touch targets at native scale. */
+@media (min-width: 1024px) and (pointer: fine) {
+  .retro-app:not(.is-playing) > :is(.site-header, .home-shell, .home-legal, .player-profile, .night-daily-controls, .daily-quiz) {
+    zoom: .9;
+  }
+}
