@@ -5,7 +5,6 @@
   background: var(--night-lines-soft), color-mix(in srgb, var(--night-panel) 84%, transparent);
   border-color: var(--night-edge);
   color: var(--night-paper);
-  transition: var(--night-edge-transition);
 }
 .profile-trigger .pixel-icon {
   flex-shrink: 0;
@@ -94,7 +93,6 @@
   box-shadow: 0 0 9px #bde89a2c;
   color: var(--night-paper);
 }
-.retro-app .profile-trigger:is(:hover, :focus-visible),
 .player-profile .cosmetic-choice:is(:hover, :focus-visible) {
   border-color: var(--night-input-light);
   box-shadow: 0 0 8px #9bddce29;
@@ -348,9 +346,6 @@
 }
 @media (max-width: 480px) {
   .profile-tabs button { font: 600 .79rem/1.35 Space, sans-serif; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .retro-app .profile-trigger { transition: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
