@@ -10,6 +10,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   --night-glow: 0 0 9px #accfc338, 0 2px #071017;
   --night-lines: repeating-linear-gradient(transparent 0 2px, #030c1238 2px 3px);
   --night-lines-soft: repeating-linear-gradient(transparent 0 2px, #030c121a 2px 3px);
+  --night-tv-tile: linear-gradient(transparent 75%, #02091230 75%) 0 0 / 100% 4px;
   --night-panel-lines: repeating-linear-gradient(#a7d7cd0c 0 1px, transparent 1px 3px, #020a1442 3px 4px);
   --night-input-light: #a7d2c2;
   --night-edge-transition: border-color .25s ease-out, box-shadow .25s ease-out;
@@ -39,6 +40,27 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 }
 .night-landscape { image-rendering: pixelated; }
 .night-scene-lines { background-image: var(--night-lines); }
+/* Aligned stripes: overlay adds contrast to sprites, normal keeps lettering textured. */
+.retro-app:has(> .player-profile) .night-scene-lines { background-image: none; }
+:is(.retro-app:has(> .player-profile), .retro-app.is-home .header-pages > button)::before,
+:is(.retro-app:has(> .player-profile), .retro-app.is-home .header-pages > button)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--night-tv-tile);
+  opacity: .6;
+}
+:is(.retro-app:has(> .player-profile), .retro-app.is-home .header-pages > button)::before {
+  mix-blend-mode: overlay;
+  opacity: .45;
+}
+.retro-app.is-home .header-pages > button { position: relative; }
+.retro-app.is-home .header-pages > button::before,
+.retro-app.is-home .header-pages > button::after {
+  position: absolute;
+}
 .night-lantern-target {
   position: absolute;
   top: 0;
@@ -104,7 +126,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   color: #e5eee7;
   text-shadow: 0 0 6px #bde0cf3b;
   box-shadow: inset 0 0 12px #9bddce13;
-  transition: var(--night-edge-transition);
+  transition: none;
 }
 .night-daily-entry .pixel-icon { rotate: 90deg; color: var(--night-input-light); }
 .retro-app .night-daily-entry:is(:hover, :focus-visible) {
@@ -204,9 +226,9 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   --card-halo: transparent;
   background: var(--card-lines) 0 0 / 100% var(--card-period), #0c1921;
   border: 1px solid var(--card-edge);
-  box-shadow: 0 3px 0 #040a107a, 0 0 8px var(--card-halo);
+  box-shadow: 0 3px 0 #040a107a, 0 0 12px var(--card-halo);
   pointer-events: auto;
-  transition: var(--night-edge-transition);
+  transition: none;
 }
 .retro-app .island-home .category-card {
   min-height: 104px;
@@ -220,8 +242,8 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   --card-edge: color-mix(in srgb, var(--card-light) 46%, #263b45);
 }
 .retro-app .island-home :is(.category-card, .simple-game-card, .kiwi-facts):is(:hover, :focus-visible, :has(:focus-visible)) {
-  --card-edge: color-mix(in srgb, var(--card-light) 78%, #263b45);
-  --card-halo: color-mix(in srgb, var(--card-light) 23%, transparent);
+  --card-edge: var(--card-light);
+  --card-halo: color-mix(in srgb, var(--card-light) 24%, transparent);
   transform: none;
 }
 .retro-app .island-home .category-icon { width: 37px; height: 37px; }
@@ -336,9 +358,12 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 .retro-app .island-home .simple-game-card :is(.new-run-button, .quiz-bank-link, .card-legacy-save summary) {
   border: 1px solid transparent;
 }
-.retro-app .island-home :is(.simple-game-card, .home-map-settings, .kiwi-facts-controls) button,
-.retro-app .island-home .simple-game-card :is(.quiz-bank-link, .card-legacy-save summary) {
+.retro-app .island-home .home-map-settings button {
   transition: var(--night-edge-transition);
+}
+.retro-app .island-home .kiwi-facts-controls button,
+.retro-app .island-home .simple-game-card :is(button, .quiz-bank-link, .card-legacy-save summary) {
+  transition: none;
 }
 .retro-app .island-home :is(.simple-game-card, .home-map-settings, .kiwi-facts-controls) button:enabled:is(:hover, :focus-visible),
 .retro-app .island-home .simple-game-card :is(.quiz-bank-link, .card-legacy-save summary):is(:hover, :focus-visible) {

@@ -1,5 +1,4 @@
 import { Liberty } from './BadgeSymbols.jsx';
-import { CardBadge } from './MunicipalBadges.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
 import { Icon } from './Icon.jsx';
 
@@ -19,7 +18,7 @@ const artwork = {
 };
 
 /** One visual language for every expanded game card; artwork never gives a quiz answer. */
-export default function GameCardHeading({mode,title,titleId,bests}) {
+export default function GameCardHeading({mode,title,titleId}) {
   const {locale}=useLocale();const visual=artwork[mode];
   const art = <span className="game-card-art" aria-hidden="true">
     {visual.icon === 'liberty' ?
@@ -28,7 +27,7 @@ export default function GameCardHeading({mode,title,titleId,bests}) {
       <Icon name={visual.icon} size={48}/>}
     <span className="game-card-art-badge"><Icon name={visual.badge} size={17}/></span></span>;
   return <div className="game-card-heading">
-    <CardBadge id={mode} bests={bests}>{art}</CardBadge>
+    {art}
     <div className="game-card-heading-copy"><span className="game-card-action">{visual[locale]}</span><h3 id={titleId}>{title}</h3></div>
     <span className="card-number" aria-hidden="true">{String(mode).padStart(2,'0')}</span>
   </div>;

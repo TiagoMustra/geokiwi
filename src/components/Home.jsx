@@ -1,4 +1,3 @@
-import { useRankedBests } from './MunicipalBadges.jsx';
 import {MunicipalOptions} from './MunicipalCompetition.jsx';
 import { resumable } from '../lib/resumable.js';
 import { extraScope, readExtra, readExtraRecord, readCapitalRecord } from '../lib/extra-game.js';
@@ -24,7 +23,6 @@ export default function Home({
   typedDistrictSelection = null, onTypedDistrictSelectionChange,
 }) {
   const {locale}=useLocale();
-  const {data:bests}=useRankedBests();
   const en=locale==='en';
   const saves = Object.fromEntries(Object.entries(snapshots).filter(([, run]) => resumable(run)));
   const [regions, setRegions] = useState(() => Object.fromEntries(MODES.map(mode => [mode.id, Object.values(saves).filter(save => save.mode === mode.id).sort((a, b) => b.updatedAt - a.updatedAt)[0]?.region || 'mundo'])));
@@ -101,7 +99,7 @@ export default function Home({
           const legacy = saves[saveKey(mode.id, region)];
           const high = scores[scoreKey(mode.id, region, difficulty, includeTerritories)] || 0;
           return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={mode.id} aria-labelledby={`mode-title-${mode.id}`}>
-            <GameCardHeading bests={bests} mode={mode.id} title={mode.title} titleId={`mode-title-${mode.id}`}/>
+            <GameCardHeading mode={mode.id} title={mode.title} titleId={`mode-title-${mode.id}`}/>
             <MunicipalOptions mode={mode.id} initiallyRanked={competition === mode.id} onLogin={onLogin} onStart={()=>onCompete(mode.id)}>
             <div className="region-heading">REGIÕES <span aria-live="polite">{getPool(region, includeTerritories).length} {includeTerritories ? 'países e territórios' : 'países'}</span></div>
             <div className="region-grid" aria-label={`Região do jogo ${mode.id}`}>
@@ -135,8 +133,7 @@ export default function Home({
           onStart={() => onExtraStart(item.kind, region, false, districts, typed)} />
         </>;
         return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={item.id} aria-labelledby={`mode-title-${item.id}`}>
-        <GameCardHeading mode={item.id} title={item.title} titleId={`mode-title-${item.id}`}
-          bests={bests}/>
+        <GameCardHeading mode={item.id} title={item.title} titleId={`mode-title-${item.id}`}/>
         {item.kind === 'municipios' ? <MunicipalOptions initiallyRanked={competition === item.id} mode={item.id} onLogin={onLogin} onStart={()=>onExtraStart(item.kind,region,false,null,typed,true)}>
         <div className="municipality-picker">
           <span className="region-heading">ÁREA DE JOGO</span>

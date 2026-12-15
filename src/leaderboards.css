@@ -22,7 +22,14 @@
   border: 1px solid var(--night-edge);
   background: var(--night-glass);
   color: var(--night-paper);
+  transition: none;
   font: 600 14px Space,sans-serif;
+}
+.retro-app .header-pages :is(.profile-trigger,.boards-trigger):is(:hover,:focus-visible) {
+  box-shadow: 0 0 12px color-mix(in srgb, currentColor 24%, transparent);
+}
+.header-pages .profile-trigger:is(:hover,:focus-visible) .pixel-icon {
+  color: inherit;
 }
 .retro-app .header-pages .profile-trigger:is(:hover,:focus-visible,[aria-expanded=true]) {
   color: #bcec78;
