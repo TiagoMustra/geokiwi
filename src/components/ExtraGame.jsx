@@ -38,6 +38,8 @@ export default function ExtraGame({ config, onRaceRestart, onExit, keepCorrectIn
   const {countryName,capitalName,locale}=useLocale();
   const en=locale==='en';
   const [leaving,setLeaving]=useState(false);
+  const canSave = !config.preserveSave;
+  const exitLabel = canSave ? 'Guardar e sair' : (en ? 'Exit' : 'Sair');
   const [training,setTraining]=useState(false);
   const [showTime,setShowTime]=useState(false);
   const [normalStart,setNormalStart]=useState(null);
@@ -83,7 +85,7 @@ export default function ExtraGame({ config, onRaceRestart, onExit, keepCorrectIn
     }).catch(() => { if (active) setError('Não foi possível carregar o mapa. Verifica a ligação e tenta novamente.'); });
     return () => { active = false; };
   }, [kind, region, includeTerritories, resume, districtSelection]);
-  useEffect(() => { if (!game || locked || (competitive && !game.answers.length)) return; if (game.finished) { removeExtra(kind,saveRegion); if (!game.practice && !ranked) saveExtraRecord(kind, recordScope, game.score); } else writeExtra(kind, saveRegion, game); }, [game,kind,saveRegion,recordScope,locked,ranked,competitive]);
+  useEffect(() => { if (!game || locked || (competitive && !game.answers.length)) return; if (game.finished) { if(canSave) removeExtra(kind,saveRegion); if (!game.practice && !ranked) saveExtraRecord(kind, recordScope, game.score); } else if(canSave) writeExtra(kind, saveRegion, game); }, [canSave,game,kind,saveRegion,recordScope,locked,ranked,competitive]);
   const lookup = useMemo(() => Object.fromEntries((data || []).map(x => [String(x.id),x])),[data]);
   // Keep the map selection independent of a shorter queue used to practise mistakes.
   const playableIds = useMemo(() => trainingDistricts ? extraQueueIds(kind, data || [], districtSelection) : null,
@@ -173,12 +175,12 @@ export default function ExtraGame({ config, onRaceRestart, onExit, keepCorrectIn
       mapNote={isCapital ? 'Vermelho: fora do país ou a mais de 100 km' : 'Vermelho: erros · Verde: acertos'} />;
   }
   return <main ref={screenRef} data-typed={typed || undefined} data-feedback={Boolean(result) || undefined} className={`game-screen play-screen world-map-play accent-lime ${isMunicipal ? 'municipality-play' : ''}`}>
-    <RaceOverlay race={race} leaving={leaving} setLeaving={setLeaving} onExit={onExit} onRaceRestart={onRaceRestart}/>
+    <RaceOverlay canSave={canSave} race={race} leaving={leaving} setLeaving={setLeaving} onExit={onExit} onRaceRestart={onRaceRestart}/>
     {result && (isCapital || result.correct) && <PointsBurst points={earnedPoints} placement="upper" />}
     <div className="game-map-area">{map}</div>
     {!locked && <>
     <div className={'play-score-panel'+(ranked?' race-panel':'')}>
-      <button className="play-exit" aria-label="Guardar e sair" onClick={race.playing?()=>setLeaving(true):onExit}><Icon name="back" size={18}/><KiwiMark size={23}/></button>
+      <button className="play-exit" aria-label={exitLabel} onClick={(race.playing || !canSave)?()=>setLeaving(true):onExit}><Icon name="back" size={18}/><KiwiMark size={23}/></button>
       <PlayScore score={game.score} streak={streak} />
       <div className="play-round"><span>RONDA</span><strong>{game.index + 1}<small>/{game.queue.length}</small></strong></div>
       {ranked ? <RaceClock start={race.start} frozen={race.frozen}/> : isMunicipal && showTime && <RaceClock start={normalStart}/>}
@@ -227,7 +229,7 @@ export default function ExtraGame({ config, onRaceRestart, onExit, keepCorrectIn
       <div className="modal-actions">
         <button className="primary-button" onClick={() => setConfirm(false)}>CONTINUAR</button>
         <button className="secondary-button danger-button" onClick={() => {
-          if(ranked){race.interrupt();removeExtra(kind,saveRegion);onRaceRestart();return;}
+          if(ranked){race.interrupt();if(canSave) removeExtra(kind,saveRegion);onRaceRestart();return;}
           startRoundSet(game.practice ? game.queue : newQueue(), game.practice);
           setConfirm(false);
         }}>REINICIAR</button>

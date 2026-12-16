@@ -39,6 +39,8 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
   const mode = MODES.find(mode => mode.id === game.mode);
   const en=useLocale().locale==='en';
   const [leaving,setLeaving]=useState(false);
+  const canSave = !config.preserveSave;
+  const exitLabel = canSave ? 'Guardar e sair' : (en ? 'Exit' : 'Sair');
   const competitive=Boolean(config.competitive && !game.practice && !game.includeTerritories && game.region==='mundo');
   const ids=useMemo(()=>competitive?getPool('mundo',false).map(c=>c.id):null,[competitive]);
   const applyQueue=useCallback(queue=>dispatch({type:'RANKED_QUEUE',queue:queue.map(id=>byId[id])}),[]);
@@ -58,7 +60,7 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
     onKeepCorrectChange(value);
   }
 
-  useEffect(() => { if(!competitive || (game.answers.length && !demo)) onCheckpoint(game); }, [competitive,game, onCheckpoint]);
+  useEffect(() => { if(!competitive || (game.answers.length && !demo)) onCheckpoint(game, !canSave); }, [competitive,game,canSave,onCheckpoint]);
   useEffect(() => {
     const sync = () => setHidden(document.hidden);
     sync(); document.addEventListener('visibilitychange', sync);
@@ -121,13 +123,13 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
 
   return <main ref={screenRef} className={`game-screen play-screen world-map-play accent-${mode.color}`}
     data-typed={mode.input || undefined} data-feedback={Boolean(result) || undefined}>
-    <RaceOverlay race={race} leaving={leaving} setLeaving={setLeaving} onExit={onExit} onRaceRestart={onReplay}/>
+    <RaceOverlay canSave={canSave} race={race} leaving={leaving} setLeaving={setLeaving} onExit={onExit} onRaceRestart={onReplay}/>
     {result && <PointsBurst points={result.correct ? POINTS : 0} placement={result.correct ? 'upper' : undefined} />}
     <div className="game-map-area"><MapComponent queue={game.queue} region={game.region} target={target} typed={!locked && mode.input} showCapitalPin={mode.id === 4} keepCorrect={game.keepCorrect} solved={correctAnswers.map(answer => answer.country.id)} flash={flash} onCountryClick={answer} disabled={locked || leaving || Boolean(result) || paused || showSettings || showRestart} reveal={result ? { country: target, correct: result.correct, showCapital: game.mode >= 3 } : null} />
     </div>
     {!locked && <>
     <div className={ranked?"play-score-panel race-panel":"play-score-panel"}>
-      <button className="play-exit" onClick={race.playing?()=>setLeaving(true):onExit} aria-label="Guardar e sair" title="Guardar e sair"><Icon name="back" size={18} /><KiwiMark size={23} /><span className="sr-only">GUARDAR E SAIR</span></button>
+      <button className="play-exit" onClick={(race.playing || !canSave)?()=>setLeaving(true):onExit} aria-label={exitLabel} title={exitLabel}><Icon name="back" size={18} /><KiwiMark size={23} /><span className="sr-only">{exitLabel}</span></button>
       <PlayScore score={game.score} streak={game.streak} />
       <div className="play-round"><span>RONDA</span><strong>{game.index + 1}<small>/{game.queue.length}</small></strong></div>
       {ranked && <RaceClock start={race.start} frozen={race.frozen}/>}

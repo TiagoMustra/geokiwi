@@ -1,3 +1,4 @@
+import { playCue } from './lib/sound.js';
 import { resumable } from './lib/resumable.js';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MODES, REGIONS, countries, getPool } from './data/index.js';
@@ -12,6 +13,7 @@ import { BoardNavigation } from './components/MunicipalCompetition.jsx';
 import PlayerProfile from './components/PlayerProfile.jsx';
 import { useLocale } from './i18n/LocaleContext.jsx';
 import Home from './components/Home.jsx';
+import KiwiFacts from './components/KiwiFacts.jsx';
 import AccountControl from './auth/AccountControl.jsx';
 import Avatar from './auth/Avatar.jsx';
 import { clearGoogleDailyReturn, initialGoogleReturnPage } from './auth/google.js';
@@ -69,7 +71,6 @@ export default function App() {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [modal, setModal] = useState(null);
   const [storageNotice, setStorageNotice] = useState(false);
-  const audioRef = useRef(null);
   const playing = Boolean(config || extra || challenge);
   const returningFromProfile = useRef(false);
   const [profileDestination, setProfileDestination] = useState(null);
@@ -150,30 +151,18 @@ export default function App() {
   }, []);
 
   const sound = useCallback(correct => {
-    if (!soundEnabled) return;
-    try {
-      const AudioClass = window.AudioContext || window.webkitAudioContext;
-      audioRef.current ||= new AudioClass();
-      const audio = audioRef.current;
-      audio.resume();
-      [0, 0.1].forEach((delay, index) => {
-        const oscillator = audio.createOscillator();
-        const volume = audio.createGain();
-        oscillator.type = 'square';
-        oscillator.frequency.value = correct ? (index ? 880 : 587) : (index ? 130 : 196);
-        volume.gain.setValueAtTime(0.025, audio.currentTime + delay);
-        volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + delay + 0.15);
-        oscillator.connect(volume); volume.connect(audio.destination);
-        oscillator.start(audio.currentTime + delay); oscillator.stop(audio.currentTime + delay + 0.15);
-      });
-    } catch { /* Sound is optional on browsers without Web Audio. */ }
+    if (soundEnabled) playCue(correct ? 'correct' : 'wrong');
   }, [soundEnabled]);
 
-  const saveProgress = useCallback(game => {
+  function pushLantern(index) {
+    if (soundEnabled) playCue('lantern', index);
+  }
+
+  const saveProgress = useCallback((game, preserveSave = false) => {
     const cached = activityRef.current;
     // Another tab can write before its storage event is handled here.
     const latest = cached.persisted ? readActivity(countries, undefined, cached.value) : cached.value;
-    const updated = checkpoint(latest, game);
+    const updated = checkpoint(latest, game, Date.now(), preserveSave);
     const persisted = writeActivity(updated);
     activityRef.current = { value: updated, persisted };
     setActivity(updated);
@@ -183,14 +172,16 @@ export default function App() {
 
   function launch(mode, region, scope = includeTerritories, practicePool = null, competitive = false) {
     const initialGame = createGame({ mode, region, difficulty: competitive ? 'dificil' : difficulty, includeTerritories: scope, pool: practicePool || getPool(region, scope), practice: Boolean(practicePool) });
+    if (soundEnabled) playCue('start');
     if (!competitive) saveProgress(initialGame);
-    setConfig({ mode, region, difficulty, initialGame, competitive }); setPage('home'); setGameId(id => id + 1);
+    const preserveSave = competitive && Boolean(resumable(activityRef.current.value.saves[saveKey(mode, region, scope)]));
+    setConfig({ mode, region, difficulty, initialGame, competitive, preserveSave }); setPage('home'); setGameId(id => id + 1);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function start(mode, region, competitive=false) {
     const scope = competitive ? false : includeTerritories;
-    if (resumable(activityRef.current.value.saves[saveKey(mode, region, scope)])) { setPendingStart({ mode, region, scope, competitive }); setModal('new'); }
+    if (!competitive && resumable(activityRef.current.value.saves[saveKey(mode, region, scope)])) { setPendingStart({ mode, region, scope, competitive }); setModal('new'); }
     else launch(mode, region, scope, null, competitive);
   }
   function resume(snapshot) {
@@ -200,6 +191,7 @@ export default function App() {
     setPage('home'); setGameId(id => id + 1); window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function openExtra(next) {
+    if (soundEnabled && !next.resume) playCue('start');
     if (showingBoards) setPage('home');
     setExtra(next); setModal(null); setGameId(id => id + 1);
     window.scrollTo({top: 0, behavior: 'instant'});
@@ -207,9 +199,19 @@ export default function App() {
   function startExtra(kind, region, resume, districts = null, typed = false, competitive = false) {
     const next = {kind, region, resume, includeTerritories, districts, typed, competitive};
     const scope = extraScope(kind, region, includeTerritories, districts, typed);
-    if (!resume && resumable(readExtra(kind, scope))) { setPendingExtra(next); setModal('extra-new'); } else openExtra(next);
+    const saved = !resume && resumable(readExtra(kind, scope));
+    next.preserveSave = competitive && Boolean(saved);
+    if (!competitive && saved) { setPendingExtra(next); setModal('extra-new'); } else openExtra(next);
   }
-  function openChallenge(next) { setConfig(null); setExtra(null); setChallenge(next); setModal(null); setGameId(id => id + 1); window.scrollTo({top:0,behavior:'instant'}); }
+  function openChallenge(next) {
+    if (soundEnabled && !next.resume) playCue('start');
+    setConfig(null);
+    setExtra(null);
+    setChallenge(next);
+    setModal(null);
+    setGameId(id => id + 1);
+    window.scrollTo({top:0,behavior:'instant'});
+  }
   function startChallenge(kind,_rounds,resume=false,difficulty='EASY') {
     const rounds=10;
     const next={kind,rounds,resume,difficulty};
@@ -288,6 +290,7 @@ export default function App() {
   }
 
   function openDaily() {
+    if (soundEnabled) playCue('daily');
     returningFromProfile.current = false;
     setChallenge(null); setExtra(null); setConfig(null); setModal(null);
     if (page === 'home' && !playing) {
@@ -328,7 +331,7 @@ export default function App() {
       {!playing && <div className="header-pages" role="navigation">
       <button className="account-trigger profile-trigger" type="button" onClick={page === 'profile' ? home : openProfile}
         aria-expanded={page === 'profile'} aria-label={page === 'profile' ? (en ? 'Back to home' : 'Voltar ao início') : (en ? 'Open profile' : 'Abrir perfil')}>
-        <Avatar src={account.profile?.avatar_url} size={26} frame={frame} />
+        <Avatar src={account.profile?.avatar_url} size={26} />
         <span className="profile-trigger-name" translate="no">{account.profile?.display_name || (locale === 'en' ? 'Profile' : 'Perfil')}</span>
         <Icon name="menu" size={14} />
       </button>
@@ -380,9 +383,12 @@ export default function App() {
       </Suspense>}
       {showingRanking && <DailyRanking onBack={() => setPage('daily')} />}
     </>}
-    {homeMounted && <footer className="home-legal" inert={pan || undefined}>{legalLinks}</footer>}
+    {homeMounted && <footer className="home-legal" inert={pan || undefined}>
+      <KiwiFacts locale={locale} />
+      {legalLinks}
+    </footer>}
     {(homeMounted || dailyMounted || showingBoards || page === 'profile') &&
-      <NightBackdrop view={sceneDestination ?? view} paused={showingRanking} homeMounted={homeMounted} opening={Boolean(homeIntro)}
+      <NightBackdrop onLantern={pushLantern} view={sceneDestination ?? view} paused={showingRanking} homeMounted={homeMounted} opening={Boolean(homeIntro)}
         day={dailyScene} result={dailyLanterns} locale={locale} onRest={onCameraRest} scarf={scarf} hat={cosmetics.hat} />}
     {(modal === 'account' || account.recovery) && <AccountControl frame={frame} onClose={() => setModal(null)} />}
     {!dailyMounted && storageNotice && <div className="storage-notice" role="status">Seu navegador bloqueou o armazenamento. O progresso e as estatísticas ficam disponíveis apenas nesta sessão.<button aria-label="Dispensar aviso" onClick={() => setStorageNotice(false)}><Icon name="close" size={14} /></button></div>}

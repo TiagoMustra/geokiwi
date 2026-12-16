@@ -74,7 +74,7 @@ export function readActivity(countries, storage, fallback) {
 
 /** Save and aggregate atomically. The run ledger prevents double counting when
  * React effects replay, feedback is resumed or the last question is restored. */
-export function checkpoint(previous, game, now = Date.now()) {
+export function checkpoint(previous, game, now = Date.now(), preserveSave = false) {
   const activity = { ...previous, saves: { ...previous.saves }, stats: { ...previous.stats }, runs: { ...previous.runs } };
   const recorded = activity.runs[game.id] || { answers: 0, complete: false };
   for (const answer of game.answers.slice(recorded.answers)) {
@@ -90,8 +90,8 @@ export function checkpoint(previous, game, now = Date.now()) {
     && (saved.index > game.index || saved.answers.length > game.answers.length);
   if (game.finished) {
     if (!recorded.complete) activity.completed++;
-    if (saved?.id === game.id) delete activity.saves[key];
-  } else if (!recorded.complete && game.answers.length >= recorded.answers && !savedFurtherAhead) {
+    if (!preserveSave && saved?.id === game.id) delete activity.saves[key];
+  } else if (!preserveSave && !recorded.complete && game.answers.length >= recorded.answers && !savedFurtherAhead) {
     activity.saves[key] = serializeGame(game, now);
   }
   return activity;

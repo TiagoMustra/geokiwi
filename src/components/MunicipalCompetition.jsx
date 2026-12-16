@@ -21,15 +21,34 @@ export function BoardButton({mode,children}){
     <Icon name="trophy" size={16}/>{children||(locale==='en'?'Leaderboard':'Classificação')}<Icon name="arrow" size={13}/>
   </button>;
 }
-function RaceRules({mode}){
-  const {size,typed,municipal}=rankedMode(mode);
+function RacePreview({mode,active}){
+  const {size,municipal}=rankedMode(mode);
   const {locale}=useLocale(),en=locale==='en';
-  return <div className="race-rules">
-      <strong>{size} {municipal?(en?'municipalities':'concelhos'):size===50?(en?'states':'estados'):(en?'countries · World':'países · Mundo')} · {en?'One sitting':'Sem pausas'}</strong>
-      <p>{en?'No green hints.':'Sem pistas a verde.'} {typed && (en?'Name suggestions are optional.':'As sugestões de nomes são opcionais.')}</p>
-      <p>{en?'Leaving or switching tabs turns this into a normal game.':'Sair ou trocar de separador passa a partida para normal.'}</p>
-      {!demo && <p>{en?'Your name, public photo, kiwi and competitive results will be public.':'O nome, a foto pública, o kiwi e os resultados competitivos ficam visíveis a todos.'}</p>}
-  </div>;
+  const {data}=useBoard(mode,active);
+  const mine=data && data.find(row=>row.is_you);
+  const unit=municipal?(en?'municipalities':'concelhos'):size===50?(en?'states':'estados'):(en?'countries':'países');
+  const podium=data && data.filter(row=>row.position<=3);
+  return <section className="race-preview">
+    <div className="race-caption">
+      <strong>{size} {unit}</strong>
+      <span>{en?'One sitting':'Sem pausas'}</span>
+    </div>
+    <div className="race-positions">
+      {!data ? <p role="status">{data===null?(en?'Loading standings…':'A carregar classificação…'):(en?'Standings unavailable':'Classificação indisponível')}</p>
+        : !data.length ? <p>{en?'Be the first on the podium.':'Sê o primeiro a subir ao pódio.'}</p>
+        : <ol aria-label={en?'Podium':'Pódio'}>
+          {podium.map(row=><li key={row.position} className={'rank-'+row.position}>
+            <b>#{row.position}</b><span translate="no" title={row.display_name}>{row.display_name}</span>
+            <span>{row.hits}/{size}</span><time>{raceTime(row.elapsed_ms)}</time>
+          </li>)}
+        </ol>}
+      {data && (mine ? <div className="race-mine">
+        <b>#{mine.position}</b><strong>{en?'You':'Tu'}</strong>
+        <span>{mine.hits}/{size}</span><time>{raceTime(mine.elapsed_ms)}</time>
+      </div> : data.length>0 && <p>{en?'Finish a run to earn your rank.':'Termina uma partida para entrares na classificação.'}</p>)}
+    </div>
+    {!demo && <small>{en?'Your name, photo, kiwi and results will be public.':'O teu nome, foto, kiwi e resultados ficam públicos.'}</small>}
+  </section>;
 }
 export function MunicipalOptions({mode,onLogin,onStart,children,initiallyRanked=false}){
   const [ranked,choose]=useState(initiallyRanked);
@@ -49,13 +68,25 @@ export function MunicipalOptions({mode,onLogin,onStart,children,initiallyRanked=
   if(!boardAvailable(rankedMode(mode)))return children;
   const allowed=demo||user;
   return <>
-    <div className="race-switch"><button aria-pressed={!ranked} onClick={()=>choose(false)}>Normal</button>
-      <button ref={competitiveButton} aria-pressed={ranked} onClick={()=>choose(true)}>{en?'Competitive':'Competitivo'}</button></div>
-    {ranked?<>
-      <RaceRules mode={mode}/>
-      <div className="card-actions"><button className="start-button" onClick={allowed?onStart:onLogin}>
-        {!allowed?(en?'SIGN IN TO PLAY':'ENTRAR PARA JOGAR'):demo?(en?'COMPETE · DEMO':'COMPETIR · DEMO'):(en?'COMPETE':'COMPETIR')} <Icon name="arrow" size={15}/></button></div>
-    </>:children}
+    <button className="race-switch" type="button" ref={competitiveButton}
+      role="switch" aria-checked={ranked} onClick={()=>choose(value=>!value)}>
+      {en?'Competitive':'Competitivo'}<span aria-hidden="true" />
+    </button>
+    <div className="game-options">
+      <div className="game-options-panel" aria-hidden={ranked}>{children}</div>
+      <div className="game-options-panel" aria-hidden={!ranked}>
+        <RacePreview mode={mode} active={ranked}/>
+        <div className="card-actions race-actions">
+          <button className="start-button" onClick={allowed?onStart:onLogin}>
+            {!allowed?(en?'SIGN IN TO PLAY':'ENTRAR PARA JOGAR'):demo?(en?'COMPETE · DEMO':'COMPETIR · DEMO'):(en?'COMPETE':'COMPETIR')} <Icon name="arrow" size={15}/>
+          </button>
+          <details key={String(ranked)}>
+            <summary>{en?'Competition rules':'Regras da competição'}</summary>
+            <p>{en?'Leaving or switching tabs ends your ranked attempt. Correct answers are not marked in green.':'Sair ou trocar de separador invalida a classificação. Os acertos não ficam a verde.'}</p>
+          </details>
+        </div>
+      </div>
+    </div>
   </>;
 }
 function PersonalBest({mode,data}){
@@ -122,7 +153,7 @@ export function RaceSummary({race,typed,hits,streak}){
   </section>;
 }
 
-export function RaceOverlay({race,leaving,setLeaving,onExit,onRaceRestart}){
+export function RaceOverlay({canSave,race,leaving,setLeaving,onExit,onRaceRestart}){
   const {locale}=useLocale(),en=locale==='en';
   const locked=race.locked;
   const [notice,setNotice]=useState(false);
@@ -149,9 +180,9 @@ export function RaceOverlay({race,leaving,setLeaving,onExit,onRaceRestart}){
     </div>}
     {notice && race.phase==='interrupted' && <div role="status" className="race-interrupted">{en?'Interrupted · Now playing unranked':'Partida interrompida · Agora sem classificação'}</div>}
     {leaving && <Modal title={en?'Leave competition?':'Sair da competição?'} onClose={()=>setLeaving(false)}>
-      <p>{en?'You can resume later, but the result won’t count for the leaderboard.':'Podes retomar mais tarde, mas o resultado deixa de contar para a classificação.'}</p>
+      <p>{!canSave ? (en?'Your normal game is safe. This attempt will end without a ranking.':'A partida normal continua guardada. Esta tentativa termina sem classificação.') : en?'You can resume later, but the result won’t count for the leaderboard.':'Podes retomar mais tarde, mas o resultado deixa de contar para a classificação.'}</p>
       <div className="modal-actions"><button className="primary-button" onClick={()=>setLeaving(false)}>CONTINUAR</button>
-      <button className="secondary-button danger-button" onClick={()=>{race.interrupt();onExit();}}>{en?'Save and exit':'Guardar e sair'}</button></div>
+      <button className="secondary-button danger-button" onClick={()=>{race.interrupt();onExit();}}>{!canSave ? (en?'Exit':'Sair') : en?'Save and exit':'Guardar e sair'}</button></div>
     </Modal>}
   </>;
 }

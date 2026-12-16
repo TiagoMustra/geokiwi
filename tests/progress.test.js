@@ -170,3 +170,14 @@ test('phone overview shows the whole world while typing and desktop keep the ori
   }
   assert.equal(getRegionTransform('mundo', createFlatProjection(1280, 800), 1280, 800).k, 1.1);
 });
+
+test('competitive checkpoints can update statistics without replacing a normal run', () => {
+  const prior = checkpoint(emptyActivity(), respond(make()));
+  const race = respond(make(), false);
+  const partial = checkpoint(prior, race, 100, true);
+  assert.deepEqual(partial.saves, prior.saves);
+  assert.equal(summarizeStats(partial, countries).attempts, 2);
+  const done = checkpoint(partial, {...race, finished:true}, 200, true);
+  assert.deepEqual(done.saves, prior.saves);
+  assert.equal(done.completed, 1);
+});

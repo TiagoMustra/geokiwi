@@ -27,3 +27,9 @@
 .card-legacy-save>div{position:absolute;right:0;top:100%;width:min(100%,260px);padding:12px;background:var(--progress-panel);border:1px solid var(--line);z-index:2;box-shadow:3px 3px 0 #0002}
 .card-legacy-save>div>span{display:block;margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){.card-actions .start-button{transition:none}}
+
+/* Keep the primary action on the same baseline with or without a save. */
+.card-actions { grid-template-rows:minmax(17px,auto) auto minmax(44px,auto) }
+.card-actions .start-button { grid-row:2 }
+.card-actions.race-actions { grid-template-rows:auto minmax(44px,auto) }
+.card-actions.race-actions .start-button { grid-row:1 }

@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef } from 'react';
 import { currentLanternPoints } from './appearance.js';
 import { mountNightLake } from './lake.js';
 
-export default function NightBackdrop({ view, paused = false, homeMounted, opening, day, result, locale, onRest, scarf, hat }) {
+export default function NightBackdrop({ view, paused = false, homeMounted, opening, day, result, locale, onRest, onLantern, scarf, hat }) {
+  const handleLantern = useEffectEvent(index => onLantern?.(index));
   const stage = useRef(null);
   const canvas = useRef(null);
   const targets = useRef(null);
@@ -16,7 +17,7 @@ export default function NightBackdrop({ view, paused = false, homeMounted, openi
     lake.current = mountNightLake({
       stage: stage.current, canvas: canvas.current, targets: targets.current,
       flight: flight.current, word: word.current, sparks: sparks.current,
-      ...initial.current, onRest,
+      ...initial.current, onRest, onLantern: handleLantern,
     });
     return () => { lake.current.dispose(); lake.current = null; };
   }, [onRest]);

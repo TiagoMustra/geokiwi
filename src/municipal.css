@@ -1,14 +1,62 @@
-.race-switch,.race-tools{display:flex;gap:6px;position:relative}
-.race-switch{padding:4px;background:#061019a6;border:1px solid #9edcd334;margin:16px 0 6px}
-.race-switch button,.race-link{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;background:transparent;border:1px solid transparent;color:#bfd0cb;min-height:44px;font:600 14px Space,sans-serif;cursor:pointer}
-.race-switch button[aria-pressed=true]{color:#ccf298;border-color:#adde7880;background:#b8ec7320}
-.race-switch button:hover,.race-link:hover{color:#fff;border-color:#cfe9d384}
+.race-tools{display:flex;gap:6px;position:relative}
+.island-home .race-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 16px 0 6px;
+  padding: 0 3px;
+  min-height: 46px;
+  background: transparent;
+  border: 0;
+  border-block: 1px solid #405662;
+  font: 700 15px Space,sans-serif;
+  color: #bfced3;
+  transition: none;
+}
+.race-switch span {
+  display: flex;
+  width: 38px;
+  padding: 3px;
+  background: #23333d;
+  border: 1px solid #57717a;
+}
+.race-switch span::before { content: ''; width: 12px; height: 12px; background: currentColor; }
+.island-home .race-switch[aria-checked=true] { color: #ffdb78; }
+.race-switch[aria-checked=true] span { justify-content: flex-end; background: #473720; border-color: #e4b858; }
+.island-home .race-switch:is(:hover,:focus-visible) { color: #ffe295; }
+.race-switch:is(:hover,:focus-visible) span { border-color: currentColor; box-shadow: 0 0 9px #ffcb5636; }
+.island-home .race-switch:focus-visible { outline: 2px solid #ffdb78; outline-offset: 2px; }
+.island-home .race-actions { --accent: #ffdb78; --hover-accent: #ffe295; }
+.race-link{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;background:transparent;border:1px solid transparent;color:#bfd0cb;min-height:44px;font:600 14px Space,sans-serif;cursor:pointer}
+.race-link:hover{color:#fff;border-color:#cfe9d384}
 .race-link{position:relative;width:100%;flex:none;justify-content:flex-start;padding:8px 4px;color:#b9ded5}
 .race-link svg:last-child{margin-left:auto}
 .race-tools .race-link{flex:1;justify-content:center;border-color:#a6dace38;padding:8px}
-.race-rules{position:relative;margin-top:12px}
-.race-rules p{font:400 14px/1.5 Space,sans-serif;color:#c2d3d0;margin:8px 0}
-.race-rules strong{font:600 16px Space,sans-serif;color:#eff4e8}
+.race-preview {
+  position:relative;
+  margin:8px 0 14px;
+  color:#bed0d1;
+  font:500 13px/1.4 Space,sans-serif;
+}
+.race-caption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; align-items:center }
+.race-caption strong { font-size:15px; color:#edf0e3 }
+.race-preview ol { margin:8px 0 4px; padding:0; list-style:none }
+.race-preview li,.race-mine {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:clamp(5px,1vw,10px);
+  padding:5px 0;
+  font-variant-numeric:tabular-nums;
+}
+.race-preview li span:first-of-type { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:#edf0e3; font-weight:650 }
+.race-preview .rank-1 b { color:#ffdb78 }
+.race-preview .rank-2 b { color:#c7e2f5 }
+.race-preview .rank-3 b { color:#ffad7b }
+.race-mine { border-top:1px dashed #415361; color:#c1ed93; padding-block:8px; font-weight:700 }
+.race-preview small { display:block; font-size:12px; color:#aabfc4 }
 .race-profile h3{font:400 clamp(10px,1.4vw,13px)/1.6 Pixel,monospace;margin:8px 0}
 .race-own{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:18px 0 10px;padding:13px 10px;background:#afd6810c;border-block:1px solid #b5e78055;font:500 15px Space,sans-serif}
 .race-own b,.race-own strong,.race-clock strong{color:#c3ef89}
@@ -101,3 +149,13 @@
 @keyframes emblem-glimmer { 0%, 72%, 100% { opacity:0 } 85% { opacity:1 } }
 .race-best-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .race-best-heading select{color:var(--progress-ink);background:#0b1922;font:600 14px Space,sans-serif}
+
+/* Both layouts size the same grid cell, including custom district selections. */
+.game-options { display:grid; flex:1; min-width:0 }
+.game-options-panel { grid-area:1/1; display:flex; flex-direction:column; min-width:0 }
+.game-options-panel[aria-hidden=true] { visibility:hidden; pointer-events:none }
+.race-positions { display:flow-root; min-height:136px }
+.race-preview p { margin:6px 0 }
+.race-actions details { color:#bed0d1; font:500 13px/1.4 Space,sans-serif }
+.race-actions summary { cursor:pointer; padding:8px 0; width:fit-content }
+.race-actions summary:hover { color:#ffdb78 }

@@ -121,23 +121,18 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   font-weight: 700;
 }
 .retro-app .night-daily-entry {
-  background: var(--night-panel-lines), #101e27df;
-  border-color: #6f8b86;
+  background: var(--night-panel-lines), #101e27;
   color: #e5eee7;
-  text-shadow: 0 0 6px #bde0cf3b;
-  box-shadow: inset 0 0 12px #9bddce13;
-  transition: none;
 }
 .night-daily-entry .pixel-icon { rotate: 90deg; color: var(--night-input-light); }
-.retro-app .night-daily-entry:is(:hover, :focus-visible) {
-  border-color: #8af6d6;
-  box-shadow: inset 0 0 0 1px #8af6d6db, inset 0 0 12px #9bddce24, 0 0 16px #8cdac47d;
-}
 .retro-app .night-daily-entry:focus-visible { outline: 2px solid #accbc5; outline-offset: 3px; }
 
 .retro-app .island-home { pointer-events: none; }
 .retro-app .island-home :is(a, button, input, select, summary) { pointer-events: auto; }
 .retro-app .island-hero.hero { min-height: clamp(245px, 42svh, 435px); padding: 46px 0 58px; }
+@media (min-width: 1024px) and (min-height: 700px) {
+  .retro-app .island-hero.hero { min-height: clamp(300px, 47svh, 480px); }
+}
 .retro-app .island-hero.hero .home-wordmark {
   position: relative;
   top: -10px;
@@ -205,8 +200,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
     animation-name: home-intro-fall;
     animation-timing-function: linear;
   }
-  .retro-app[data-home-intro] > :is(.site-header, .home-legal),
-  .retro-app[data-home-intro] .kiwi-facts {
+  .retro-app[data-home-intro] > :is(.site-header, .home-legal) {
     animation: home-intro-fade .3s ease-out 2.1s both;
   }
 }
@@ -216,11 +210,11 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   }
 }
 /* Repeat a single tile so the browser snaps each scanline period to device pixels. */
-.retro-app .island-home {
+.retro-app :is(.island-home, .home-legal) {
   --card-lines: linear-gradient(#a7d7cd0c 0 25%, transparent 25% 75%, #020a1442 75%);
   --card-period: 4px;
 }
-.retro-app .island-home :is(.category-card, .simple-game-card, .kiwi-facts) {
+.retro-app .island-home :is(.category-card, .simple-game-card) {
   --card-light: var(--accent);
   --card-edge: color-mix(in srgb, var(--card-light) 16%, #263b45);
   --card-halo: transparent;
@@ -242,24 +236,24 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 .retro-app .island-home .category-card.is-open {
   --card-edge: color-mix(in srgb, var(--card-light) 46%, #263b45);
 }
-.retro-app .island-home :is(.category-card, .simple-game-card, .kiwi-facts):is(:hover, :focus-visible, :has(:focus-visible)) {
+.retro-app .island-home :is(.category-card, .simple-game-card):is(:hover, :focus-visible, :has(:focus-visible)) {
   --card-edge: var(--hover-accent, var(--card-light));
-  --card-ring: color-mix(in srgb, var(--card-edge) 86%, transparent);
-  --card-halo: color-mix(in srgb, var(--card-edge) 35%, transparent);
+  --card-ring: color-mix(in srgb, var(--card-edge) 74%, transparent);
+  --card-halo: color-mix(in srgb, var(--card-edge) 29%, transparent);
   transform: none;
 }
 .retro-app .island-home .category-icon { width: 37px; height: 37px; }
 .retro-app .category-icon svg { width: 32px; height: 32px; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 14%, transparent)); }
-.retro-app .category-copy { align-items: flex-start; }
+.retro-app .category-copy { flex: 1; align-items: flex-start; }
 .retro-app .category-copy strong { font: normal clamp(.625rem, .9vw, .68rem)/1.5 Pixel, monospace; }
 .retro-app .category-copy small { color: #b3c5bf; font-size: .79rem; }
 .retro-app .category-copy > span { margin-top: 0; font: 600 .65rem/1.3 Space, sans-serif; letter-spacing: .045em; }
 .retro-app .category-toggle { top: 7px; right: 7px; width: 17px; height: 17px; }
 .retro-app .category-toggle svg { width: 13px; height: 13px; }
-.retro-app .accent-lime { --accent: #b2d491; --hover-accent: #baf77c; --tint: #1b302c; }
-.retro-app .island-home .accent-orange { --accent: #eac099; --hover-accent: #ffb574; --tint: #322c28; }
-.retro-app .island-home .accent-cyan { --accent: #8ed3d7; --hover-accent: #65eff6; --tint: #183137; }
-.retro-app .island-home .accent-purple { --accent: #c8b3ed; --hover-accent: #d1a2ff; --tint: #2a293c; }
+.retro-app .accent-lime { --accent: #b2d491; --hover-accent: #b7eb83; --tint: #1b302c; }
+.retro-app .island-home .accent-orange { --accent: #eac099; --hover-accent: #f4b981; --tint: #322c28; }
+.retro-app .island-home .accent-cyan { --accent: #8ed3d7; --hover-accent: #74e4eb; --tint: #183137; }
+.retro-app .island-home .accent-purple { --accent: #c8b3ed; --hover-accent: #ccabf7; --tint: #2a293c; }
 .retro-app .island-home .category-expansion-inner {
   /* Leave room for the halo while keeping the expansion clipped during collapse. */
   --card-halo-gutter: clamp(12px, 1.8vw, 22px);
@@ -352,7 +346,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   overflow-wrap: anywhere;
 }
 .retro-app .simple-game-card .region-grid button { min-height: 34px; }
-.retro-app .island-home :is(.simple-game-card, .home-map-settings, .kiwi-facts-controls) button {
+.retro-app .island-home :is(.simple-game-card, .home-map-settings) button {
   --control-light: var(--hover-accent, var(--accent, var(--night-input-light)));
   background-image: var(--card-lines);
   background-size: 100% var(--card-period);
@@ -361,16 +355,49 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   border: 1px solid transparent;
 }
 .retro-app .island-home .home-map-settings button,
-.retro-app .island-home .kiwi-facts-controls button,
 .retro-app .island-home .simple-game-card :is(button, .quiz-bank-link, .card-legacy-save summary) {
   transition: none;
 }
-.retro-app .island-home :is(.simple-game-card, .home-map-settings, .kiwi-facts-controls) button:enabled:is(:hover, :focus-visible),
+.retro-app .island-home :is(.simple-game-card, .home-map-settings) button:enabled:where(:not(.race-switch, .start-button)):is(:hover, :focus-visible),
 .retro-app .island-home .simple-game-card :is(.quiz-bank-link, .card-legacy-save summary):is(:hover, :focus-visible) {
   --ring-color: var(--control-light, var(--hover-accent, var(--accent)));
   border-color: var(--ring-color);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ring-color) 80%, transparent),
-    var(--control-shadow, 0 0 transparent), 0 0 8px color-mix(in srgb, var(--ring-color) 27%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ring-color) 69%, transparent),
+    var(--control-shadow, 0 0 transparent), 0 0 8px color-mix(in srgb, var(--ring-color) 22%, transparent);
+}
+/* Keep the lower edge independent of the hover glow. */
+.retro-app .island-home :is(.night-daily-entry, .simple-game-card .card-actions .start-button) {
+  --key-depth: 5px;
+  --key-base: color-mix(in srgb, currentColor 32%, #08121e);
+  --key-edge: color-mix(in srgb, currentColor 43%, #08121e);
+  --key-glow: transparent;
+  border: 2px solid var(--key-edge);
+  box-shadow: inset 0 0 0 3px #050b12, 0 var(--key-depth) var(--key-base), 0 0 16px var(--key-glow);
+  transition: transform 70ms ease-out;
+}
+.retro-app .island-home .night-daily-entry:enabled:is(:hover, :focus-visible, :active) {
+  color: #ffda82;
+  background-color: #241f19;
+  --key-base: #694927;
+}
+.night-daily-entry:is(:hover, :focus-visible, :active) .pixel-icon { color: currentColor; }
+.retro-app .island-home .race-actions .start-button:enabled {
+  --key-base: #694927;
+  --key-edge: #997641;
+}
+.retro-app .island-home :is(.night-daily-entry, .card-actions .start-button):enabled:is(:hover, :focus-visible) {
+  border-color: currentColor;
+  --key-glow: color-mix(in srgb, currentColor 34%, transparent);
+}
+.retro-app .island-home :is(.night-daily-entry, .card-actions .start-button):enabled:active {
+  --key-depth: 1px;
+  transform: translateY(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro-app .island-home :is(.night-daily-entry, .simple-game-card .card-actions .start-button):enabled {
+    transition: none;
+    transform: none;
+  }
 }
 .retro-app .category-games-grid { padding-bottom: 14px; }
 .retro-app .category-games-grid > article { animation: night-reveal .24s .055s ease-out both; }
@@ -927,6 +954,8 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   }
   .retro-app.scenic-app .site-header .header-right { gap: 4px; }
   .retro-app .site-header .brand { min-width: 0; }
+  .retro-app .island-home.home-shell { padding-bottom: 4px; }
+  .retro-app .island-home .games-section { padding-bottom: 16px; }
   .retro-app .island-hero.hero { min-height: clamp(194px, 32svh, 270px); padding: 27px 0 39px; }
   .retro-app .island-hero.hero .home-wordmark { font-size: clamp(1.55rem, 7.6vw, 2.85rem); }
   .retro-app .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
@@ -947,8 +976,8 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   .retro-app > :is(.home-shell, .daily-quiz),
   .retro-app :is(.category-card, .category-expansion, .category-content, .category-games-grid > article, .play-question, .play-feedback),
   .retro-app .daily-quiz.night-daily-live :is(.quiz-question, .quiz-answer-card, .daily-prompt) { animation: none; transition: none; }
-  .retro-app .island-home :is(.category-card, .simple-game-card, .kiwi-facts),
-  .retro-app .island-home :is(.simple-game-card, .home-map-settings, .kiwi-facts-controls) button,
+  .retro-app .island-home :is(.category-card, .simple-game-card),
+  .retro-app .island-home :is(.simple-game-card, .home-map-settings) button,
   .retro-app .island-home .simple-game-card :is(.quiz-bank-link, .card-legacy-save summary),
   .retro-app .island-home :is(.district-shape, .district-island path),
   .retro-app .night-daily-entry,
@@ -958,7 +987,6 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 }
 
 /* Keep the pixel lettering on titles and scores, with readable control labels. */
-.retro-app .kiwi-facts :is(.kiwi-facts-heading, .kiwi-facts-meta, .kiwi-facts-heading small, .kiwi-facts-meta > span),
 .retro-app .island-home :is(.region-heading, .card-score > span, .territories-total small, .game-card-action, .category-heading small) {
   font: 600 11px/1.4 Space, sans-serif;
   letter-spacing: .04em;
@@ -968,7 +996,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   font: 700 13px/1.4 Space, sans-serif;
   min-height: 44px;
 }
-.retro-app .site-header .sound-toggle, .retro-app .kiwi-facts-controls button,
+.retro-app .site-header .sound-toggle,
 .modal .modal-top button, .modal .language-control button {
   min-width: 44px;
   min-height: 44px;
@@ -1024,7 +1052,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
 
 /* Compact desktop menus. Keep the map, backdrop and touch targets at native scale. */
 @media (min-width: 1024px) and (pointer: fine) {
-  .retro-app .island-home { --card-period: calc(4px / .9); }
+  .retro-app :is(.island-home, .home-legal) { --card-period: calc(4px / .9); }
   .retro-app:not(.is-playing) > :is(.site-header, .home-shell, .home-legal, .player-profile, .night-daily-controls, .daily-quiz) {
     zoom: .9;
   }
