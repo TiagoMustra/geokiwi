@@ -25,16 +25,17 @@
   transition: none;
   font: 600 14px Space,sans-serif;
 }
-.header-pages .profile-trigger { --page-accent: #c1ff70; }
+.header-pages .profile-trigger { --page-accent: #fff; }
 .header-pages .boards-trigger { --page-accent: #ffda56; }
 .retro-app .header-pages :is(.profile-trigger[aria-expanded=true], .boards-trigger[aria-pressed=true]) {
   color: var(--page-accent);
   border-color: currentColor;
 }
 .retro-app .header-pages :is(.profile-trigger,.boards-trigger):is(:hover,:focus-visible) {
-  border-color: var(--page-accent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--page-accent) 86%, transparent),
-    0 0 12px color-mix(in srgb, var(--page-accent) 35%, transparent);
+  --hover-accent: color-mix(in srgb, var(--page-accent) 90%, var(--night-edge));
+  border-color: var(--hover-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hover-accent) 74%, transparent),
+    0 0 12px color-mix(in srgb, var(--hover-accent) 29%, transparent);
 }
 @media (max-width:680px) {
   .retro-app .header-pages :is(.profile-trigger,.boards-trigger) { padding-inline: 7px; }

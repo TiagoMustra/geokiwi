@@ -101,7 +101,7 @@ function layoutTop(element) {
   return top;
 }
 
-export function mountNightLake({ stage, canvas, targets, flight, word, sparks, view, locale, onRest }) {
+export function mountNightLake({ stage, canvas, targets, flight, word, sparks, view, locale, onRest, onLantern }) {
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) return { setView(next) { if (next !== "profile") onRest(next); }, setHomeLayout() {}, setOpening() {}, setHomePoints() {}, setDay() {}, setAccessories() {}, setPaused() {}, dispose() {} };
   const events = new AbortController();
@@ -186,6 +186,7 @@ export function mountNightLake({ stage, canvas, targets, flight, word, sparks, v
         vx: 0, vy: 0, phase: index * 2.35, button };
       button.addEventListener('click', () => {
         if (targets.hidden || reduced.matches || goal !== 0 || cameraStart !== null) return;
+        onLantern?.(index);
         body.vx = (body.x > width / 2 ? -1 : 1) * 46;
         body.vy = body.y > body.homeY ? -12 : 12;
         scatterClickSparks({ x: body.screenX, y: body.screenY + (profileTarget ? 0 : scrollTop / size.height * SCENE_HEIGHT), tier });

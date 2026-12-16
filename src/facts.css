@@ -1,17 +1,35 @@
-.kiwi-facts{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:start;gap:8px;width:min(540px,100%);padding:9px 11px;margin:16px auto 0;color:var(--progress-ink);background:var(--progress-panel);border:1px solid var(--line);text-align:left}
-.kiwi-facts>.kiwi-mark{width:20px;height:20px;margin-top:2px;flex:none}
-.kiwi-facts-content{min-width:0}
-.kiwi-facts-heading{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font:8px/1.4 var(--mono);letter-spacing:.45px;color:var(--progress-soft)}
-.kiwi-facts-heading small{font:7px/1.4 var(--mono);color:var(--accent);border-left:1px solid var(--line);padding-left:9px}
-.kiwi-fact-text{font:13px/1.4 Space,sans-serif;margin:4px 0;min-height:2lh;animation:kiwi-fact-in .2s ease-out}
-.kiwi-facts-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font:9px/1.4 Space,sans-serif;color:var(--progress-soft)}
-.kiwi-facts-meta a{display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;min-width:0}
-.kiwi-facts-meta a:hover,.kiwi-facts-meta a:focus-visible{text-decoration-color:currentColor;color:var(--progress-ink)}
-.kiwi-facts-meta>span{white-space:nowrap;font:8px/1.4 var(--mono)}
-.kiwi-facts-controls{display:flex;gap:3px;margin-top:0}
-.kiwi-facts-controls button{display:grid;place-items:center;min-width:28px;min-height:28px;padding:6px;border:1px solid var(--line);background:none;color:var(--progress-soft)}
-.kiwi-facts-controls button:enabled:is(:hover,:focus-visible){border-color:var(--accent)}
-.kiwi-facts-controls button:disabled{opacity:.35;cursor:default}
-@keyframes kiwi-fact-in{from{opacity:.35;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:680px){.kiwi-facts{grid-template-columns:20px minmax(0,1fr);row-gap:5px;margin-top:14px}.kiwi-facts-controls{grid-column:2;justify-self:end;gap:4px}.kiwi-facts-controls button{min-width:30px;padding:4px}.kiwi-fact-text{font-size:12px}.kiwi-facts-meta{align-items:flex-start;flex-wrap:wrap;gap:5px}}
-@media(prefers-reduced-motion:reduce){.kiwi-fact-text{animation:none}}
+.kiwi-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0 12px;
+  width: min(840px, 100%);
+  padding: 5px 8px 5px 16px;
+  border-block: 1px solid #354c50;
+  background: var(--card-lines) 0 0 / 100% var(--card-period), #0c1921de;
+  color: var(--night-paper);
+  text-align: left;
+}
+.kiwi-facts p { margin: 0; font: 500 15px/1.45 Space, sans-serif; }
+.kiwi-facts :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  background: transparent;
+  color: #b9cdce;
+  font: 600 13px Space, sans-serif;
+  text-decoration: none;
+}
+.kiwi-facts :is(a, button):is(:hover, :focus-visible) {
+  color: #c4ef8c;
+  filter: drop-shadow(0 0 5px #bcf17655);
+}
+@media (max-width: 680px) {
+  .kiwi-facts { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 9px; padding: 12px 4px 2px 10px; }
+  .kiwi-facts p { font-size: 14px; }
+  .kiwi-facts a { grid-column: 2; justify-self: start; min-height: 36px; }
+  .kiwi-facts button { grid-area: 1 / 3 / 3 / 4; }
+}

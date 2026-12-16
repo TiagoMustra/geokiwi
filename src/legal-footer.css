@@ -9,7 +9,13 @@
   font: .72rem/1.5 Space, sans-serif;
 }
 
-.home-legal { margin: 0 auto; padding: 0 12px 12px; }
+.home-legal {
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 16px 8px;
+  row-gap: clamp(12px, 2svh, 24px);
+}
 .profile-legal { margin-top: clamp(24px, 5vw, 48px); }
 
 .legal-links {

@@ -7,17 +7,23 @@
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/legal.css">
 </head>
-<body>
+<body id="portugues">
+  <div id="english"></div>
   <header class="bar">
     <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="">GeoKiwi</a>
-    <nav aria-label="Páginas legais">
+    <nav lang="pt-PT" aria-label="Páginas legais">
       <a href="/privacidade/" aria-current="page">Privacidade</a>
       <a href="/termos/">Termos</a>
-      <a href="#english" lang="en">English</a>
+      <a href="#english" hreflang="en">English</a>
+    </nav>
+    <nav lang="en" aria-label="Legal pages">
+      <a href="/privacidade/#english" aria-current="page">Privacy</a>
+      <a href="/termos/#english">Terms</a>
+      <a href="#portugues" hreflang="pt-PT">Português</a>
     </nav>
   </header>
   <main>
-    <article>
+    <article lang="pt-PT">
       <h1>Política de privacidade</h1>
       <p>Podes jogar no GeoKiwi como convidado. Se criares uma conta, podes guardar e sincronizar o teu progresso entre dispositivos.</p>
       <h2>Que dados utilizamos</h2>
@@ -32,19 +38,19 @@
       <h2>Os teus dados e pedidos</h2>
       <p>Podes alterar a fotografia e o nome de apresentação no perfil. Para pedir acesso, correção, portabilidade, limitação ou eliminação dos teus dados, ou para te opores a um tratamento quando aplicável, escreve para <a href="mailto:tmustra000@gmail.com">tmustra000@gmail.com</a>. Também podes contactar a <a href="https://www.cnpd.pt/">CNPD</a> ou a autoridade de proteção de dados competente.</p>
     </article>
-    <article id="english" lang="en">
-      <h2 class="page-title">Privacy policy</h2>
+    <article lang="en">
+      <h1>Privacy policy</h1>
       <p>You can play GeoKiwi as a guest. If you create an account, you can save and sync your progress across devices.</p>
-      <h3>Data we use</h3>
+      <h2>Data we use</h2>
       <p>When you create an account, we store your email address, an account ID, your display name, progress, high scores and game statistics. If you enter the municipalities leaderboard, anyone can see your display name, kiwi, frame and best competitive results for both modes. Adding or replacing a photo also displays a thumbnail. Photos from before public profiles remain private until you choose “Publish current photo” or upload a new photo. You can remove your photo from your profile.</p>
       <p>If you choose to sign in with Google, the authentication service receives your Google account identifier, email address and the basic profile information authorised on Google’s screen. We use this information to authenticate you and link your account. The requested access is limited to identity and basic profile information.</p>
-      <h3>How we use it</h3>
+      <h2>How we use it</h2>
       <p>We use this information to manage your account, sync games and deliver confirmation or recovery emails when requested. We use the data needed to operate the service securely and prevent abuse.</p>
-      <h3>What stays in your browser</h3>
+      <h2>What stays in your browser</h2>
       <p>GeoKiwi uses local storage for preferences, guest games and a copy of account progress. Your session also stays in this browser. You can remove local copies by clearing the site’s data in your browser settings.</p>
-      <h3>Service providers</h3>
+      <h2>Service providers</h2>
       <p>Cloudflare delivers the website. Supabase handles authentication and stores account and game data. Resend delivers account emails. When you choose Google sign-in, Google handles authentication. Some game modes request maps from external providers, who receive the technical information needed to respond to those requests.</p>
-      <h3>Your data and requests</h3>
+      <h2>Your data and requests</h2>
       <p>You can change your profile picture and display name from your profile. To request access, correction, portability, restriction or deletion of your data, or to object to processing where applicable, email <a href="mailto:tmustra000@gmail.com">tmustra000@gmail.com</a>. You can also contact the <a href="https://www.cnpd.pt/">CNPD</a> or your competent data protection authority.</p>
     </article>
   </main>

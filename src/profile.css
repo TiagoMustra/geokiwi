@@ -9,7 +9,7 @@
 .profile-trigger .pixel-icon {
   flex-shrink: 0;
   margin-inline-start: auto;
-  color: var(--night-input-light);
+  color: var(--page-accent);
 }
 .profile-avatar.has-frame {
   outline: 1px solid var(--avatar-frame);

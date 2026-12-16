@@ -10,7 +10,6 @@ import { scoreKey } from '../lib/game.js';
 import { Icon, KiwiMark } from './Icon.jsx';
 import GameCardHeading from './GameCardHeading.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
-import KiwiFacts from './KiwiFacts.jsx';
 import GameCardActions from './GameCardActions.jsx';
 import DistrictPicker from './DistrictPicker.jsx';
 import StadiumCard, {hasStadiumSave} from './StadiumCard.jsx';
@@ -161,7 +160,6 @@ export default function Home({
       </div>
         </section>}</div>
       </div>
-      <KiwiFacts locale={locale} />
     </section>
 
   </main>;
