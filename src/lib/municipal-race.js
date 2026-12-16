@@ -51,6 +51,6 @@ export function raceChannel(send, token, onError, size = RACE_SIZE) {
   };
 }
 
-// Keep production on the existing RPCs until the additional boards are deployed.
-export const extraRankings = Boolean(demo || import.meta.env?.VITE_EXTRA_RANKINGS === 'true');
+// Allow an explicit opt-out for environments without the ranked modes migration.
+export const extraRankings = Boolean(demo || import.meta.env?.VITE_EXTRA_RANKINGS !== 'false');
 export const boardAvailable = mode => mode.municipal || extraRankings;
