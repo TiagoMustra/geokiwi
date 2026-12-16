@@ -25,22 +25,19 @@
   transition: none;
   font: 600 14px Space,sans-serif;
 }
-.retro-app .header-pages :is(.profile-trigger,.boards-trigger):is(:hover,:focus-visible) {
-  box-shadow: 0 0 12px color-mix(in srgb, currentColor 24%, transparent);
-}
-.header-pages .profile-trigger:is(:hover,:focus-visible) .pixel-icon {
-  color: inherit;
-}
-.retro-app .header-pages .profile-trigger:is(:hover,:focus-visible,[aria-expanded=true]) {
-  color: #bcec78;
+.header-pages .profile-trigger { --page-accent: #c1ff70; }
+.header-pages .boards-trigger { --page-accent: #ffda56; }
+.retro-app .header-pages :is(.profile-trigger[aria-expanded=true], .boards-trigger[aria-pressed=true]) {
+  color: var(--page-accent);
   border-color: currentColor;
+}
+.retro-app .header-pages :is(.profile-trigger,.boards-trigger):is(:hover,:focus-visible) {
+  border-color: var(--page-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--page-accent) 86%, transparent),
+    0 0 12px color-mix(in srgb, var(--page-accent) 35%, transparent);
 }
 @media (max-width:680px) {
   .retro-app .header-pages :is(.profile-trigger,.boards-trigger) { padding-inline: 7px; }
-}
-.retro-app .header-pages .boards-trigger:is(:hover,:focus-visible,[aria-pressed=true]) {
-  color: #ffdb78;
-  border-color: currentColor;
 }
 .player-profile.leaderboard-page {
   --bright: #bcec78;
