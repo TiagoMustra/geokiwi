@@ -38,13 +38,16 @@
  .race-tools .race-link{font-size:13px;gap:4px}
 }
 
-.municipal-emblem[data-tier="3"] .badge-symbol { --edge:#743908; --metal:#ffc447; --shade:#ae5d13; --light:#fff4ab; }
-.municipal-emblem { color:#ffc84d; flex: none; filter: drop-shadow(0 0 5px color-mix(in srgb,currentColor 40%,transparent)); }
+.municipal-emblem { flex: none; --statue-metal:var(--metal); }
 .municipal-emblem[data-tier="1"] {
-  color:#65e8ee; --metal:#73e8ea; --light:#ebffff; --shade:#2984a5; --edge:#153955;
+  --metal:#d99769; --light:#ffdbb0; --shade:#884730; --edge:#482934;
 }
 .municipal-emblem[data-tier="2"] {
-  color:#c899ff; --metal:#c09aff; --light:#fff1ff; --shade:#7747bc; --edge:#3b205f;
+  --metal:#b2d8e6; --light:#f3ffff; --shade:#5c8aa9; --edge:#243856;
+}
+.municipal-emblem[data-tier="3"] {
+  --metal:#ffc44d; --light:#fff4ac; --shade:#bf6a1e; --edge:#65351b;
+  filter:drop-shadow(0 0 7px #ffbf4640);
 }
 .perfect-map { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .municipal-badges { text-align: center; }
@@ -91,14 +94,10 @@
 .badge-options { gap:12px; text-align:left; }
 .badge-options button { flex-shrink:0; }
 
-@media(max-width:1120px) {
-  .game-card-heading > .municipal-emblem { width:60px; height:60px; }
-}
+.badge-grid button[data-earned=false] .emblem-glint { display:none; }
 @media(prefers-reduced-motion:no-preference) {
-  :is(.game-card-heading, .perfect-map, .badge-grid button:enabled) .emblem-glint {
-    animation: emblem-glimmer 2.8s ease-in-out infinite;
-  }
+  .emblem-glint { animation: emblem-glimmer 4.5s ease infinite; }
 }
-@keyframes emblem-glimmer { 0%, 45%, 100% { opacity:.15 } 60%, 75% { opacity:1 } }
+@keyframes emblem-glimmer { 0%, 72%, 100% { opacity:0 } 85% { opacity:1 } }
 .race-best-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .race-best-heading select{color:var(--progress-ink);background:#0b1922;font:600 14px Space,sans-serif}

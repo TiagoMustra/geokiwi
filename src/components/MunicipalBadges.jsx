@@ -8,26 +8,6 @@ import { useBoard } from './useBoard.js';
 
 import MunicipalEmblem, { awards } from './MunicipalEmblem.jsx';
 
-export function useRankedBests() {
-  const { user } = useAccount();
-  return useBoard(0,extraRankings && Boolean(user || demo));
-}
-
-export function CardBadge({ id, bests, children }) {
-  const { user } = useAccount();
-  const mode = rankedMode(id);
-  if (!mode || (!demo && !user)) return children;
-  if (mode.municipal) return <MunicipalCard key={user?.id} mode={mode} fallback={children}/>;
-  const tier = unlockedTier(bests && bests.find(row=>row.mode===id),mode);
-  return tier ? <MunicipalEmblem mode={mode} tier={tier} size={68}/> : children;
-}
-
-function MunicipalCard({ mode, fallback }) {
-  const { data } = useBoard(mode.id);
-  const tier = unlockedTier(data && data.find(row => row.is_you),mode);
-  return tier ? <MunicipalEmblem mode={mode} tier={tier} size={68}/> : fallback;
-}
-
 function BadgeSet({ mode, en, user, client, board }) {
   const { data } = board;
   const { typed, municipal } = mode;
@@ -85,14 +65,14 @@ export default function MunicipalBadges({ onLogin }) {
   const { user, client, available } = useAccount();
   const find = useBoard(5,Boolean(user || demo));
   const type = useBoard(11,Boolean(user || demo));
-  const others = useRankedBests();
+  const others = useBoard(0, extraRankings && Boolean(user || demo));
   const [filter,setFilter] = useState(0);
   const groups = rankedModes.filter(mode=>!mode.typed);
   const failures = [find,type,others].filter(board=>board.data===false);
   return <div className="municipal-badges">
     <h2>{en ? 'Perfect maps' : 'Mapas perfeitos'}</h2>
-    <p>{en ? 'Get every answer right in one competitive run to earn your first star.' :
-      'Acerta todas as respostas numa partida competitiva para ganhar a primeira estrela.'}</p>
+    <p>{en ? 'Get every answer right in one competitive run to earn your first trophy.' :
+      'Acerta todas as respostas numa partida competitiva para ganhar o primeiro troféu.'}</p>
     {!user && !demo && available && <button className="secondary-button" onClick={onLogin}>{en ? 'Sign in' : 'Entrar'}</button>}
     <div className="badge-filters" role="group" aria-label={en?'Filter achievements':'Filtrar conquistas'}>
       {[{id:0,pt:'Todos',en:'All'},...groups].map(group=>
