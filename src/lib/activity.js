@@ -1,10 +1,10 @@
 import { getGameStorage } from '../auth/game-storage.js';
 import { regionIncludes, validRegion } from './regions.js';
-import { gameReducer } from './game.js';
+import { gameReducer, validModeKey } from './game.js';
 
 export const ACTIVITY_KEY = 'geoquest.activity.v1';
 export const saveKey = (mode, region, includeTerritories) => `${mode}:${region}${typeof includeTerritories === 'boolean' ? includeTerritories ? ':territorios' : ':paises' : ''}`;
-const validKey = key => { const [mode, region, scope, ...extra] = key.split(':'); return /^[1-4]$/.test(mode) && validRegion(region) && !extra.length && (scope === undefined || ['paises','territorios'].includes(scope)); };
+const validKey = key => { const [mode, region, scope, ...extra] = key.split(':'); return validModeKey(mode) && validRegion(region) && !extra.length && (scope === undefined || ['paises','territorios'].includes(scope)); };
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
 const count = value => Number.isSafeInteger(value) && value >= 0;
 export const emptyActivity = () => ({ version: 1, saves: {}, stats: {}, runs: {}, completed: 0, bestStreak: 0 });
@@ -30,7 +30,7 @@ export function restoreGame(snapshot, countries) {
     || snapshot.queue.some(id => !lookup[id]) || snapshot.answers.length > snapshot.queue.length
     || !Number.isInteger(snapshot.index) || snapshot.index < 0 || snapshot.index >= snapshot.queue.length
     || ![snapshot.index, snapshot.index + 1].includes(snapshot.answers.length)) return null;
-  const keepCorrect = snapshot.keepCorrect !== false;
+  const keepCorrect = snapshot.mode === 13 || snapshot.keepCorrect !== false;
   const usedMapHints = keepCorrect || snapshot.usedMapHints !== false;
   let game = { id: snapshot.id, startedAt: Number.isFinite(snapshot.startedAt) ? snapshot.startedAt : Date.now(),
     mode: snapshot.mode, region: snapshot.region, ...(snapshot.practice ? { practice: true } : {}), includeTerritories: legacy || snapshot.includeTerritories, ...(legacy ? { legacyQueue: true } : {}), keepCorrect, usedMapHints,
@@ -54,7 +54,7 @@ export function readActivity(countries, storage, fallback) {
     const ids = new Set(countries.map(c => c.id));
     for (const [key, stat] of Object.entries(object(value.stats) ? value.stats : {})) {
       const [mode, id] = key.split(':');
-      if (!/^[1-4]$/.test(mode) || !ids.has(id) || !object(stat)
+      if (!validModeKey(mode) || !ids.has(id) || !object(stat)
         || !['attempts', 'correct', 'skips'].every(k => count(stat[k]))
         || stat.correct + stat.skips > stat.attempts) continue;
       activity.stats[key] = { attempts: stat.attempts, correct: stat.correct, skips: stat.skips };
@@ -107,7 +107,7 @@ export function summarizeStats(activity, countries, filter = 'all') {
   const byId = Object.fromEntries(rows.map(row => [row.country.id, row]));
   for (const [key, stat] of Object.entries(activity.stats)) {
     const [mode, id] = key.split(':');
-    const included = filter === 'all' || filter === mode || (filter === 'countries' && ['1', '2'].includes(mode)) || (filter === 'capitals' && ['3', '4'].includes(mode));
+    const included = filter === 'all' || filter === mode || (filter === 'countries' && ['1', '2', '13'].includes(mode)) || (filter === 'capitals' && ['3', '4'].includes(mode));
     if (!included || !byId[id]) continue;
     for (const field of ['attempts', 'correct', 'skips']) byId[id][field] += stat[field];
   }

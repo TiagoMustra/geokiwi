@@ -96,7 +96,7 @@ export default function Home({
           const region = regions[mode.id];
           const saved = saves[saveKey(mode.id, region, includeTerritories)];
           const legacy = saves[saveKey(mode.id, region)];
-          const high = scores[scoreKey(mode.id, region, difficulty, includeTerritories)] || 0;
+          const high = scores[scoreKey(mode.id, region, mode.borderless ? 'normal' : difficulty, includeTerritories)] || 0;
           return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={mode.id} aria-labelledby={`mode-title-${mode.id}`}>
             <GameCardHeading mode={mode.id} title={mode.title} titleId={`mode-title-${mode.id}`}/>
             <MunicipalOptions mode={mode.id} initiallyRanked={competition === mode.id} onLogin={onLogin} onStart={()=>onCompete(mode.id)}>

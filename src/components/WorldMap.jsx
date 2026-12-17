@@ -1,3 +1,7 @@
+import BorderlessTiles from './BorderlessTiles.jsx';
+import { BorderlessDetail, useMapFocus } from './BorderlessDetail.jsx';
+import { bindMapMotion } from '../lib/map-motion.js';
+import { MapRipple, pulseMap } from './MapRipple.jsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { geoPath, select, zoom, zoomIdentity, zoomTransform, pointer } from 'd3';
 import { regionIncludes } from '../lib/regions.js';
@@ -11,10 +15,23 @@ import MapAnswerLabel from './MapAnswerLabel.jsx';
 
 /** React owns country paths; D3 moves their parent. Each horizontal copy uses
  * the same country IDs and game state, so wrapping cannot create new answers. */
-export default function WorldMap({ decorative = false, region = 'mundo', target, typed = false, showCapitalPin = false, keepCorrect = true, solved = [], flash, onCountryClick, disabled = false, reveal = null, queue = null, wrong = [], onPointClick = null, guessPoint = null, geographicFeature = null, geographicFeatureStatus = 'reveal', geographicPoint = null, focusReveal = false }) {
+export default function WorldMap({ borderless = false, decorative = false, region = 'mundo', target, typed = false, showCapitalPin = false, keepCorrect = true, solved = [], flash, onCountryClick, disabled = false, reveal = null, queue = null, wrong = [], onPointClick = null, guessPoint = null, geographicFeature = null, geographicFeatureStatus = 'reveal', geographicPoint = null, focusReveal = false }) {
   const boxRef = useRef(null);
   const svgRef = useRef(null);
   const groupRef = useRef(null);
+  const markersRef = useRef(null);
+  const tileSync = useRef(null);
+  const [tilesReady, setTilesReady] = useState(false);
+  const tilesReadyRef = useRef(false);
+  const updateTiles = useCallback(ready => {
+    tilesReadyRef.current = ready;
+    if (!ready && svgRef.current) {
+      const svg = svgRef.current;
+      const center = zoomTransform(svg).invert([svg.viewBox.baseVal.width / 2, svg.viewBox.baseVal.height / 2]);
+      setView(previous => ({ ...previous, center }));
+    }
+    setTilesReady(ready);
+  }, []);
   const zoomRef = useRef(null);
   const [size, setSize] = useState({ width: 1100, height: 590 });
   const [detail, setDetail] = useState(null);
@@ -38,10 +55,11 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
   }, [decorative]);
 
   const projection = useMemo(() => createFlatProjection(width, height, decorative ? 'mundo' : region), [width, height, region, decorative]);
-  const path = useMemo(() => geoPath(projection), [projection]);
+  const path = useMemo(() => geoPath(projection).digits(2), [projection]);
+  const focus = useMapFocus(borderless, projection, scale);
   const period = 2 * Math.PI * projection.scale();
   const geometries = useMemo(() => (detail || features).map(mapPoliticalFeature).map(feature => ({ feature, d: path(feature) })), [path, detail]);
-  const graticule = useMemo(() => path(createFlatGraticule()), [path]);
+  const graticule = useMemo(() => borderless ? null : path(createFlatGraticule()), [borderless, path]);
   const geographicPath = useMemo(() => geographicFeature ? path(geographicFeature) : null, [geographicFeature, path]);
   const lineFeature = geographicFeature && /LineString/.test(geographicFeature.geometry?.type || geographicFeature.type);
   const geographicPosition = geographicPoint ? projection(geographicPoint) : null;
@@ -57,19 +75,32 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
     const element = select(svgRef.current);
     const [, cy] = projection.translate();
     const minScale = !typed && region === 'mundo' ? Math.min(.8, getRegionTransform(region, projection, width, height).k) : .8;
-    const behavior = zoom().scaleExtent([minScale, 120]).extent([[0, 0], [width, height]])
+    // D3 moves the actual map immediately. Only refresh React overlays when their
+    // size changes visibly, and always settle at the exact scale on release.
+    function syncView(transform, settled) {
+      const next = getWorldCopies(transform, projection, width);
+      if (borderless && !tilesReadyRef.current) next.center = transform.invert([width / 2, height / 2]);
+      setView(previous => {
+        if (next.center && (!previous.center || Math.hypot(next.center[0] - previous.center[0], next.center[1] - previous.center[1]) * next.k > 140)) return next;
+        if (previous.first !== next.first || previous.last !== next.last || previous.primary !== next.primary) return next;
+        if (previous.k === next.k || (!settled && Math.abs(next.k / previous.k - 1) < .06)) return previous;
+        return next;
+      });
+    }
+    const behavior = zoom().scaleExtent([minScale, borderless ? 512 : 120]).extent([[0, 0], [width, height]])
       // Longitude is unlimited. Only constrain latitude to Mercator's polar bounds.
       .translateExtent([[-Infinity, cy - period / 2], [Infinity, cy + period / 2]])
       .clickDistance(5)
       .on('zoom', event => {
         select(groupRef.current).attr('transform', event.transform);
-        const next = getWorldCopies(event.transform, projection, width);
-        setView(previous => previous.k === next.k && previous.first === next.first && previous.last === next.last && previous.primary === next.primary ? previous : next);
-      });
+        select(markersRef.current).attr('transform', event.transform);
+        tileSync.current?.(event.transform);
+        syncView(event.transform, false);
+      })
+      .on('end.view', event => syncView(event.transform, true));
     zoomRef.current = behavior;
-    element.call(behavior).on('dblclick.zoom', null);
-    return () => { element.interrupt(); element.on('.zoom', null); };
-  }, [decorative, width, height, projection, period, region, typed]);
+    return bindMapMotion(element, behavior);
+  }, [decorative, width, height, projection, period, region, typed, borderless]);
 
   const focusId = typed ? target?.id : null;
   useEffect(() => {
@@ -115,7 +146,7 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
     let classes = `country ${inRegion ? 'playable' : 'outside'} ${typed ? 'typing-country' : ''}`;
     if (typed && f.id === target?.id) classes += ' target';
     if (keepCorrect && solved.includes(f.id)) classes += ' correct';
-    if (flash?.id === f.id) classes += flash.correct ? ' correct' : ' wrong';
+    if (flash?.id === f.id) classes += flash.mistaken ? ' mistaken' : flash.correct ? ' correct' : ' wrong';
     if (wrong.includes(f.id)) classes += ' wrong';
     return classes;
   }, [decorative, region, typed, target?.id, keepCorrect, solved, flash, playableIds, wrong]);
@@ -123,8 +154,9 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
   const choose = useCallback((event, f) => {
     if (onPointClick || event.defaultPrevented || disabled || typed || !byId[f.id] || (playableIds && !playableIds.has(f.id)) || !regionIncludes(region, byId[f.id].continente)) return;
     if (keepCorrect && solved.includes(f.id)) return;
+    if (borderless) pulseMap(event, f.id === target.id);
     onCountryClick?.(f.id);
-  }, [disabled, typed, region, onCountryClick, playableIds, onPointClick, keepCorrect, solved]);
+  }, [disabled, typed, region, onCountryClick, playableIds, onPointClick, keepCorrect, solved, borderless, target?.id]);
 
   // Reuse the expensive path elements while zooming. Duplicate only the small
   // interactive wrappers; geography remains SVG-sharp at every zoom level.
@@ -141,8 +173,8 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
     });
   }, [view.primary, view.first, view.last, detail, disabled, typed, region, keepCorrect, solved]);
 
-  return <div ref={boxRef} className={`map-container mercator-map ${decorative ? 'decorative-map' : ''}`}>
-    <svg ref={svgRef} onClick={event => {
+  return <div ref={boxRef} data-borderless={borderless || undefined} className={`map-container mercator-map ${decorative ? 'decorative-map' : ''}`}>
+    <svg ref={svgRef} {...focus.events} onClick={event => {
       if (!onPointClick || disabled || event.defaultPrevented) return;
       const coords = flatClickCoordinate(pointer(event, svgRef.current), zoomTransform(svgRef.current), projection);
       if (coords) {
@@ -154,8 +186,15 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
       <rect width={width} height={height} className="mercator-ocean" />
       <g ref={groupRef}>
         {copies.map(copy => <g key={copy} data-world-copy={copy} transform={`translate(${copy * period},0)`} aria-hidden={!decorative && copy !== view.primary ? true : undefined}>
-          <path d={graticule} className="graticule" vectorEffect="non-scaling-stroke" />
+          {!borderless && <path d={graticule} className="graticule" vectorEffect="non-scaling-stroke" />}
           {countryPaths}
+          {borderless && !tilesReady && <BorderlessDetail projection={projection} path={path} view={view} width={width} height={height} />}
+        </g>)}
+      </g>
+      {borderless && <BorderlessTiles svgRef={svgRef} projection={projection} width={width} height={height} sync={tileSync} onReady={updateTiles} />}
+      <g ref={markersRef}>
+        {copies.map(copy => <g key={copy} transform={`translate(${copy * period},0)`} aria-hidden={!decorative && copy !== view.primary ? true : undefined}>
+          {copy === view.primary && focus.marker}
           {geographicPath && <path d={geographicPath} className={`geographic-feature-overlay is-${geographicFeatureStatus} ${lineFeature ? 'is-line' : ''}`} vectorEffect="non-scaling-stroke" pointerEvents="none" />}
           {geographicPosition && <circle cx={geographicPosition[0]} cy={geographicPosition[1]} r={7 / scale} className="geographic-point-overlay" vectorEffect="non-scaling-stroke" pointerEvents="none" />}
           {!decorative && targets.map(({ feature: f, center }) => center && <circle key={`hit-${f.key}`} data-hit-country={f.id} cx={center[0]} cy={center[1]} r={Math.min(6 / scale, 9)} className={`micro-country ${countryClass(f)}`} vectorEffect="non-scaling-stroke" onClick={event => choose(event, f)} />)}
@@ -168,16 +207,19 @@ export default function WorldMap({ decorative = false, region = 'mundo', target,
           })}
         </g>)}
       </g>
+      {borderless && <MapRipple />}
     </svg>
     {!decorative && <>
       <div className="map-caption"><span className="status-dot" /> MAPA INTERATIVO <span className="map-scale">{scale.toFixed(1)}×</span></div>
       <div className="map-controls">
+        {scale >= 8 && <span className="map-zoom-level">{Math.round(scale)}×</span>}
         <button aria-label="Aumentar zoom" onClick={() => select(svgRef.current).transition().duration(200).call(zoomRef.current.scaleBy, 1.6)}><Icon name="plus" /></button>
         <button aria-label="Diminuir zoom" onClick={() => select(svgRef.current).transition().duration(200).call(zoomRef.current.scaleBy, 1 / 1.6)}><Icon name="minus" /></button>
         <button aria-label="Recentrar região" title="Recentrar região" onClick={() => select(svgRef.current).transition().duration(350).call(zoomRef.current.transform, getRegionTransform(region, projection, width, height, !typed))}><Icon name="crosshair" /></button>
       </div>
       <div className="map-help"><span>ARRASTE SEM LIMITES LATERAIS</span><span>SCROLL PARA ZOOM</span></div>
-      <div className="map-credit">NATURAL EARTH · {detail ? '1:10M' : '1:50M'}</div>
+      {tilesReady ? <div className="tiles-credit"><a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · Natural Earth</div> :
+      <div className="map-credit">NATURAL EARTH · {detail ? '1:10M' : '1:50M'}</div>}
     </>}
   </div>;
 }

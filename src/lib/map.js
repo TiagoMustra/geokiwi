@@ -69,15 +69,15 @@ export function createFlatProjection(width, height, region = 'mundo') {
     .translate([width / 2, padding + north * scale]).precision(0.15);
 }
 
-/** Visible copies plus one buffer on each side. Recompute only when crossing
- * a world boundary, while D3 moves the parent group on every pointer event. */
+/** Mount worlds intersecting the viewport and a small margin on either side. */
 export function getWorldCopies(transform, projection, width) {
   const period = 2 * Math.PI * projection.scale();
   const left = projection.translate()[0] - period / 2;
-  const x0 = transform.invertX(0), x1 = transform.invertX(width);
+  // Allow a little overscan for fast pans without mounting two entire extra worlds.
+  const x0 = transform.invertX(-64), x1 = transform.invertX(width + 64);
   return {
-    first: Math.floor((x0 - left) / period) - 1,
-    last: Math.floor((x1 - left) / period) + 1,
+    first: Math.floor((x0 - left) / period),
+    last: Math.floor((x1 - left) / period),
     primary: Math.round((transform.invertX(width / 2) - projection.translate()[0]) / period),
     k: transform.k,
   };
