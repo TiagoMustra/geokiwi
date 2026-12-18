@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { geoPath, zoom, zoomIdentity } from 'd3';
+import { geoContains, geoPath, zoom, zoomIdentity } from 'd3';
 import { feature } from 'topojson-client';
 import { readFileSync } from 'node:fs';
 import { createFlatProjection, getWorldCopies, microCountryFeatures } from '../src/lib/map.js';
@@ -113,5 +113,9 @@ test('detailed map loading retries failures, caches successful data and preserve
     assert.equal(requests, 2);
     assert.ok(land.some(f => f.id === '383'), 'Kosovo keeps its playable ID');
     assert.equal(new Set(land.map(f => f.key)).size, land.length);
+    const kazakhstan = land.find(f => f.id === '398');
+    assert.ok(geoContains(kazakhstan, [63.384, 45.978]), 'Baikonur belongs to the Kazakhstan polygon');
+    assert.ok(!land.some(f => f.properties?.name === 'Baikonur'), 'no separately stroked circle');
+    assert.equal(kazakhstan.geometry.coordinates.length, 6, 'preserve the mainland and islands');
   } finally { globalThis.fetch = originalFetch; }
 });
