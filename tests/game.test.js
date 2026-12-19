@@ -249,3 +249,18 @@ test('automatic zoom focuses a finite main landmass for every destination includ
   const [[x0], [x1]] = path.bounds(focus);
   assert.ok(x1 - x0 < 100, 'France must zoom to metropolitan France instead of distant overseas landmasses');
 });
+
+test('no borders always remembers hits and has a separate country record', () => {
+  const storage = memoryStorage();
+  let game = createGame({ mode: 13, region: 'mundo', includeTerritories: false, difficulty: 'dificil', pool: [brazil, china] });
+  game = gameReducer(game, { type: 'SET_KEEP_CORRECT', value: false });
+  assert.equal(game.keepCorrect, true);
+  assert.equal(game.difficulty, 'normal');
+  game = gameReducer(game, { type: 'ANSWER', value: game.queue[1].id });
+  assert.equal(game.answers[0].correct, false);
+  game = gameReducer(game, { type: 'NEXT' });
+  game = gameReducer(game, { type: 'ANSWER', value: game.queue[1].id });
+  assert.equal(game.score, 100);
+  saveScore({ '1:mundo:normal:paises': 500 }, gameReducer(game, { type: 'NEXT' }), storage);
+  assert.deepEqual(readScores(storage), { '1:mundo:normal:paises': 500, '13:mundo:normal:paises': 100 });
+});

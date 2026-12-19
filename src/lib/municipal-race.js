@@ -53,4 +53,4 @@ export function raceChannel(send, token, onError, size = RACE_SIZE) {
 
 // Allow an explicit opt-out for environments without the ranked modes migration.
 export const extraRankings = Boolean(demo || import.meta.env?.VITE_EXTRA_RANKINGS !== 'false');
-export const boardAvailable = mode => mode.municipal || extraRankings;
+export const boardAvailable = mode => Boolean(mode && (mode.municipal || extraRankings));

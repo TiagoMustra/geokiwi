@@ -1,8 +1,9 @@
 import { getGameStorage } from '../auth/game-storage.js';
 import { capitalName } from '../i18n/locale.js';
 import { validRegion } from './regions.js';
-/** Rules shared by all four game modes. No UI or network dependencies. */
+/** Rules shared by country and capital games. No UI or network dependencies. */
 export const POINTS = 100;
+export const validModeKey = mode => /^(?:[1-4]|13)$/.test(mode);
 
 export function normalizeAnswer(value = '') {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -28,7 +29,7 @@ export function makeQueue(pool, mode, random = Math.random) {
 }
 
 export function createGame({ mode, region, difficulty, keepCorrect, pool, random, includeTerritories, practice = false }) {
-  const remember = keepCorrect ?? difficulty !== 'dificil';
+  const remember = mode === 13 || (keepCorrect ?? difficulty !== 'dificil');
   return { id: globalThis.crypto?.randomUUID?.() || `run-${Date.now()}-${Math.random().toString(36).slice(2)}`, startedAt: Date.now(), mode, region, ...(practice ? { practice: true } : {}), ...(typeof includeTerritories === 'boolean' ? { includeTerritories } : {}), keepCorrect: remember, usedMapHints: remember, difficulty: remember ? 'normal' : 'dificil', queue: makeQueue(pool, mode, random), index: 0, answers: [], score: 0, streak: 0, bestStreak: 0, finished: false };
 }
 
@@ -47,7 +48,7 @@ export function gameReducer(state, action) {
     return {...state,queue:action.queue,keepCorrect:false,usedMapHints:false,difficulty:'dificil'};
   }
   if (action.type === 'SET_KEEP_CORRECT') {
-    if (state.finished) return state;
+    if (state.finished || state.mode === 13) return state;
     // Enabling visual help once keeps this attempt in the assisted category.
     const usedMapHints = state.usedMapHints || action.value;
     return { ...state, keepCorrect: Boolean(action.value), usedMapHints, difficulty: usedMapHints ? 'normal' : 'dificil' };
@@ -57,7 +58,7 @@ export function gameReducer(state, action) {
     const skipped = action.type === 'SKIP';
     if (skipped && state.mode !== 2 && state.mode !== 4) return state;
     const value = skipped ? '' : action.value;
-    const correct = !skipped && (state.mode === 1 || state.mode === 3
+    const correct = !skipped && ([1, 3, 13].includes(state.mode)
       ? value === state.queue[state.index].id
       : matchesAnswer(state.queue[state.index], state.mode, value));
     const streak = correct ? state.streak + 1 : 0;
@@ -75,7 +76,7 @@ export function scoreKey(mode, region, difficulty, includeTerritories) {
   return `${mode}:${region}:${difficulty}${typeof includeTerritories === 'boolean' ? includeTerritories ? ':territorios' : ':paises' : ''}`;
 }
 
-function validScoreKey(key) { const [mode, region, difficulty, scope, ...extra] = key.split(':'); return /^[1-4]$/.test(mode) && validRegion(region) && ['normal','dificil'].includes(difficulty) && !extra.length && (scope === undefined || ['paises','territorios'].includes(scope)); }
+function validScoreKey(key) { const [mode, region, difficulty, scope, ...extra] = key.split(':'); return validModeKey(mode) && validRegion(region) && ['normal','dificil'].includes(difficulty) && !extra.length && (scope === undefined || ['paises','territorios'].includes(scope)); }
 
 // Full-region runs have separate records from the legacy 15-question format.
 const STORAGE_KEY = 'geoquest.highscores.v2';

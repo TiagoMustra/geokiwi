@@ -1,5 +1,8 @@
 /** English UI catalog. Portuguese is the source language; game IDs stay language-independent. */
 export const english = {
+  'Sem fronteiras': 'No borders',
+  'Encontra o país sem fronteiras. Os acertos ficam a verde e os países que falhares ficam a vermelho.': 'Find the country without borders. Correct answers stay green and missed countries turn red.',
+  'ENCONTRA SEM FRONTEIRAS': 'FIND WITHOUT BORDERS',
   'Inglaterra': 'England',
   'Localiza o estádio:': 'Stadium Pinpoint:',
   'Localiza o estádio · Fontes dos dados ↗': 'Stadium Pinpoint · Data sources ↗',

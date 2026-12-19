@@ -194,3 +194,79 @@
   .brand > span { font-size: 11px; }
 }
 @media (max-width: 370px) { .site-header nav button:last-child { display: none; } }
+
+/* Cover anti-aliased seams between adjacent polygons without exposing borders on hover. */
+.map-container[data-borderless] { --map-wrong: #bc5045; }
+.map-container[data-borderless] .country {
+  --land: var(--map-outside);
+  fill: var(--land) !important;
+  stroke: var(--land) !important;
+  stroke-width: 1.5 !important;
+  cursor: crosshair;
+  transition: fill 520ms ease-in-out, stroke 520ms ease-in-out;
+}
+.map-container[data-borderless] .country.correct { --land: var(--map-correct); }
+.map-container[data-borderless] .country.wrong { --land: var(--map-wrong); }
+.map-container[data-borderless] .country.mistaken {
+  --land: #707e80;
+  transition: fill 320ms ease-in-out, stroke 320ms ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-container[data-borderless] .country { transition: none; }
+}
+.map-container[data-borderless] .micro-country {
+  stroke: var(--map-outside-border) !important;
+  stroke-width: 1 !important;
+}
+.map-container[data-borderless] .micro-country:not(.correct, .wrong, .mistaken) { fill: transparent !important; }
+.map-container[data-borderless] .country:focus-visible { outline: none; }
+.map-ripple > * { transform-origin: 0 0; }
+
+/* Physical clues are visual only. Country polygons still receive every guess. */
+.borderless-detail { fill: none; pointer-events: none; stroke-linejoin: round; }
+.borderless-detail .lakes { fill: #203b49; opacity: .68; }
+.borderless-detail .rivers { stroke: #193648; stroke-width: 1; opacity: .56; }
+.borderless-detail .detail-level-2 .rivers { stroke-width: .75; opacity: .43; }
+.borderless-detail .roads { stroke: #c2c3b4; stroke-width: .75; opacity: .24; }
+.borderless-detail .detail-level-4 .roads { stroke-width: .6; opacity: .19; }
+.map-controls .map-zoom-level {
+  position: absolute;
+  top: 100%;
+  margin-top: 5px;
+  width: 100%;
+  font: 11px/1.6 var(--mono);
+  text-align: center;
+  color: var(--progress-ink);
+  background: var(--progress-panel);
+  pointer-events: none;
+}
+
+.borderless-tiles {
+  position: relative;
+  overflow: hidden;
+  transform-origin: top left;
+  visibility: hidden;
+}
+.borderless-tiles, .borderless-tiles * { pointer-events: none; }
+.borderless-tiles canvas { position: absolute; inset: 0; }
+.tiles-credit {
+  position: absolute;
+  bottom: 3px;
+  left: 5px;
+  padding: 2px 5px;
+  background: #071421da;
+  font: 10px/1.3 Space, sans-serif;
+  color: #d3dedf;
+}
+.tiles-credit a { color: inherit; }
+@media (max-width: 800px) {
+  .tiles-credit { font-size: 9px; }
+}
+@media (max-width: 680px) {
+  .world-map-play .tiles-credit {
+    top: calc(var(--play-top) + 77px);
+    left: var(--play-side-inset);
+    bottom: auto;
+    max-width: calc(100% - 85px);
+  }
+}

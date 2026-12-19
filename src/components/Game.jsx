@@ -37,6 +37,7 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
   const answerLock = useRef(false);
   const initialScores = useRef(highScores);
   const mode = MODES.find(mode => mode.id === game.mode);
+  const capitalMode = mode.id === 3 || mode.id === 4;
   const en=useLocale().locale==='en';
   const [leaving,setLeaving]=useState(false);
   const canSave = !config.preserveSave;
@@ -80,9 +81,11 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
   }, [game.index, game.finished, mode.input, locked]);
   useEffect(() => {
     if (!result) return;
-    setFlash({ id: mode.input ? target.id : result.value, correct: result.correct });
+    const mistaken = mode.borderless && !result.correct;
+    setFlash({ id: mode.input ? target.id : result.value, correct: result.correct, mistaken });
+    const timer = mistaken ? setTimeout(() => setFlash(null), 360) : null;
     sound(result.correct);
-    return () => setFlash(null);
+    return () => { clearTimeout(timer); setFlash(null); };
   }, [result]);
 
   useEffect(() => {
@@ -110,14 +113,14 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
   if (game.finished) {
     const isNewRecord = !game.practice && game.score > (initialScores.current[scoreKey(game.mode, game.region, game.difficulty, game.legacyQueue ? undefined : game.includeTerritories)] || 0);
     return <ResultsScreen summary={ranked ? <RaceSummary race={race} typed={mode.input} hits={correctAnswers.length} streak={game.bestStreak}/> : null}
-      answers={game.answers} title={mode.title} context={ranked ? (demo?'DEMO · ':'')+(en?'Competitive':'Competitivo') : region.name} score={game.score} correct={correctAnswers.length} total={game.queue.length} mistakes={mistakes.length} newRecord={!ranked && isNewRecord} onRetry={() => onRetry(mistakes)} onReplay={onReplay} onExit={onExit} map={<MapComponent region={game.region} queue={game.queue} solved={correctAnswers.map(a => a.country.id)} wrong={mistakes.map(c => c.id)} disabled />}>
+      answers={game.answers} title={mode.title} context={ranked ? (demo?'DEMO · ':'')+(en?'Competitive':'Competitivo') : region.name} score={game.score} correct={correctAnswers.length} total={game.queue.length} mistakes={mistakes.length} newRecord={!ranked && isNewRecord} onRetry={() => onRetry(mistakes)} onReplay={onReplay} onExit={onExit} map={<MapComponent borderless={mode.borderless} region={game.region} queue={game.queue} solved={correctAnswers.map(a => a.country.id)} wrong={mistakes.map(c => c.id)} disabled />}>
       <details className="answer-review"><summary>REVISAR AS {game.queue.length} RESPOSTAS <span>+</span></summary><div>{game.answers.map((answer, i) => <div className="review-row" key={answer.country.id}><span>{String(i + 1).padStart(2, '0')}</span><Icon name={answer.correct ? 'check' : 'close'} className={answer.correct ? '' : 'review-error'} size={16} /><span>{answer.country.nome_pt}</span><strong>{answer.country.capital}</strong></div>)}</div></details>
     </ResultsScreen>;
   }
 
   const mapViewControl = <MapViewControl compact value={mapView} onChange={onMapViewChange} />;
   const answerOptions = <>
-    {!ranked && <KeepCorrectControl compact checked={game.keepCorrect} onChange={changeKeepCorrect} />}
+    {!ranked && !mode.borderless && <KeepCorrectControl compact checked={game.keepCorrect} onChange={changeKeepCorrect} />}
     {mode.input && <SuggestionsControl checked={suggestionsEnabled} onChange={onSuggestionsChange} />}
   </>;
 
@@ -125,7 +128,7 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
     data-typed={mode.input || undefined} data-feedback={Boolean(result) || undefined}>
     <RaceOverlay canSave={canSave} race={race} leaving={leaving} setLeaving={setLeaving} onExit={onExit} onRaceRestart={onReplay}/>
     {result && <PointsBurst points={result.correct ? POINTS : 0} placement={result.correct ? 'upper' : undefined} />}
-    <div className="game-map-area"><MapComponent queue={game.queue} region={game.region} target={target} typed={!locked && mode.input} showCapitalPin={mode.id === 4} keepCorrect={game.keepCorrect} solved={correctAnswers.map(answer => answer.country.id)} flash={flash} onCountryClick={answer} disabled={locked || leaving || Boolean(result) || paused || showSettings || showRestart} reveal={result ? { country: target, correct: result.correct, showCapital: game.mode >= 3 } : null} />
+    <div className="game-map-area"><MapComponent queue={game.queue} region={game.region} target={target} typed={!locked && mode.input} showCapitalPin={mode.id === 4} keepCorrect={game.keepCorrect} solved={correctAnswers.map(answer => answer.country.id)} borderless={mode.borderless} wrong={mode.borderless ? mistakes.map(c => c.id) : []} flash={flash} onCountryClick={answer} disabled={locked || leaving || Boolean(result) || paused || showSettings || showRestart} reveal={result ? { country: target, correct: result.correct, showCapital: capitalMode } : null} />
     </div>
     {!locked && <>
     <div className={ranked?"play-score-panel race-panel":"play-score-panel"}>
@@ -135,8 +138,8 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
       {ranked && <RaceClock start={race.start} frozen={race.frozen}/>}
     </div>
     <section key={`${game.id}:${game.index}`} className={`play-question ${mode.input ? 'has-input' : ''}`} aria-label="Pergunta atual">
-      <span className="play-instruction">{mode.id === 1 ? 'ENCONTRA ESTE PAÍS' : mode.id === 2 ? 'NOME DO PAÍS' : mode.id === 3 ? 'ENCONTRA O PAÍS DESTA CAPITAL' : 'CAPITAL DE'}</span>
-      {mode.id === 1 || mode.id === 4 ? <h1><img src={flagSvgs[target.iso2] ? `data:image/svg+xml,${encodeURIComponent(flagSvgs[target.iso2])}` : target.bandeira_url} alt={`Bandeira de ${target.nome_pt}`} />{target.nome_pt}</h1> : mode.id === 3 ? <h1><Icon name="city" size={24} />{target.capital}</h1> : <h1 className="sr-only">Que país é este?</h1>}
+      <span className="play-instruction">{mode.borderless ? 'ENCONTRA SEM FRONTEIRAS' : mode.id === 1 ? 'ENCONTRA ESTE PAÍS' : mode.id === 2 ? 'NOME DO PAÍS' : mode.id === 3 ? 'ENCONTRA O PAÍS DESTA CAPITAL' : 'CAPITAL DE'}</span>
+      {mode.borderless || mode.id === 1 || mode.id === 4 ? <h1><img src={flagSvgs[target.iso2] ? `data:image/svg+xml,${encodeURIComponent(flagSvgs[target.iso2])}` : target.bandeira_url} alt={`Bandeira de ${target.nome_pt}`} />{target.nome_pt}</h1> : mode.id === 3 ? <h1><Icon name="city" size={24} />{target.capital}</h1> : <h1 className="sr-only">Que país é este?</h1>}
       {sharedCapital && <span className="play-capital-context">{REGIONS.find(r => r.id === target.continente)?.name}</span>}
       {mode.input && <div className="play-input-row"><form onSubmit={event => { event.preventDefault(); answer(input); }}><label className="sr-only" htmlFor="answer-input">{mode.id === 2 ? 'Nome do país' : 'Nome da capital'}</label><AnswerInput value={input} onChange={setInput} onSelect={answer} inputRef={inputRef} pool={game.queue} mode={game.mode} enabled={suggestionsEnabled} disabled={Boolean(result)} /><button aria-label="Confirmar resposta" disabled={Boolean(result) || !input.trim()} type="submit"><Icon name="enter" size={19} /></button></form><button className="play-skip" type="button" onClick={skip} disabled={Boolean(result)} title="Saltar e revelar a resposta" aria-label="Saltar pergunta e revelar a resposta">SALTAR</button></div>}
     </section>
@@ -151,7 +154,7 @@ export default function Game({ config, onExit, onFinish, onReplay, onRetry = noo
       <div className="play-scope" title={game.legacyQueue ? 'Partida antiga: inclui territórios. Para jogar apenas com países, inicia uma nova partida no menu.' : 'A lista de destinos é escolhida antes de começar a partida.'}>{game.legacyQueue ? 'PARTIDA ANTIGA · COM TERRITÓRIOS' : game.includeTerritories ? 'COM TERRITÓRIOS' : 'SÓ PAÍSES'}</div>
     </div>
     {!result && game.index === 0 && <p className="play-first-tip">{mode.id === 4 ? 'O pin marca a capital.' : mode.input ? 'Observa o território em destaque.' : 'Clica no mapa para responder.'}</p>}
-    {result && <div className={`play-feedback ${result.correct ? 'is-correct' : 'is-wrong'}`} role="status"><Icon name={result.correct ? 'check' : 'close'} size={22} /><div><EarnedPoints points={result.correct?POINTS:0}>{result.skipped?' · SALTADA':''}</EarnedPoints><p>{game.mode >= 3 ? `${target.capital} · ${target.nome_pt}` : target.nome_pt}{!result.correct && !mode.input && byId[result.value] ? ` — escolheste ${byId[result.value].nome_pt}` : ''}</p></div>{!ranked && <button aria-pressed={reading} aria-label={reading ? 'Continuar o jogo' : 'Pausar para ler a resposta'} onClick={() => setReading(value => !value)}><Icon name={reading ? 'play' : 'pause'} size={17} /><span>{reading ? 'CONTINUAR' : 'PAUSAR'}</span></button>}<div className="play-countdown" aria-label={reading ? 'Em pausa' : 'Próxima pergunta automática'}>{!reading && !paused && !showSettings && !hidden && <i key={`${game.index}-${reading}`} style={{ animationDuration: `${ranked?FEEDBACK_MS:feedbackDuration(result)}ms` }} />}</div><span className="sr-only">{reading ? 'EM PAUSA' : 'A PRÓXIMA PERGUNTA VEM JÁ'}</span></div>}
+    {result && <div className={`play-feedback ${result.correct ? 'is-correct' : 'is-wrong'}`} role="status"><Icon name={result.correct ? 'check' : 'close'} size={22} /><div><EarnedPoints points={result.correct?POINTS:0}>{result.skipped?' · SALTADA':''}</EarnedPoints><p>{capitalMode ? `${target.capital} · ${target.nome_pt}` : target.nome_pt}{!result.correct && !mode.input && byId[result.value] ? ` — escolheste ${byId[result.value].nome_pt}` : ''}</p></div>{!ranked && <button aria-pressed={reading} aria-label={reading ? 'Continuar o jogo' : 'Pausar para ler a resposta'} onClick={() => setReading(value => !value)}><Icon name={reading ? 'play' : 'pause'} size={17} /><span>{reading ? 'CONTINUAR' : 'PAUSAR'}</span></button>}<div className="play-countdown" aria-label={reading ? 'Em pausa' : 'Próxima pergunta automática'}>{!reading && !paused && !showSettings && !hidden && <i key={`${game.index}-${reading}`} style={{ animationDuration: `${ranked?FEEDBACK_MS:feedbackDuration(result)}ms` }} />}</div><span className="sr-only">{reading ? 'EM PAUSA' : 'A PRÓXIMA PERGUNTA VEM JÁ'}</span></div>}
     </>}
     {showSettings && <Modal title="Opções de jogo" onClose={() => setShowSettings(false)}><div className="play-settings-content"><p>Jogo {mode.id} · {mode.title} · {region.name}</p>
       <div className="mobile-play-options">

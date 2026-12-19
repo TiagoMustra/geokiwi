@@ -7,7 +7,7 @@ import { readCosmetics } from '../lib/profile-cosmetics.js';
 
 export { demo };
 export function useMunicipalRace(enabled, mode, ready, applyQueue) {
-  const {typed,municipal,size}=rankedMode(mode);
+  const {typed,municipal,size}=rankedMode(mode) ?? {};
   const {client,user}=useAccount();
   const owner=user?.id;
   const initialOwner=useRef(owner);

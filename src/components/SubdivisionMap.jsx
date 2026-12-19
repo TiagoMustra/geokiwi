@@ -1,3 +1,4 @@
+import { bindMapMotion } from '../lib/map-motion.js';
 import { useEffect, useMemo, useRef } from 'react';
 import { geoAlbersUsa, geoMercator, geoPath, select, zoom, zoomIdentity } from 'd3';
 import { largestMunicipalityPolygons } from '../lib/extra-game.js';
@@ -51,8 +52,8 @@ export default function SubdivisionMap({ kind, features, districts = null, onCho
   }, [kind, features, districts, islandSelection, reviewProjection]);
   useEffect(() => {
     const behavior = zoom().scaleExtent([1, 20]).extent([[0, 0], [mapWidth, mapHeight]]).clickDistance(5).on('zoom', e => { select(groupRef.current).attr('transform', e.transform); });
-    zoomRef.current = behavior; const svg=select(svgRef.current); svg.call(behavior).on('dblclick.zoom',null);
-    return () => { svg.interrupt(); svg.on('.zoom', null); };
+    zoomRef.current = behavior;
+    return bindMapMotion(select(svgRef.current), behavior);
   }, []);
   const focus = useMemo(() => {
     if (!targetId) return zoomIdentity;

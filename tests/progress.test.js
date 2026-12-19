@@ -11,11 +11,11 @@ const make = (mode = 1, region = 'europa') => createGame({ mode, region, difficu
 const storage = () => { const data = new Map(); return { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) }; };
 function respond(game, correct = true) {
   const target = game.queue[game.index];
-  return gameReducer(game, { type: correct ? 'ANSWER' : game.mode === 2 || game.mode === 4 ? 'SKIP' : 'ANSWER', value: correct ? [1, 3].includes(game.mode) ? target.id : game.mode === 2 ? target.nome_pt : target.capital : 'wrong' });
+  return gameReducer(game, { type: correct ? 'ANSWER' : game.mode === 2 || game.mode === 4 ? 'SKIP' : 'ANSWER', value: correct ? [1, 3, 13].includes(game.mode) ? target.id : game.mode === 2 ? target.nome_pt : target.capital : 'wrong' });
 }
 
 test('each mode resumes the same full shuffled queue, feedback, score and green preference', () => {
-  for (const mode of [1, 2, 3, 4]) {
+  for (const mode of [1, 2, 3, 4, 13]) {
     let game = respond(make(mode));
     game = gameReducer(game, { type: 'NEXT' });
     game = respond(game, false);

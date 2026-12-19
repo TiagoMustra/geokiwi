@@ -47,7 +47,18 @@
   color: #b6c8c8;
 }
 .page-heading .page-back { left: 0; }
-.page-heading .page-back:hover { color: #fff; }
+.player-profile :is(.page-back, .profile-settings, .profile-tabs button, .cosmetic-choice) {
+  transition: var(--night-edge-transition);
+}
+.player-profile :is(.page-back, .profile-settings):is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--night-input-light), 0 0 12px #9bddce29;
+  color: #fff;
+}
+.player-profile .profile-tabs button:not([aria-selected="true"]):is(:hover, :focus-visible) {
+  border-color: var(--night-input-light);
+  box-shadow: 0 5px 8px -6px var(--night-input-light);
+  color: #fff;
+}
 .page-heading .profile-settings { right: 0; color: var(--night-input-light); font: 600 15px Space,sans-serif; }
 .profile-panel {
   border: 1px solid #bed4ce42;
@@ -97,12 +108,6 @@
   border-color: var(--night-input-light);
   box-shadow: 0 0 8px #9bddce29;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .player-profile :is(.profile-settings, .profile-tabs button, .cosmetic-choice) {
-    transition: var(--night-edge-transition);
-  }
-}
-.player-profile :is(.profile-settings,.profile-tabs button):hover { color: #fff; }
 .profile-tab-panel { min-width: 0; }
 .profile-tab-panel:focus-visible {
   outline: 1px solid #879387;
