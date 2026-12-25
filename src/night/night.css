@@ -1040,12 +1040,7 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   border-color: #aa6462;
 }
 .modal .modal-actions button:enabled:is(:hover, :focus-visible) { border-color: currentColor; filter: brightness(1.13); }
-@media (min-width: 681px) {
-  .retro-app .category-games-grid[data-category="regionais"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 680px) {
-  .retro-app .category-games-grid[data-category="regionais"] { gap: 8px; }
-  .retro-app .category-games-grid[data-category="regionais"] > article:nth-child(odd):not(:first-child) { margin-top: 16px; }
   .retro-app .category-games-grid > .simple-game-card { padding: 14px; }
   .retro-app .game-card-heading { margin-bottom: 12px; }
   .retro-app .simple-game-card .card-score { margin-top: 12px; padding: 10px 0; }
