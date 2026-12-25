@@ -33,3 +33,150 @@
 .card-actions .start-button { grid-row:2 }
 .card-actions.race-actions { grid-template-rows:auto minmax(44px,auto) }
 .card-actions.race-actions .start-button { grid-row:1 }
+
+.retro-app .category-games-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+@media(max-width:980px){.retro-app .category-games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.retro-app .category-games-grid{grid-template-columns:1fr}}
+
+.arcade-card {
+  pointer-events:auto;
+  container-type:inline-size;
+  position:relative;
+  isolation:isolate;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  background:var(--night-card);
+  color:#fff8ee;
+  border:2px solid #304451;
+  box-shadow:0 4px #040711;
+  transition:none;
+  padding:0 5% 16px;
+  font:500 14px/1.35 Space,sans-serif;
+}
+.arcade-card:is(:hover,:has(:focus-visible)) {
+  border-color:#ffce74;
+  box-shadow:0 0 20px #ffbe472e,0 4px #040711;
+}
+.arcade-card::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(#04031217 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 0 0 2px #09061966;
+}
+.arcade-art { position:relative; margin:0 -5.63%; overflow:hidden; min-height:152px }
+.arcade-art canvas { display:block;width:100%;height:auto;image-rendering:pixelated;mask-image:linear-gradient(black 68%,transparent 99%) }
+.arcade-card h3 {
+  position:relative;
+  margin:-4% 0 0;
+  font:normal clamp(10px,4cqw,14px)/1.5 Pixel,monospace;
+  color:#fff8ee;
+  text-shadow:0 0 13px #ffe2af88;
+}
+.arcade-card button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:42px; padding:0; border:0; background:none; color:inherit;
+  font:600 14px Space,sans-serif; cursor:pointer;
+}
+.arcade-card button:focus-visible {outline:2px solid #fff;outline-offset:1px}
+.arcade-card button:hover,.arcade-card .arcade-rank[aria-expanded=true]{color:#ffda8b}
+.arcade-card .race-switch { justify-content:space-between;margin:0;padding:0 0 8px }
+.arcade-card .start-button {
+  --key:#b4eee6; --edge:#668c90; --base:#305059;
+  margin:auto 0 0; width:100%; min-height:44px; gap:12px; font-size:15px;
+  color:var(--key); background:#152733; border:1px solid var(--edge);
+  box-shadow:inset 0 0 0 3px #090b17,0 3px var(--base);
+}
+.arcade-card .start-button[data-competitive=true]{--key:#ffce74;--edge:#956a39;--base:#674529;background:#302127}
+.arcade-card .start-button:enabled:is(:hover,:focus-visible){color:var(--key);border-color:currentColor;filter:brightness(1.15)}
+.arcade-card .start-button:enabled:active{transform:translateY(3px);box-shadow:inset 0 0 0 3px #090b17}
+.arcade-card .start-button:disabled{opacity:.5;cursor:default}
+.arcade-scope,.arcade-progress,.arcade-levels {display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:42px;color:#d8d1e1;font-size:13px}
+.arcade-scope button{font-size:13px}
+.arcade-scope a {color:inherit;text-decoration:underline}
+.arcade-progress {min-height:44px;border-top:1px dashed #fff3;color:#c5bdd4}
+.arcade-progress b{color:#fff8ee;margin-left:5px}
+.arcade-progress button{font:600 12px Space,sans-serif;text-decoration:underline;text-underline-offset:3px;width:auto;margin:0}
+.arcade-card>span {min-height:42px;color:#c5bdd4}
+.arcade-levels {margin-bottom:5px}
+.arcade-levels button {flex:1;font-size:13px}
+.arcade-levels button:last-child{flex:0 0 36px}
+.arcade-levels button[aria-pressed=true]{color:#ffce74;border-bottom:2px solid}
+@container(max-width:270px){
+  .arcade-progress,.arcade-scope,.arcade-progress button,.arcade-scope button{font-size:11px}
+}
+
+/* Keep the board mounted so closing reverses even an unfinished entrance. */
+.art-ranking {
+  position:absolute; inset:0 0 9%; display:grid; grid-template-rows:repeat(5,1fr);
+  padding:1.6% 5% 2%; overflow:hidden;
+  font-size:clamp(12px,4.4cqw,15px);font-weight:600;font-variant-numeric:tabular-nums;
+  background:linear-gradient(#130f20ec,var(--night-card));
+  opacity:0;transform:translateY(101%);
+  transition:transform .25s cubic-bezier(.42,0,.8,.55),opacity .18s .07s;
+}
+.art-ranking[aria-hidden=false] {
+  opacity:1;transform:translateY(0);
+  transition:transform .32s cubic-bezier(.2,.8,.25,1),opacity .16s;
+}
+.art-caption,.art-place {display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px}
+.art-caption {display:flex;justify-content:space-between;font-size:clamp(10px,3.8cqw,12px);text-transform:uppercase;letter-spacing:1px;color:#cabed4;border-bottom:1px solid #fff3}
+.art-caption span:first-child,.art-place[data-place="1"] b {color:#ffce74}
+.art-place[data-place="2"] b {color:#c4e3ff}
+.art-place[data-place="3"] b {color:#ff9974}
+.art-place span:first-of-type {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.art-place small {color:#c3b9cf;font-size:.85em}
+.art-place[data-me=true] {color:#bdea8a}
+.art-place[data-me=true]:nth-child(5) {border-top:1px dashed #fff3}
+.art-ranking p {grid-row:2/6;align-self:center;text-align:center}
+/* Rows may arrive after the panel has finished sliding into view. */
+@media(prefers-reduced-motion:no-preference){
+  .art-place { animation:score-rise .24s cubic-bezier(.2,.8,.25,1) backwards }
+  .art-place:nth-child(3){animation-delay:25ms}
+  .art-place:nth-child(4){animation-delay:50ms}
+  .art-place:nth-child(5){animation-delay:75ms}
+}
+@keyframes score-rise {from{opacity:0;transform:translateY(80%)}}
+@media(prefers-reduced-motion:reduce){
+  .arcade-card,.art-ranking,.art-ranking[aria-hidden=false]{transition:none}
+}
+
+.arcade-card h3:has(svg) {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:26px;
+  font-size:clamp(10px,3.8cqw,13px);
+  --metal:#ecaf65;
+  --light:#fff8d8;
+}
+.arcade-card h3 svg {flex:none}
+.scope-regions {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:4px;
+  margin-bottom:9px;
+}
+.scope-regions button {
+  min-height:30px;
+  font-size:12px;
+  gap:4px;
+  color:#b9ced2;
+  background:#11212d;
+  border:1px solid #304753;
+}
+.scope-regions button:is([aria-pressed=true],:enabled:hover,:focus-visible) {
+  color:#b4eee6;
+  border-color:#84beba;
+  background:#1a363c;
+}
+.scope-regions button:disabled {opacity:.55;cursor:default}
+@media(pointer:coarse){.scope-regions button{min-height:44px}}
+@container(max-width:270px){.scope-regions button{font-size:11px;gap:2px}}

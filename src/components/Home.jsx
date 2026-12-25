@@ -1,17 +1,14 @@
-import {MunicipalOptions} from './MunicipalCompetition.jsx';
 import { resumable } from '../lib/resumable.js';
 import { extraScope, readExtra, readExtraRecord, readCapitalRecord } from '../lib/extra-game.js';
 import { GAME_CATEGORIES, categoryHasGame } from '../lib/categories.js';
-import { toggleRegion, regionIncludes } from '../lib/regions.js';
 import { useState } from 'react';
-import { MODES, REGIONS, getPool } from '../data/index.js';
+import { MODES, getPool } from '../data/index.js';
 import { saveKey } from '../lib/activity.js';
 import { scoreKey } from '../lib/game.js';
 import { Icon, KiwiMark } from './Icon.jsx';
-import GameCardHeading from './GameCardHeading.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
-import GameCardActions from './GameCardActions.jsx';
-import DistrictPicker from './DistrictPicker.jsx';
+import CardScope from './CardScope.jsx';
+import GameCard from './ArcadeCard.jsx';
 import StadiumCard, {hasStadiumSave} from './StadiumCard.jsx';
 import { ChallengeCard, hasChallengeSave } from './ChallengeCards.jsx';
 
@@ -97,18 +94,17 @@ export default function Home({
           const saved = saves[saveKey(mode.id, region, includeTerritories)];
           const legacy = saves[saveKey(mode.id, region)];
           const high = scores[scoreKey(mode.id, region, mode.borderless ? 'normal' : difficulty, includeTerritories)] || 0;
-          return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={mode.id} aria-labelledby={`mode-title-${mode.id}`}>
-            <GameCardHeading mode={mode.id} title={mode.title} titleId={`mode-title-${mode.id}`}/>
-            <MunicipalOptions mode={mode.id} initiallyRanked={competition === mode.id} onLogin={onLogin} onStart={()=>onCompete(mode.id)}>
-            <div className="region-heading">REGIÕES <span aria-live="polite">{getPool(region, includeTerritories).length} {includeTerritories ? 'países e territórios' : 'países'}</span></div>
-            <div className="region-grid" aria-label={`Região do jogo ${mode.id}`}>
-              {REGIONS.filter(r => r.id !== 'mundo').map(r => <button key={r.id} aria-pressed={region !== 'mundo' && regionIncludes(region, r.id)} className={`${region !== 'mundo' && regionIncludes(region, r.id) ? 'selected' : ''} ${saves[saveKey(mode.id, r.id, includeTerritories)] ? 'has-save' : ''}`} title={saves[saveKey(mode.id, r.id, includeTerritories)] ? 'Partida guardada nesta região' : undefined} onClick={() => setRegions(previous => ({ ...previous, [mode.id]: toggleRegion(region, r.id) }))}>{r.name}</button>)}
-              <button className={`world-region ${region === 'mundo' ? 'selected' : ''}`} aria-pressed={region === 'mundo'} onClick={() => setRegions(previous => ({ ...previous, [mode.id]: 'mundo' }))}><Icon name="globe" size={13} />Mundo Todo<span>{getPool('mundo', includeTerritories).length}</span></button>
-            </div>
-            <div className="card-score"><span><Icon name="trophy" size={14} /> RECORDE</span><strong>{String(high).padStart(4, '0')}</strong></div>
-            <GameCardActions saved={saved} legacy={legacy} scopeLabel={saved ? includeTerritories ? 'COM TERRITÓRIOS' : 'SÓ PAÍSES' : legacy ? 'COM TERRITÓRIOS' : undefined} onResume={() => onResume(saved)} onResumeLegacy={() => onResume(legacy)} onStart={() => onStart(mode.id, region)} />
-            </MunicipalOptions>
-          </article>;
+          return <GameCard key={mode.id} mode={mode.id} title={mode.id===3?(en?'Find the capital':'Encontrar a capital'):mode.title} record={high}
+            initiallyRanked={competition===mode.id} onLogin={onLogin} onCompete={()=>onCompete(mode.id)}
+            continents={{
+              region, territories:includeTerritories,
+              hasSave:id=>saves[saveKey(mode.id,id,includeTerritories)]||saves[saveKey(mode.id,id)],
+              onChange:next=>setRegions(previous=>({...previous,[mode.id]:next}))
+            }}
+            saved={saved} legacy={legacy} onResume={()=>onResume(saved)} onResumeLegacy={()=>onResume(legacy)}
+            onStart={()=>onStart(mode.id,region)}>
+            {mode.borderless&&<span>{en?'Find countries without borders.':'Encontra os países sem fronteiras.'}</span>}
+          </GameCard>;
         })}
         {[
         {id:5,kind:'municipios',title:'Concelhos de Portugal'},
@@ -126,37 +122,26 @@ export default function Home({
         const scope = awaitingDistricts ? null : extraScope(item.kind, region, includeTerritories, districts, typed);
         const saved = scope ? resumable(readExtra(item.kind,scope)) : null;
         const high = !scope ? 0 : item.kind === 'capitais' ? readCapitalRecord(scope) : readExtraRecord(item.kind,`${scope}:${difficulty}`);
-        const actions = <>
-        <div className="card-score"><span><Icon name="trophy" size={14}/> RECORDE</span><strong>{String(high).padStart(4,'0')}</strong></div>
-        <GameCardActions saved={saved} disabled={awaitingDistricts} onResume={() => onExtraStart(item.kind, region, true, districts, typed)}
-          onStart={() => onExtraStart(item.kind, region, false, districts, typed)} />
-        </>;
-        return <article className={`game-card simple-game-card accent-${activeCategory.color}`} key={item.id} aria-labelledby={`mode-title-${item.id}`}>
-        <GameCardHeading mode={item.id} title={item.title} titleId={`mode-title-${item.id}`}/>
-        {item.kind === 'municipios' ? <MunicipalOptions initiallyRanked={competition === item.id} mode={item.id} onLogin={onLogin} onStart={()=>onExtraStart(item.kind,region,false,null,typed,true)}>
-        <div className="municipality-picker">
-          <span className="region-heading">ÁREA DE JOGO</span>
-          <div className="municipality-options" role="group" aria-label="Escolher zona">
-            <button type="button" className={districts === null ? 'selected' : ''} aria-pressed={districts === null}
-              onClick={() => setMunicipalityDistricts(null)}>Portugal</button>
-            <button type="button" className={districts !== null ? 'selected' : ''} aria-pressed={districts !== null}
-              onClick={() => setMunicipalityDistricts(current => current ?? [])}>Treinar distritos</button>
-          </div>
-          {districts !== null && <DistrictPicker selected={districts} onChange={setMunicipalityDistricts} />}
-        </div>
-        {actions}
-        </MunicipalOptions> : item.kind === 'estados' ?
-          <MunicipalOptions mode={item.id} initiallyRanked={competition === item.id} onLogin={onLogin} onStart={()=>onExtraStart(item.kind,region,false,null,typed,true)}>
-            {actions}
-          </MunicipalOptions> : <>
-        {item.kind === 'capitais' && <><div className="region-heading">REGIÕES <span aria-live="polite">{getPool(region, includeTerritories).length} {includeTerritories ? 'países e territórios' : 'países'}</span></div><div className="region-grid">{REGIONS.filter(r=>r.id!=='mundo').map(r=><button key={r.id} aria-pressed={region!=='mundo'&&regionIncludes(region,r.id)} className={region!=='mundo'&&regionIncludes(region,r.id)?'selected':''} onClick={()=>setCapitalRegion(toggleRegion(region,r.id))}>{r.name}</button>)}<button className={`world-region ${region==='mundo'?'selected':''}`} aria-pressed={region==='mundo'} onClick={()=>setCapitalRegion('mundo')}><Icon name="globe" size={13}/> Mundo Todo<span>{getPool('mundo',includeTerritories).length}</span></button></div></>}
-        {actions}
-        </>}
-        </article>;
+        const title=item.kind==='municipios'
+          ? (typed?(en?'Type municipalities':'Escrever concelhos'):(en?'Find municipalities':'Encontrar concelhos'))
+          : item.kind==='estados'?(typed?(en?'Type US states':'Escrever estados'):(en?'Find US states':'Encontrar estados')):item.title;
+        return <GameCard key={item.id} mode={item.id} title={title} record={high}
+          initiallyRanked={competition===item.id} onLogin={onLogin}
+          onCompete={()=>onExtraStart(item.kind,region,false,null,typed,true)}
+          scope={item.kind==='municipios'?<CardScope selection={districts} onChange={setMunicipalityDistricts}/>:
+            item.kind==='estados'&&<span>{en?'United States':'Estados Unidos'} · 50</span>}
+          continents={item.kind==='capitais'&&{
+            region, territories:includeTerritories, onChange:setCapitalRegion,
+            hasSave:id=>resumable(readExtra('capitais',extraScope('capitais',id,includeTerritories)))
+          }}
+          saved={saved} disabled={awaitingDistricts} onResume={()=>onExtraStart(item.kind,region,true,districts,typed)}
+          onStart={()=>onExtraStart(item.kind,region,false,districts,typed)}>
+          {item.detail&&<span>{en?'Place the pin near the capital.':item.detail}</span>}
+        </GameCard>;
       })}
-      {categoryHasGame(activeCategory,9)&&<ChallengeCard key="clues" kind="clues" color={activeCategory.color} onStart={onChallengeStart}/>}
-      {categoryHasGame(activeCategory,8)&&<ChallengeCard key="explorer" kind="explorer" color={activeCategory.color} onStart={onChallengeStart}/>}
-      {categoryHasGame(activeCategory,10)&&<StadiumCard color={activeCategory.color} onStart={onChallengeStart}/>}
+      {categoryHasGame(activeCategory,9)&&<ChallengeCard key="clues" kind="clues" onStart={onChallengeStart}/>}
+      {categoryHasGame(activeCategory,8)&&<ChallengeCard key="explorer" kind="explorer" onStart={onChallengeStart}/>}
+      {categoryHasGame(activeCategory,10)&&<StadiumCard onStart={onChallengeStart}/>}
       </div>
         </section>}</div>
       </div>
