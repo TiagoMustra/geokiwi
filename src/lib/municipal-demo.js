@@ -1,5 +1,5 @@
 // Dev-only sample leaderboard. Never connects to an account or writes a score remotely.
-import { rankedMode, rankedModes } from './ranked-modes.js';
+import { rankedMode, rankedModes, familyModes } from './ranked-modes.js';
 import countries from '../data/countries.json' with {type:'json'};
 import { matchesAnswer, makeQueue, normalizeAnswer } from './game.js';
 import municipalities from '../data/municipios-index.json' with { type: 'json' };
@@ -20,8 +20,15 @@ export function demoBests(){
 }
 export function demoBoard(typed,id=typed?11:5) {
   const mode=rankedMode(id);
-  const others = standings(rankedMode(mode.other));
-  return standings(mode).map(row => ({...row, other_result:others.find(r=>r.display_name===row.display_name)}));
+  const related = familyModes(mode).filter(item=>item.id!==id).map(standings);
+  return standings(mode).map(row => {
+    const results=related.map(rows=>rows.find(r=>r.display_name===row.display_name));
+    const other_result=id===13?null:results[0];
+    if (mode.category!=='paises') return {...row,other_result};
+    const country_results=Object.fromEntries([row,...results].map(({mode,position,hits,elapsed_ms})=>
+      [mode,{position,hits,elapsed_ms}]));
+    return {...row,other_result,country_results};
+  });
 }
 export async function demoRace(action,data) {
   if(action==='start'){

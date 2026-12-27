@@ -1,4 +1,4 @@
-import { rankedMode } from '../lib/ranked-modes.js';
+import { actionLabel, familyModes, familyResult } from '../lib/ranked-modes.js';
 import { useState } from 'react';
 import { cosmeticFor } from '../lib/profile-cosmetics.js';
 import { raceTime } from '../lib/municipal-race.js';
@@ -26,8 +26,9 @@ export default function BoardPlayer({ row, onVisit, en, podium=false }) {
 
 export function PublicResults({ row, board, locale, achievements=false }) {
   const en = locale === 'en';
-  const labels = en ? ['Find','Type'] : ['Encontrar','Escrever'];
-  const results = board.typed ? [row.other_result,row] : [row,row.other_result];
+  const modes = familyModes(board);
+  const labels = modes.map(mode=>actionLabel(mode,en));
+  const results = modes.map(mode=>familyResult(row,board,mode));
   return <section className="race-profile">
     <h3>{board.municipal?(en?'Portugal municipalities':'Concelhos de Portugal'):board[locale]}</h3>
     {!achievements && <div className="player-best player-best-labels">
@@ -35,7 +36,7 @@ export function PublicResults({ row, board, locale, achievements=false }) {
       <div>{en?'Correct':'Acertos'}</div><div>{en?'Time':'Tempo'}</div>
     </div>}
     {achievements ? <div className="public-awards">{results.map((result,i)=>{
-      const mode = board.typed===Boolean(i) ? board : rankedMode(board.other);
+      const mode = modes[i];
       const tier = shownTier(result,mode);
       return <div key={i} className="profile-panel">
         <strong>{labels[i]}</strong>
@@ -49,7 +50,7 @@ export function PublicResults({ row, board, locale, achievements=false }) {
         <span>#{result.position}</span>
         <span>{result.hits}/{board.size}</span>
         <time>{raceTime(result.elapsed_ms)}</time>
-      </> : <small>{row.other_result === undefined ? (en?'Unavailable':'Indisponível') :
+      </> : <small>{result === undefined ? (en?'Unavailable':'Indisponível') :
         (en?'No completed run':'Sem partidas concluídas')}</small>}
     </div>)}
   </section>;

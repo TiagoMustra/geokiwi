@@ -200,6 +200,9 @@
 .player-best small { grid-column:2/-1; }
 .player-best span:first-of-type { color:#bcec78; }
 .public-awards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+@media(min-width:480px) {
+  .public-awards:has(> :nth-child(3)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
 .public-awards > div { display:grid; justify-items:center; align-content:start; gap:10px; padding:16px 4px; }
 .public-awards small { color:var(--progress-soft); margin-top:32px; }
 @media(max-width:720px) {
