@@ -245,6 +245,22 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   --card-halo: color-mix(in srgb, var(--card-edge) 18%, transparent);
   transform: none;
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .retro-app .island-home :is(.category-card, .arcade-card) {
+    --card-lift: 3px;
+    transition: var(--night-edge-transition), transform 150ms ease-out, background-color 150ms ease-out;
+  }
+  .retro-app .island-home :is(.category-card, .arcade-card):hover {
+    transform: translateY(calc(-1 * var(--card-lift)));
+  }
+  /* Keep the original bottom edge under the pointer as the card rises. */
+  .retro-app .island-home :is(.category-card, .arcade-card):hover::before {
+    content: "";
+    position: absolute;
+    inset: 100% -2px auto;
+    height: calc(var(--card-lift) + 2px);
+  }
+}
 .retro-app .island-home .category-icon { width: 37px; height: 37px; }
 .retro-app .category-icon svg { width: 32px; height: 32px; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 14%, transparent)); }
 .retro-app .category-copy { flex: 1; align-items: flex-start; }

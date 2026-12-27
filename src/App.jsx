@@ -105,7 +105,7 @@ export default function App() {
   const homeMounted = !playing && (page === 'home' || cameraDestination === 'home');
   const dailyMounted = !playing && (page === 'daily' || showingRanking || cameraDestination === 'daily');
   const siteChrome = !dailyMounted || homeMounted;
-  const homeIntro = useHomeIntro(page === 'home' && !playing && !pan && !modal);
+  const homeIntro = useHomeIntro(page === 'home' && !playing && !pan && !modal && !account.recovery);
   const onCameraRest = useCallback(destination => {
     setPage(destination);
     setCameraDestination(null);
@@ -326,7 +326,7 @@ export default function App() {
   </nav>;
 
   return <BoardNavigation.Provider value={openBoards}>
-    <div className={`app scenic-app retro-app${playing ? ' is-playing' : homeMounted ? ' is-home' : ''}${pan ? ' is-camera-moving' : ''}${showingRanking ? ' is-daily-ranking' : ''}`} inert={Boolean(profileDestination) || undefined} data-profile-return={homeMounted && returningFromProfile.current || undefined} data-profile-transition={sceneDestination || undefined} data-home-intro={homeIntro || undefined}>
+    <div className={`app scenic-app retro-app${playing ? ' is-playing' : homeMounted ? ' is-home' : ''}${pan ? ' is-camera-moving' : ''}${showingRanking ? ' is-daily-ranking' : ''}`} inert={Boolean(homeIntro || profileDestination) || undefined} data-profile-return={homeMounted && returningFromProfile.current || undefined} data-profile-transition={sceneDestination || undefined} data-home-intro={homeIntro || undefined}>
     {siteChrome && <header className="site-header" inert={pan || undefined}><div className="header-inner">
       {!playing && <div className="header-pages" role="navigation">
       <button className="account-trigger profile-trigger" type="button" onClick={page === 'profile' ? home : openProfile}
