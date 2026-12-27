@@ -211,6 +211,8 @@
   --land: #707e80;
   transition: fill 320ms ease-in-out, stroke 320ms ease-in-out;
 }
+/* A fading silhouette would reveal borders during the next competitive question. */
+.world-map-play[data-competitive] .map-container[data-borderless] .country { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .map-container[data-borderless] .country { transition: none; }
 }

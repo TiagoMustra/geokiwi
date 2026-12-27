@@ -1,5 +1,5 @@
 import Modal from './Modal.jsx';
-import {rankedMode,rankedModes,boardLabel} from '../lib/ranked-modes.js';
+import {rankedMode,rankedGroups,familyModes,boardLabel,actionLabel} from '../lib/ranked-modes.js';
 import { useBoard } from './useBoard.js';
 import { shownTier, unlockedTier } from '../lib/municipal-badges.js';
 import MunicipalEmblem from './MunicipalEmblem.jsx';
@@ -90,10 +90,10 @@ export function MunicipalOptions({mode,onLogin,onStart,children,initiallyRanked=
   </>;
 }
 function PersonalBest({mode,data}){
-  const {typed,municipal,size}=mode;
+  const {municipal,size}=mode;
   const {locale}=useLocale(),en=locale==='en';
   const me=data&&data.find(r=>r.is_you && (municipal||r.mode===mode.id));
-  return <BoardButton mode={mode.id}><span>{typed?(en?'Type':'Escrever'):(en?'Find':'Encontrar')}</span>
+  return <BoardButton mode={mode.id}><span>{actionLabel(mode,en)}</span>
     {me && <MunicipalEmblem mode={mode} tier={shownTier(me,mode)} size={28}/>}<small>{me?'#'+me.position+' · '+me.hits+'/'+size+' · '+raceTime(me.elapsed_ms):data===null?'…':data===false?(en?'Unavailable':'Indisponível'):(en?'No time yet':'Sem tempo')}</small></BoardButton>;
 }
 export function RaceProfile(){
@@ -108,11 +108,11 @@ function PersonalRecords({locale}){
   return <section className="race-profile">
     <div className="race-best-heading"><h3>{locale==='en'?'Personal bests':'Recordes pessoais'}</h3>
       {extraRankings ? <select aria-label={locale==='en'?'Competitive game':'Jogo competitivo'} value={family} onChange={e=>setFamily(Number(e.target.value))}>
-        {rankedModes.filter(m=>!m.typed).map(m=><option key={m.id} value={m.id}>{m[locale]}</option>)}
+        {rankedGroups.map(m=><option key={m.id} value={m.id}>{m[locale]}</option>)}
       </select> : <span>{mode[locale]}</span>}
     </div>
-    <PersonalBest mode={mode} data={mode.municipal?find.data:others.data}/>
-    <PersonalBest mode={rankedMode(mode.other)} data={mode.municipal?type.data:others.data}/>
+    {familyModes(mode).map(item=><PersonalBest key={item.id} mode={item}
+      data={item.municipal?(item.typed?type.data:find.data):others.data}/>)}
   </section>;
 }
 export function RaceClock({start,frozen}){

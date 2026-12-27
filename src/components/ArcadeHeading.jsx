@@ -11,7 +11,7 @@ import {rankedMode} from '../lib/ranked-modes.js';
 function ModeIndicator({mode}) {
   if(mode===6)return <Icon name="pin" size={21}/>;
   const config=rankedMode(mode);
-  if(!config && mode!==13)return null;
+  if(!config)return null;
   return <svg aria-hidden="true" width="22" height="22" shapeRendering="crispEdges"
     viewBox={config?.typed?'21 11 20 20':'20 11 20 20'}>
     {config?.typed?<Quill/>:<Cursor/>}

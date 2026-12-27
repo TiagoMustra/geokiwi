@@ -79,7 +79,10 @@ export default function GameCard({mode,title,scope,continents,record,children,
       <Icon name={!ranked&&run?'play':'arrow'} size={15}/>
     </button>
     {rules&&<Modal title={en?'Competition rules':'Regras da competição'} onClose={()=>explain(false)}>
-      <p>{en?'Leaving or switching tabs ends your ranked attempt. Correct answers are not marked in green.':'Sair ou trocar de separador invalida a classificação. Os acertos não ficam a verde.'}</p>
+      {mode===13 ? <p>{en
+        ? 'Find all 197 countries without borders. Answers leave no marks on the map. Leaving or switching tabs ends your ranked attempt.'
+        : 'Encontra os 197 países sem fronteiras. As respostas não deixam marcas no mapa. Sair ou trocar de separador invalida a classificação.'}</p>
+        : <p>{en?'Leaving or switching tabs ends your ranked attempt. Correct answers are not marked in green.':'Sair ou trocar de separador invalida a classificação. Os acertos não ficam a verde.'}</p>}
       <p>{en?'Your name, photo, kiwi and results will be public.':'O teu nome, foto, kiwi e resultados ficam públicos.'}</p>
     </Modal>}
   </article>;

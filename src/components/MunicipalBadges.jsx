@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLocale } from '../i18n/LocaleContext.jsx';
 import { useAccount } from '../auth/AccountProvider.jsx';
 import { boardAvailable, extraRankings, demo, raceTime } from '../lib/municipal-race.js';
-import { rankedMode, rankedModes } from '../lib/ranked-modes.js';
+import { rankedGroups, familyModes, actionLabel } from '../lib/ranked-modes.js';
 import { badgeGoal, shownTier, unlockedTier, preferenceKey } from '../lib/municipal-badges.js';
 import { useBoard } from './useBoard.js';
 
@@ -36,7 +36,7 @@ function BadgeSet({ mode, en, user, client, board }) {
   }
 
   return <section className="badge-set">
-    <h4>{typed ? (en ? 'Type' : 'Escrever') : (en ? 'Find' : 'Encontrar')}
+    <h4>{actionLabel(mode,en)}
       {me && <span>{me.hits}/{mode.size} · {raceTime(me.elapsed_ms)}</span>}
     </h4>
     <div className="badge-grid">
@@ -67,7 +67,6 @@ export default function MunicipalBadges({ onLogin }) {
   const type = useBoard(11,Boolean(user || demo));
   const others = useBoard(0, extraRankings && Boolean(user || demo));
   const [filter,setFilter] = useState(0);
-  const groups = rankedModes.filter(mode=>!mode.typed);
   const failures = [find,type,others].filter(board=>board.data===false);
   return <div className="municipal-badges">
     <h2>{en ? 'Perfect maps' : 'Mapas perfeitos'}</h2>
@@ -75,16 +74,16 @@ export default function MunicipalBadges({ onLogin }) {
       'Acerta todas as respostas numa partida competitiva para ganhar o primeiro troféu.'}</p>
     {!user && !demo && available && <button className="secondary-button" onClick={onLogin}>{en ? 'Sign in' : 'Entrar'}</button>}
     <div className="badge-filters" role="group" aria-label={en?'Filter achievements':'Filtrar conquistas'}>
-      {[{id:0,pt:'Todos',en:'All'},...groups].map(group=>
+      {[{id:0,pt:'Todos',en:'All'},...rankedGroups].map(group=>
         <button key={group.id} aria-pressed={filter===group.id} onClick={()=>setFilter(group.id)}>{group[locale]}</button>)}
     </div>
     {failures.length>0 && <button className="secondary-button" onClick={()=>failures.forEach(board=>board.reload())}>
       {en?'Some scores unavailable. Retry':'Alguns resultados indisponíveis. Tentar novamente'}</button>}
-    {groups.filter(group=>!filter||filter===group.id).map(group=>
+    {rankedGroups.filter(group=>!filter||filter===group.id).map(group=>
       <section className="badge-family" key={group.id}>
         <h3>{group[locale]}</h3>
         <div className="badge-pair">
-          {[group,rankedMode(group.other)].map(mode=>
+          {familyModes(group).map(mode=>
             <BadgeSet key={mode.id+':'+user?.id} mode={mode} en={en} user={user} client={client}
               board={mode.municipal ? (mode.typed ? type : find) : others}/>)}
         </div>
