@@ -228,17 +228,6 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   pointer-events: auto;
   transition: var(--night-edge-transition);
 }
-.retro-app .island-home .category-card {
-  min-height: 104px;
-  padding: 15px 26px 15px 13px;
-  gap: 10px;
-  flex-direction: row;
-  justify-content: flex-start;
-  text-align: left;
-}
-.retro-app .island-home .category-card.is-open {
-  --card-edge: color-mix(in srgb, var(--card-light) 46%, #263b45);
-}
 .retro-app .island-home :is(.category-card, .simple-game-card):is(:hover, :focus-visible, :has(:focus-visible)) {
   --card-edge: var(--hover-accent, var(--card-light));
   --card-ring: color-mix(in srgb, var(--card-edge) 74%, transparent);
@@ -261,14 +250,6 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
     height: calc(var(--card-lift) + 2px);
   }
 }
-.retro-app .island-home .category-icon { width: 37px; height: 37px; }
-.retro-app .category-icon svg { width: 32px; height: 32px; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 14%, transparent)); }
-.retro-app .category-copy { flex: 1; align-items: flex-start; }
-.retro-app .category-copy strong { font: normal clamp(.625rem, .9vw, .68rem)/1.5 Pixel, monospace; }
-.retro-app .category-copy small { color: #b3c5bf; font-size: .79rem; }
-.retro-app .category-copy > span { margin-top: 0; font: 600 .65rem/1.3 Space, sans-serif; letter-spacing: .045em; }
-.retro-app .category-toggle { top: 7px; right: 7px; width: 17px; height: 17px; }
-.retro-app .category-toggle svg { width: 13px; height: 13px; }
 .retro-app .accent-lime { --accent: #b2d491; --hover-accent: #b7eb83; --tint: #1b302c; }
 .retro-app .island-home .accent-orange { --accent: #eac099; --hover-accent: #f4b981; --tint: #322c28; }
 .retro-app .island-home .accent-cyan { --accent: #8ed3d7; --hover-accent: #74e4eb; --tint: #183137; }
@@ -279,6 +260,102 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   margin-inline: calc(-1 * var(--card-halo-gutter));
   padding-inline: var(--card-halo-gutter);
 }
+#jogos .accent-lime.category-card{--accent:#b7e88f}
+#jogos .accent-orange.category-card{--accent:#ffc390}
+#jogos .accent-cyan.category-card{--accent:#7ddce3}
+#jogos .accent-purple.category-card{--accent:#cdacf7}
+#jogos .category-card{
+  container-type:inline-size;
+  flex-direction:row;
+  justify-content:flex-start;
+  text-align:left;
+  min-height:80px;
+  padding:13px;
+  gap:10px;
+  --card-edge:#3b505b;
+  --card-base:#2b404c;
+  --card-aura:transparent;
+  --card-depth:4px;
+  border-color:var(--card-edge);
+  box-shadow:inset 0 0 0 3px #050d15,0 0 0 1px var(--card-rim,transparent),0 var(--card-depth) var(--card-base),0 0 9px var(--card-near,transparent),0 0 25px var(--card-aura);
+}
+#jogos .category-card.is-open{
+  --card-edge:var(--accent);
+  --card-base:color-mix(in srgb,var(--accent) 45%,#10212c);
+  --card-aura:color-mix(in srgb,var(--accent) 18%,transparent);
+}
+#jogos .category-card:is(:active,.is-open){translate:0 3px;--card-depth:1px;--card-lift:0px}
+#jogos .category-symbol{flex:none;width:36px;height:36px;color:var(--accent);filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 18%,transparent))}
+#jogos .category-label{display:grid;min-width:0;gap:6px}
+#jogos .category-label strong{
+  color:#edf1e8;
+  font:normal 11px/1.45 Pixel,monospace;
+  text-shadow:0 0 9px #fff3;
+}
+#jogos .category-info,#jogos .category-save{display:flex;align-items:center}
+#jogos .category-info{gap:9px;color:#b9cbce;font:500 13px/1.3 Space,sans-serif;white-space:nowrap}
+#jogos .category-save{gap:5px;border-left:1px solid #40505a;padding-left:9px;font-size:12px}
+#jogos .category-arrow{flex:none;display:grid;place-items:center;margin-left:auto;color:#a6bbc0;rotate:90deg}
+#jogos .is-open .category-arrow{rotate:-90deg}
+#jogos .category-card:is(:hover,:focus-visible,.is-open) .category-arrow{color:var(--accent)}
+#jogos .category-card.is-open .category-label strong{
+  color:var(--accent);text-shadow:0 0 10px color-mix(in srgb,var(--accent) 26%,transparent);
+}
+@media(prefers-reduced-motion:no-preference){
+ #jogos .category-arrow{transition:rotate .16s ease,color .15s ease}
+ #jogos .category-label strong{transition:color .15s ease,text-shadow .15s ease}
+}
+@media (max-width:1090px){
+ #jogos .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}
+}
+@container (max-width:247px){
+ #jogos .category-symbol{width:32px;height:32px}
+ #jogos .category-arrow svg{width:13px;height:13px}
+}
+@container (max-width:218px){
+ #jogos .category-label strong{font-size:10px}
+ #jogos .category-symbol{width:30px;height:30px}
+}
+@container (max-width:193px){
+ #jogos .category-label strong{font:700 16px/1.1 Space,sans-serif}
+ #jogos .category-info{font-size:12px;gap:6px}
+ #jogos .category-save{padding-left:6px}
+ #jogos .category-save span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media (max-width:520px){
+ #jogos .category-card{min-height:75px;padding:10px 9px;gap:6px}
+ #jogos .category-symbol{height:27px;width:27px}
+ #jogos .category-arrow svg{width:11px;height:11px}
+ #jogos .category-label strong{font:700 15px/1.1 Space,sans-serif}
+ #jogos .category-label{gap:4px}
+}
+@media(max-width:374px){
+ #jogos .category-card{padding:10px 8px;gap:5px}
+ #jogos .category-label strong{font-size:14px}
+ #jogos .category-symbol{height:23px;width:23px}
+}
+
+/* Thicken the illuminated edge without moving the card contents. */
+#jogos .category-card:is(:hover,:focus-visible),
+#jogos .arcade-card:is(:hover,:has(:focus-visible)){
+  --card-edge:color-mix(in srgb,var(--hover-accent) 87%,white);
+  --card-rim:var(--card-edge);
+  --card-near:color-mix(in srgb,var(--hover-accent) 18%,transparent);
+  --card-aura:color-mix(in srgb,var(--hover-accent) 32%,transparent);
+  border-color:var(--card-edge);
+  z-index:1;
+}
+#jogos .category-card:is(:hover,:focus-visible){
+  --card-base:color-mix(in srgb,var(--hover-accent) 54%,#10212c);
+  --card-near:color-mix(in srgb,var(--hover-accent) 14%,transparent);
+  --card-aura:color-mix(in srgb,var(--hover-accent) 28%,transparent);
+}
+#jogos .category-expansion.is-open .category-expansion-inner {
+  /* Keep the glow visible on the outside edges of the expanded grid. */
+  overflow:clip;
+  overflow-clip-margin:32px;
+}
+
 .retro-app .island-home .category-content { padding-top: 18px; animation: night-reveal .25s ease-out both; }
 .retro-app .island-home .category-heading {
   align-items: center;
@@ -988,14 +1065,6 @@ html:has(.retro-app) { scrollbar-gutter: stable; }
   .retro-app .island-home .games-section { padding-bottom: 16px; }
   .retro-app .island-hero.hero { min-height: clamp(194px, 32svh, 270px); padding: 27px 0 39px; }
   .retro-app .island-hero.hero .home-wordmark { font-size: clamp(1.55rem, 7.6vw, 2.85rem); }
-  .retro-app .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-  .retro-app .island-home .category-card { gap: 7px; min-height: 91px; padding: 11px 17px 11px 10px; }
-  .retro-app .island-home .category-icon { width: 27px; height: 27px; }
-  .retro-app .category-icon svg { width: 26px; height: 26px; }
-  .retro-app .category-copy strong { font: 700 14px/1.25 Space, sans-serif; }
-  .retro-app .category-copy small { font-size: .67rem; }
-  .retro-app .category-copy > span { font-size: 11px; }
-  .retro-app .category-toggle { position: absolute; top: 6px; right: 5px; width: 13px; height: 13px; }
   .retro-app .daily-quiz.night-daily-asking .quiz-question { margin-top: clamp(2.5rem, 10svh, 5.2rem); }
 }
 @media (max-height: 530px) {

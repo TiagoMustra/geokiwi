@@ -55,14 +55,11 @@
   background:var(--night-card);
   color:#fff8ee;
   border:2px solid #304451;
-  box-shadow:0 4px #040711,0 0 18px transparent;
+  box-shadow:0 0 0 1px var(--card-rim, transparent), 0 0 10px var(--card-near, transparent),
+    0 0 28px var(--card-aura, transparent), 0 4px #040711;
   transition:var(--night-edge-transition);
   padding:0 5% 16px;
   font:500 14px/1.35 Space,sans-serif;
-}
-.arcade-card:is(:hover,:has(:focus-visible)) {
-  border-color:var(--card-light);
-  box-shadow:0 4px #040711,0 0 18px color-mix(in srgb,var(--card-light) 18%,transparent);
 }
 .arcade-card::after {
   content:'';
