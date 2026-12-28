@@ -7,6 +7,7 @@ import { saveKey } from '../lib/activity.js';
 import { scoreKey } from '../lib/game.js';
 import { Icon, KiwiMark } from './Icon.jsx';
 import { useLocale } from '../i18n/LocaleContext.jsx';
+import CategoryIcon from './CategoryIcon.jsx';
 import CardScope from './CardScope.jsx';
 import GameCard from './ArcadeCard.jsx';
 import StadiumCard, {hasStadiumSave} from './StadiumCard.jsx';
@@ -66,9 +67,17 @@ export default function Home({
           return <button type="button" key={category.id} className={`category-card accent-${category.color} ${open ? 'is-open' : ''}`}
             style={{ '--card-entry-delay': `${index * 80}ms` }}
             aria-expanded={open} aria-controls="category-games" onClick={() => { setCompetition(null); setLastCategory(category.id); setSelectedCategory(open ? null : category.id); }}>
-            <span className="category-icon"><Icon name={category.icon} size={48}/></span>
-            <span className="category-copy"><strong>{category.name}</strong><small>{category.description}</small><span>{category.games.length} {category.games.length===1?'JOGO':'JOGOS'}{hasSave ? ' · PARTIDA GUARDADA' : ''}</span></span>
-            <span className="category-toggle" aria-hidden="true"><Icon name={open ? 'minus' : 'plus'} size={17}/></span>
+            <CategoryIcon id={category.id}/>
+            <span className="category-label">
+              <strong>{category.name}</strong>
+              <span className="category-info">
+                <span translate="no">{category.games.length}{en ? ' games' : ' jogos'}</span>
+                {hasSave && <span className="category-save" title={en ? 'Saved game' : 'Partida guardada'}>
+                  <Icon name="save" size={12}/><span>{en ? 'Saved' : 'Guardado'}</span>
+                </span>}
+              </span>
+            </span>
+            <span className="category-arrow" aria-hidden="true"><Icon name="chevron" size={15}/></span>
           </button>;
         })}
       </div>
